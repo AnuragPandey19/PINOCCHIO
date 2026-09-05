@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinocchio"
+version = "0.1.0"
+description = "Budget-aware verification of AI-generated code patches"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Anurag Pandey" },
+    { name = "Harshita" },
+    { name = "Pankaj" },
+    { name = "Manasvi" },
+]
+
+# Phase 0 dependencies only. Later phases add their own (indexing, retrieval,
+# classical ML, model access) as they are built. Rules.md R2.3: every version pinned.
+dependencies = [
+    "pydantic==2.13.5",
+    "pydantic-settings==2.15.0",
+    "python-dotenv==1.2.3",
+    "tiktoken==0.14.0",
+    "diskcache==5.6.3",
+    "tenacity==9.1.4",
+    "typer==0.27.2",
+    "rich==15.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "ruff==0.16.6",
+    "mypy==2.3.1",
+]
+
+[project.scripts]
+pinocchio = "pinocchio.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+# The fixture repository contains deliberately broken and deliberately overfitted
+# code. Linting it would be linting the bug we are building a detector for.
+extend-exclude = ["tests/fixtures/toy_repo", "tests/fixtures/patches", "tests/fixtures/hidden"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "ARG", "PTH", "RET", "TRY"]
+ignore = [
+    "TRY003",  # long messages outside exception class: our domain errors carry context
+]
+
+[tool.ruff.lint.per-file-ignores]
+# N818 wants every exception name to end in "Error". Rules.md R4.4 names these
+# four exceptions explicitly — BudgetExceeded, IndexNotBuilt, InstanceMalformed,
+# ToolExecutionError — and the project specification outranks the naming
+# convention. Renaming them would put the code out of step with the document
+# every team member reads first.
+"src/pinocchio/common/errors.py" = ["N818"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+strict = true
+warn_unreachable = true
+# The fixture repository is deliberately broken Python; type-checking it is meaningless.
+exclude = "tests/fixtures/(toy_repo|patches|hidden)/"
+
+[[tool.mypy.overrides]]
+module = ["diskcache.*", "tiktoken.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Fixture repositories contain their own pytest suites which are executed
+# deliberately by the fixture harness, never collected by the project's own run.
+norecursedirs = ["tests/fixtures/toy_repo", "tests/fixtures/patches", "tests/fixtures/hidden"]
+markers = [
+    "live: test requires a live model call (Rules.md R6.3 — excluded by default)",
+]
+addopts = "-m 'not live'"

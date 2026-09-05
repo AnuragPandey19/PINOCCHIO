@@ -1,0 +1,37 @@
+# PINOCCHIO — pinned dependencies (Rules.md R2.3)
+#
+# Phase 0 only. Each later phase appends the dependencies it introduces, pinned
+# exactly. An unpinned dependency that upgrades silently invalidates results that
+# have already been reported.
+#
+# Install:  pip install -e ".[dev]"
+# This file exists for reproducibility and auditing; pyproject.toml is the source
+# of truth for installation.
+
+# --- Phase 0: configuration ---
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.3
+
+# --- Phase 0: exact token counting (Memory.md D3) ---
+tiktoken==0.14.0
+
+# --- Phase 0: caching and retries ---
+diskcache==5.6.3
+tenacity==9.1.4
+
+# --- Phase 0: CLI ---
+typer==0.27.2
+rich==15.0.0
+
+# --- Phase 0: development ---
+pytest==9.1.1
+pytest-cov==7.1.0
+ruff==0.16.6
+mypy==2.3.1
+
+# --- Phase 2 will add: tree-sitter, tree-sitter-python, rank-bm25,
+#     sentence-transformers, numpy
+# --- Phase 1 will add: pandas, pyarrow, datasets, GitPython, unidiff
+# --- Phase 3 will add: scikit-learn, matplotlib
+# --- Phase 4 will add: the model provider SDK chosen at that point

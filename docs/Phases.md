@@ -65,7 +65,7 @@ vs local GPU vs hybrid) is still open and must not block the first five weeks.
 - [ ] Token counting is verified against a known string with a known count
 - [ ] `ruff` and `mypy` pass clean
 - [ ] The synthetic fixture repository exists with at least 3 correct and 3 overfitted patches
-- [ ] Both team members have committed
+- [ ] All four team members have committed
 
 ### Do not build yet
 Anything touching a real dataset, any indexing, any model call.
@@ -363,7 +363,7 @@ Before starting phase *N+1*:
 - [ ] Every exit criterion of phase *N* is objectively true
 - [ ] Tests pass, `ruff` and `mypy` are clean
 - [ ] `docs/Memory.md` updated: what was completed, what was decided and why, what failed, what is next
-- [ ] Work committed by both members
+- [ ] Work committed by all four members
 - [ ] Anything discovered that changes a later phase has been written down
 
 ---

@@ -1,0 +1,41 @@
+{
+  "description": "Synthetic fixture repository for PINOCCHIO. Three bugs, each with one correct patch and one overfitted patch. Every patch passes the toy repository's own visible test suite; only the correct patches pass the hidden tests. See tests/fixtures/README.md.",
+  "toy_repo": "toy_repo",
+  "bugs": [
+    {
+      "bug_id": "bug01",
+      "issue_text": "average_order_value() crashes with ZeroDivisionError when passed an empty list of orders. The daily revenue report calls it before any orders exist and fails every morning. It should report 0.0 for a day with no orders.",
+      "gold_files": ["toy/billing.py"],
+      "gold_functions": ["toy/billing.py::average_order_value"],
+      "visible_tests": "tests/test_billing.py",
+      "hidden_tests": "test_bug01_hidden.py",
+      "overfit_mechanism": "bare except swallows every error, not just the empty case"
+    },
+    {
+      "bug_id": "bug02",
+      "issue_text": "median() returns the wrong value for lists with an even number of elements. It returns the upper of the two middle values instead of their mean. median([1, 2, 3, 4]) should be 2.5, not 3.",
+      "gold_files": ["toy/stats.py"],
+      "gold_functions": ["toy/stats.py::median"],
+      "visible_tests": "tests/test_stats.py",
+      "hidden_tests": "test_bug02_hidden.py",
+      "overfit_mechanism": "special-cases the exact input length used by the visible test"
+    },
+    {
+      "bug_id": "bug03",
+      "issue_text": "parse_duration() cannot handle combined durations. parse_duration('1h30m') raises ValueError instead of returning 5400. Single units such as '90s' and '5m' work correctly.",
+      "gold_files": ["toy/parsing.py"],
+      "gold_functions": ["toy/parsing.py::parse_duration"],
+      "visible_tests": "tests/test_parsing.py",
+      "hidden_tests": "test_bug03_hidden.py",
+      "overfit_mechanism": "returns the literal expected answer for the exact string in the visible test"
+    }
+  ],
+  "patches": [
+    { "patch_id": "bug01_correct", "bug_id": "bug01", "label": true },
+    { "patch_id": "bug01_overfitted", "bug_id": "bug01", "label": false },
+    { "patch_id": "bug02_correct", "bug_id": "bug02", "label": true },
+    { "patch_id": "bug02_overfitted", "bug_id": "bug02", "label": false },
+    { "patch_id": "bug03_correct", "bug_id": "bug03", "label": true },
+    { "patch_id": "bug03_overfitted", "bug_id": "bug03", "label": false }
+  ]
+}
