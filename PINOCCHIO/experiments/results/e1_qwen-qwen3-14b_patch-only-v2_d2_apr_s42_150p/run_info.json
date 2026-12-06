@@ -1,0 +1,24 @@
+{
+ "model": {
+  "mode": "llm",
+  "provider": "custom",
+  "model": "qwen/qwen3-14b"
+ },
+ "format_leak_check_pool": {
+  "n": 5361.0,
+  "format_only_accuracy": 0.9546726357022943,
+  "majority_baseline": 0.9546726357022943
+ },
+ "format_leak_check_sample": {
+  "n": 300.0,
+  "format_only_accuracy": 0.5166666666666667,
+  "majority_baseline": 0.5
+ },
+ "tau_low": 0.4,
+ "tau_high": 0.7,
+ "prompt_version": "patch-only-v2",
+ "data_version": "d2",
+ "split": "test",
+ "apr_only": true,
+ "started": "2026-12-05 19:19:22"
+}

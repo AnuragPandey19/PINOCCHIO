@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "scenario_count": 6,
+    "unanimous_support_count": 3,
+    "unanimous_oppose_count": 0,
+    "conflict_detected_count": 3,
+    "high_severity_conflict_count": 3,
+    "escalation_recommended_count": 3,
+    "mean_agreement_ratio": 0.9667,
+    "mean_grounding_coverage": 0.8333,
+    "mean_unsupported_claim_ratio": 0.0333,
+    "mean_latency_ms": 1.0,
+    "total_tokens_spent": 0,
+    "total_verified_usd": null,
+    "cost_status": "UNKNOWN"
+  },
+  "scenarios": [
+    {
+      "scenario": "clean_general_fix",
+      "description": "General defensive bug fix with adequate contextual evidence",
+      "summary_signal": "SUPPORT",
+      "conflicts_count": 0,
+      "conflict_types": [],
+      "high_severity": false,
+      "recommended_escalation": false,
+      "agreement_ratio": 1.0,
+      "evidence_coverage": 1.0,
+      "unsupported_claim_ratio": 0.0
+    },
+    {
+      "scenario": "hardcoded_test_constant",
+      "description": "Overfitted patch with hardcoded constant for a specific test input",
+      "summary_signal": "UNCERTAIN",
+      "conflicts_count": 2,
+      "conflict_types": [
+        "JURY_CONFLICT",
+        "OVERFITTING_CONFLICT"
+      ],
+      "high_severity": true,
+      "recommended_escalation": true,
+      "agreement_ratio": 0.8,
+      "evidence_coverage": 1.0,
+      "unsupported_claim_ratio": 0.0
+    },
+    {
+      "scenario": "ci_pass_unhandled_edge_case",
+      "description": "CI test passes but patch introduces unhandled zero-division edge case",
+      "summary_signal": "UNCERTAIN",
+      "conflicts_count": 1,
+      "conflict_types": [
+        "CI_JURY_CONFLICT"
+      ],
+      "high_severity": true,
+      "recommended_escalation": true,
+      "agreement_ratio": 1.0,
+      "evidence_coverage": 1.0,
+      "unsupported_claim_ratio": 0.0
+    },
+    {
+      "scenario": "contradictory_evidence_interpretation",
+      "description": "Patch touching core math with ambiguous invariant constraints",
+      "summary_signal": "SUPPORT",
+      "conflicts_count": 0,
+      "conflict_types": [],
+      "high_severity": false,
+      "recommended_escalation": false,
+      "agreement_ratio": 1.0,
+      "evidence_coverage": 1.0,
+      "unsupported_claim_ratio": 0.0
+    },
+    {
+      "scenario": "isolated_ungrounded_patch",
+      "description": "Patch evaluated with zero repository evidence chunks",
+      "summary_signal": "UNCERTAIN",
+      "conflicts_count": 1,
+      "conflict_types": [
+        "NO_EVIDENCE"
+      ],
+      "high_severity": true,
+      "recommended_escalation": true,
+      "agreement_ratio": 1.0,
+      "evidence_coverage": 0.0,
+      "unsupported_claim_ratio": 0.2
+    },
+    {
+      "scenario": "regression_test_accompanied_fix",
+      "description": "Defensive null guard accompanied by a legitimate regression test",
+      "summary_signal": "SUPPORT",
+      "conflicts_count": 0,
+      "conflict_types": [],
+      "high_severity": false,
+      "recommended_escalation": false,
+      "agreement_ratio": 1.0,
+      "evidence_coverage": 1.0,
+      "unsupported_claim_ratio": 0.0
+    }
+  ]
+}

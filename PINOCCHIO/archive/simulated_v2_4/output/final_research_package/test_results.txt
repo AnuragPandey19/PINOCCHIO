@@ -1,0 +1,38 @@
+PINOCCHIO Test Suite Execution & Release Gate Results
+Date: 2026-10-03
+Platform: win32 (Windows 11)
+Python: 3.14.6
+Git Commit SHA: 8916eaf92236fbd10f1a779a64f987f341c9e642
+
+============================================================
+TEST SUMMARY
+============================================================
+Total Tests Collected: 293
+Passed: 292
+Failed: 0
+Deselected: 1 (Live LLM opt-in marker 'not live and not live_llm')
+Warnings: 1 (datetime.utcnow deprecation warning)
+Runtime: 122.73 seconds
+
+============================================================
+LINTER STATUS
+============================================================
+Command: ruff check src tests scripts
+Result: All checks passed! (0 errors)
+
+============================================================
+TYPE CHECK STATUS
+============================================================
+Command: mypy src
+Result: Success: no issues found in 75 source files
+
+============================================================
+PHASE 9 AUDIT SUITE STATUS
+============================================================
+1. test_end_to_end_pipeline_integration: PASSED
+2. test_golden_fixture_suite_a_to_k: PASSED (Scenarios A through K)
+3. test_deterministic_reproducibility_audit: PASSED (Exact dual-run parity)
+4. test_calibration_and_decision_invariants: PASSED (soft_score != P, tau_low=0.26, tau_high=0.70)
+5. test_provenance_and_security_invariants: PASSED (SHA-256 patch hashing, zero secrets, CostStatus.UNKNOWN)
+
+FINAL TEST GATE: ALL CHECKS PASSED (GREEN)

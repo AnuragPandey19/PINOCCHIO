@@ -1,0 +1,19 @@
+{
+ "model": {
+  "mode": "llm",
+  "provider": "custom",
+  "model": "qwen/qwen3-14b"
+ },
+ "format_leak_check": {
+  "n": 5361.0,
+  "format_only_accuracy": 0.9546726357022943,
+  "majority_baseline": 0.9546726357022943
+ },
+ "tau_low": 0.4,
+ "tau_high": 0.7,
+ "prompt_version": "patch-only-v2",
+ "data_version": "d2",
+ "split": "dev",
+ "apr_only": true,
+ "started": "2026-12-05 11:31:41"
+}

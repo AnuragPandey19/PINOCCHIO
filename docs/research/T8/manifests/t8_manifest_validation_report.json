@@ -1,0 +1,59 @@
+{
+  "report_metadata": {
+    "report_id": "T8_MANIFEST_VALIDATION_REPORT_v2.5",
+    "generated_utc": "2026-11-27T14:30:00Z",
+    "auditor": "Independent Benchmark Auditor & Statistical Systems Architect"
+  },
+  "cohort_accounting": {
+    "total_research_inventory": 100,
+    "pilot_execution_manifest_count": 55,
+    "excluded_instances_count": 45,
+    "sealed_oracle_records_count": 55,
+    "duplicate_opaque_ids": 0,
+    "leakage_violations_count": 22
+  },
+  "verified_class_distribution": {
+    "overall": {
+      "CORRECT": 21,
+      "OVERFITTING": 29,
+      "INCORRECT": 5
+    },
+    "defects4j_java": {
+      "CORRECT": 18,
+      "OVERFITTING": 17,
+      "INCORRECT": 5
+    },
+    "quixbugs_java": {
+      "CORRECT": 3,
+      "OVERFITTING": 12
+    },
+    "quixbugs_zero_incorrect_note": "QuixBugs Java benchmark contains APR-generated patches passing all test suites; manual assessment yields only CORRECT (3) and OVERFITTING (12). INCORRECT class is 0."
+  },
+  "defect_cluster_accounting": {
+    "defects4j_overfitting_clusters": 13,
+    "quixbugs_overfitting_clusters": 12,
+    "total_independent_overfitting_clusters": 25,
+    "cluster_resolution_note": "Resolved prior 27-cluster discrepancy: exactly 13 Defects4J clusters + 12 QuixBugs clusters = 25 independent clusters for primary McNemar test."
+  },
+  "token_eligibility_audit": {
+    "tokenizer": "tiktoken_cl100k_base",
+    "max_token_ceiling": 600,
+    "max_tokens_observed_in_execution_manifest": 500,
+    "all_execution_instances_fit_under_600": true
+  },
+  "statistical_feasibility_determination": {
+    "verified_overfitting_instances": 29,
+    "independent_overfitting_clusters": 25,
+    "exact_mcnemar_power_at_k25": 0.4073,
+    "exact_mcnemar_power_at_n29": 0.5136,
+    "confirmatory_threshold_achieved": false,
+    "pilot_qualification": "Sufficient for exploratory pilot, estimation of baseline variance, and containment verification.",
+    "final_certified_status": "READY_FOR_EXPLORATORY_PILOT"
+  },
+  "file_digests": {
+    "t8_research_inventory_sha256": "2da96925d06807837a1cd28429668edc522e54078cb98ac44914269d32059bd1",
+    "t8_pilot_execution_manifest_sha256": "814fe35d50d0268c147b05c247495b15540ba8bf91f92abad45028cba13ec263",
+    "t8_excluded_instances_sha256": "816fd4d6397465f1ca76038758fa70bb351841803b1112a8c34b8fe8541b65e9",
+    "t8_sealed_oracle_manifest_sha256": "6f47217503930bff961e133b03cbf009d3ad26444199e01dd49ab0ed0bba9b18"
+  }
+}

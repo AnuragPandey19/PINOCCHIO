@@ -1,0 +1,520 @@
+===============================================================================
+ PINOCCHIO - GITHUB GATEWAY
+ How it works, and how it was built, step by step
+===============================================================================
+
+ Project : PINOCCHIO - verification of AI-generated code patches
+           (B.Tech CSE AI/ML major project, UPES Dehradun)
+ Team    : Anurag Pandey, Harshita, Pankaj, Manasvi
+ Part    : GitHub gateway (mid-sem build)
+ Date    : 5 October 2026
+ Code    : mid sem/src/pinocchio/gateway/  and  mid sem/src/pinocchio/cli/main.py
+
+
+-------------------------------------------------------------------------------
+ CONTENTS
+-------------------------------------------------------------------------------
+  1. What the gateway is
+  2. What it fetches, and why each item is needed
+  3. Design decisions (and the reason for each)
+  4. How it was built - step by step
+  5. GitHub API calls it uses
+  6. How to set it up and use it (Windows)
+  7. What it produces (output files)
+  8. How it was tested and verified
+  9. Known limits
+ 10. Folder map
+
+
+===============================================================================
+ 1. WHAT THE GATEWAY IS
+===============================================================================
+
+PINOCCHIO decides whether a code patch really fixes a bug, or only looks like
+it does (an "overfitted" patch: it passes the tests, but the bug is still there
+or something else breaks).
+
+The gateway is the ONLY part of PINOCCHIO that talks to GitHub. It works like a
+connector or plugin: you give it a GitHub link, it collects everything the
+verifier needs, and it hands over one ready-made package. The rest of the
+system never calls GitHub itself, so if GitHub changes, only the gateway
+changes.
+
+A simple way to think about it:
+
+    the bug (issue)        = the QUESTION
+    the patch              = the student's ANSWER
+    the tests and CI       = the MARKING SCHEME
+
+PINOCCHIO marks answers. The gateway's job is to collect the question, the
+answer and the marking scheme for one answer, or for a whole repository.
+
+It accepts three kinds of input:
+
+  a) A REPOSITORY link   e.g. https://github.com/pallets/click
+     -> SCAN: downloads the whole project and lists everything in it that can
+        be verified: pull requests (with their CI result), failed CI runs, and
+        open issues.
+
+  b) A PULL REQUEST or COMMIT link
+     e.g. https://github.com/pallets/click/pull/3493
+          https://github.com/pallets/click/commit/9ccb32e9a18f
+     -> fetches that ONE change and everything needed to judge it.
+
+  c) A PATCH FILE plus a repository link
+     -> the same as (b), for a change that was never pushed to GitHub.
+
+What can be verified:
+  - A pull request is an answer, so it can be verified.
+  - A failed CI run points at the commit CI failed on. That commit is an
+    answer, so it can be verified too.
+  - An open issue is a question with no answer yet. It is listed, but there is
+    nothing to verify until someone writes a fix.
+
+
+===============================================================================
+ 2. WHAT IT FETCHES, AND WHY EACH ITEM IS NEEDED
+===============================================================================
+
+"Fetch everything" has no end, so the gateway fetches a FIXED list and nothing
+more:
+
+  ITEM                                    USED FOR
+  ------------------------------------    -------------------------------------
+  The diff (the patch itself)             The thing being judged
+  PR title + description                  What the author says the patch does
+  Linked issue ("Fixes #45")              What the patch was SUPPOSED to do.
+                                          If none is linked, the PR description
+                                          is used instead.
+  Base commit (the "merge base")          The exact code version the diff was
+                                          made against
+  Changed files, BEFORE the patch         To compare the code before and after
+  Related test files (+ why each one      To see whether the tests really check
+  was chosen)                             the bug
+  CI config files                         How the project runs its tests
+  (.github/workflows/*.yml, tox.ini...)
+  CI results GitHub already has           Did the patched code pass CI?
+  The whole project at the base commit    To find other code that calls the
+  (one download)                          changed function, and later to run
+                                          the tests
+
+NOT fetched: commit history, unrelated issues, wiki, releases.
+
+Anything the gateway could not fetch or had to skip goes into a "warnings" list
+in the output. Missing evidence is always reported, never hidden.
+
+
+===============================================================================
+ 3. DESIGN DECISIONS (AND THE REASON FOR EACH)
+===============================================================================
+
+3.1 Login with a token, not a username and password
+    GitHub stopped accepting passwords from programs in 2021. A program proves
+    who it is with a personal access token: a long random string the user
+    creates on GitHub, which can be limited and revoked at any time.
+    - Where the token is looked for, first match wins:
+        1. environment variable PINOCCHIO_GITHUB_TOKEN
+        2. environment variable GITHUB_TOKEN
+        3. the file saved by "pinocchio login":
+           %USERPROFILE%\.pinocchio\credentials.json
+    - The token is checked with GitHub BEFORE it is saved.
+    - It is saved in the user's home folder, never inside the project, so it
+      cannot be committed to git by accident.
+    - It is never printed in full (only like "ghp_...5678"), and it never
+      appears in any output file.
+    - Without a token: 60 requests per hour, public repositories only.
+      With a token: 5,000 requests per hour.
+
+3.2 A small hand-written client instead of a GitHub library (e.g. PyGithub)
+    The gateway needs only about 15 GitHub endpoints. A short client that the
+    team can read and explain is better than a library whose retries and
+    caching happen out of sight. It also COUNTS every request, so each fetch
+    reports exactly how much of the hourly allowance it used.
+
+3.3 The base commit is the MERGE BASE, not the tip of the target branch
+    GitHub builds a PR's diff against the commit where the PR branched off.
+    If the main branch has moved on since then, its newest commit contains
+    code the diff was never made against. Taking the "before" files from the
+    merge base is the only way the before-files and the diff describe the
+    same thing. (Checked on a real PR: every changed block in the diff
+    matched the fetched files exactly.)
+
+3.4 Store the code BEFORE the patch only; build the "after" version locally
+    The after-version is fully determined by the before-version plus the diff.
+    Storing both would create two copies that could disagree. The after files
+    are rebuilt on demand with patched_files(). (Checked on a real PR: the
+    rebuilt files were byte-identical to GitHub's own versions.)
+
+3.5 The whole project in ONE request
+    GitHub serves any commit of a repository as a single .tar.gz archive. So
+    the whole project costs one request, however many files it has. It is
+    unpacked to data/repos/<owner>__<repo>__<commit>/ and reused on the next
+    run. The archive comes from the internet, so it is unpacked SAFELY: only
+    regular files, only inside the target folder. Links, "../" paths and
+    file names Windows cannot store are skipped and listed. Downloads stop
+    at 200 MB.
+
+3.6 CI results are READ, never run
+    GitHub has usually already run CI on a pull request. The gateway reads
+    those results (from both of GitHub's systems: "check runs" and the older
+    "commit statuses"), so no stranger's code runs on our machine.
+
+3.7 Simple, explainable rules for choosing test files
+    changed file  shop/billing.py  ->  its name is "billing"
+    -> tests named test_billing.py, billing_test.py, billing.test.js,
+       BillingTest.java are chosen first
+    -> then tests whose name starts with it, e.g. test_billing_edge.py
+    Each chosen file is saved with the reason it was chosen.
+
+3.8 Fail loudly when the input is wrong; warn when evidence is missing
+    - A patch file that does not fit the code at the chosen commit is an
+      ERROR (unless --force), because judging a patch against the wrong code
+      gives a confident answer to the wrong question.
+    - A file that is too big, binary or missing is a WARNING, and the fetch
+      continues.
+
+3.9 Every GitHub failure has its own name and its own advice
+    401 -> bad or expired token ("run pinocchio login again")
+    404 -> "check the link, or your token cannot see this private repo"
+           (GitHub deliberately returns 404, not 403, for private repos)
+    rate limit -> says the exact time the allowance resets
+    5xx / network errors -> retried automatically, then reported
+
+
+===============================================================================
+ 4. HOW IT WAS BUILT - STEP BY STEP
+===============================================================================
+
+Language: Python 3.10 or newer.
+Libraries (all versions pinned):
+    httpx 0.28.1   - HTTP requests
+    typer 0.27.2   - the command-line interface
+    rich  15.0.0   - tables and colours in the terminal
+    dev: pytest 9.1.1, pytest-cov 7.1.0, ruff 0.16.6, mypy 2.3.1
+
+Each step below was finished and tested before the next one started.
+
+STEP 0 - Project skeleton
+    pyproject.toml (package "pinocchio", command "pinocchio"), src/ layout,
+    tests/ folder, .gitignore (ignores data/ and .venv/).
+    Also src/pinocchio/__main__.py so that "python -m pinocchio" works when
+    the "pinocchio" command is not on the Windows PATH.
+
+STEP 1 - The shared data models   (common/models.py, common/errors.py)
+    Instance       - one patch to verify: repo, base commit, issue text, the
+                     diff, and the right answer (empty for live PRs).
+    ContextBundle  - the gateway's output: changed files before the patch,
+                     test files, CI files, file status (added / modified /
+                     deleted / renamed), renames, why each test was chosen,
+                     CI results, warnings.
+    CICheck        - one CI result (name, source, status, conclusion).
+    Both are frozen (cannot be edited after creation) because they are
+    evidence. They check themselves when created, e.g. a bundle with no
+    changed files is refused.
+    errors.py      - one named error for each failure: GitHubAuthError,
+                     GitHubNotFound, GitHubRateLimited, GitHubRequestFailed,
+                     InvalidGitHubLink, PatchDoesNotApply.
+
+STEP 2 - The HTTP client   (gateway/client.py)
+    - Sends: "Authorization: Bearer <token>",
+             "X-GitHub-Api-Version: 2022-11-28", a User-Agent.
+    - Turns every failure into the named errors from step 1.
+    - Retries only server errors (500/502/503/504) and dropped connections;
+      never retries 4xx, because sending the same bad request again cannot
+      help.
+    - Follows pagination through GitHub's "Link: rel=next" header, with a
+      page limit so a huge PR cannot use up the allowance.
+    - Counts every request and remembers "requests left this hour".
+    - Streams large downloads to disk with a size limit. The redirect to
+      GitHub's download server does NOT carry the token.
+
+STEP 3 - Login   (gateway/auth.py)
+    login  : ask for the token (typing hidden) -> GET /user to check it ->
+             save to the credentials file (written to a temp file then
+             renamed, so a crash cannot leave half a file; readable only by
+             the user on Mac/Linux).
+    whoami : shows the account, where the token came from, requests left.
+    logout : deletes the saved token.
+
+STEP 4 - Understanding links   (gateway/links.py)
+    Pure text processing with regular expressions, no network:
+    - PR links: full URL (any tab: /files, /commits), or OWNER/REPO#12
+    - Commit links: full URL, or OWNER/REPO@SHA
+    - Repo links: https URL, .git URL, git@github.com:..., or OWNER/REPO
+    - Linked issues: the same keywords GitHub uses - close(s/d), fix(es/ed),
+      resolve(s/d) followed by #N, OWNER/REPO#N, or an issue URL. Issues in
+      other repositories are ignored.
+
+STEP 5 - Reading patch files   (gateway/diffparse.py)
+    Reads a "unified diff" (the output of git diff) without needing git:
+    - finds each file and whether it was added, deleted, renamed or modified
+    - reads each hunk (e.g. "@@ -4,3 +4,5 @@") by COUNTING lines, so a
+      removed line such as "-- comment" (shown as "--- comment") is not
+      mistaken for a new file header
+    - copes with Windows line endings, "\ No newline at end of file", paths
+      with spaces, and diffs made with or without the a/ b/ prefixes
+    - hunk_mismatches(): checks the patch really fits the code (like
+      "git apply", the block may have moved a few lines)
+    - apply_file_patch() / patched_files(): build the after-patch files
+    Windows note: PowerShell 5's "git diff > fix.diff" writes UTF-16, so the
+    command line checks the file's byte-order mark before reading it.
+
+STEP 6 - Choosing test and CI files   (gateway/selection.py)
+    is_test_path() : a file is a test if its name or folder says so
+                     (test_x.py, x_test.go, x.test.ts, XTest.java,
+                     anything code-like inside tests/ or __tests__/).
+    select_test_files() : the name rules from 3.7, max 8 files, with reasons.
+    select_ci_files()   : .github/workflows/*.yml|yaml, .travis.yml,
+                          .gitlab-ci.yml, azure-pipelines.yml,
+                          .circleci/config.yml, Jenkinsfile, tox.ini,
+                          noxfile.py (max 10).
+
+STEP 7 - The fetch pipeline   (gateway/fetch.py)
+    Pull request, in this order:
+      1. PR details (title, description, head commit, base branch commit)
+      2. merge base of the two commits (see 3.3)
+      3. the diff, and the list of changed files
+      4. the linked issue (or fall back to the PR description)
+      5. the list of every file in the repo at the merge base (1 request)
+      6. each changed file's text BEFORE the patch (added files = "")
+      7. related test files and CI config files, chosen by step 6
+      8. CI results for the PR's head commit
+      9. build Instance + ContextBundle
+    Commit: the same, with the commit's first parent as the base, and the
+      commit message as the intent if no issue is linked.
+    Patch file: resolve --base (branch, tag or commit; default = main branch)
+      to a commit -> check every file in the patch exists -> fetch the
+      before-files -> check every hunk fits -> refuse if not (or warn with
+      --force) -> tests and CI files. No CI results, since the patch was
+      never pushed (reported as a warning).
+    Safety limits: 50 changed files, 8 test files, 10 CI files, 1 MB per
+      file. Every limit that is hit is reported as a warning.
+
+STEP 8 - The whole project on disk   (gateway/snapshot.py)
+    One request to /tarball/<commit>, unpacked safely (see 3.5). A marker
+    file is written LAST, so a half-finished download is detected and
+    redone. Same commit next time = no download.
+
+STEP 9 - Repository scan   (gateway/scan.py)
+    Six requests in total, however large the repository:
+      repo details, main-branch commit, recent pull requests, recent GitHub
+      Actions runs, open issues, and the project download.
+    - Each PR gets its CI state (passed / failed / running / no CI).
+    - Each failed CI run is linked to its PR. Runs from PRs opened from a
+      fork come with an empty PR list, so they are matched by commit
+      instead. Otherwise the commit itself is the change to verify.
+    - Issues are listed; bug-labelled ones are marked.
+    - Project overview: number of files, number of test files, CI files.
+    - Warnings, e.g. "nothing to verify yet", "the project has no test files".
+
+STEP 10 - Saving and loading   (gateway/store.py)
+    Each fetch is saved to data/gateway/<id>.json with a format name and a
+    version number, and can be loaded back exactly. "pinocchio show" prints
+    a saved fetch with no internet, which is the backup if the network fails
+    during a demo.
+
+STEP 11 - The command line   (cli/main.py)
+    login, whoami, logout, fetch, scan, fetch-patch, show. Every error
+    is printed as one clear line with what to do next. Text from GitHub is
+    printed literally (a PR title like "[red]x[/red]" or ":100:" is not
+    turned into colours or emoji).
+
+STEP 12 - Tests
+    - A FAKE GitHub (tests/unit/fake_github.py) built with httpx.MockTransport
+      answers the real client's requests, so tests need no internet, no token
+      and no rate limit. Its data is invented (a made-up "acme/shop" repo).
+    - 149 tests cover the gateway modules, plus command-line tests.
+    - ruff (style) and mypy --strict (types) must both be clean.
+    - Then real runs against public GitHub repositories (section 8).
+
+
+===============================================================================
+ 5. GITHUB API CALLS IT USES
+===============================================================================
+
+  GET /user                                   check the token (login)
+  GET /repos/{o}/{r}                          repo details, main branch
+  GET /repos/{o}/{r}/pulls/{n}                PR details; with header
+                                              "Accept: application/vnd.github
+                                              .diff" the same URL gives the diff
+  GET /repos/{o}/{r}/pulls/{n}/files          changed files (paginated)
+  GET /repos/{o}/{r}/compare/{base}...{head}  merge base
+  GET /repos/{o}/{r}/commits/{sha or ref}     commit details / its diff /
+                                              resolve a branch name
+  GET /repos/{o}/{r}/issues/{n}               the linked issue
+  GET /repos/{o}/{r}/git/trees/{sha}?recursive=1
+                                              every file path at a commit
+  GET /repos/{o}/{r}/contents/{path}?ref={sha}
+                                              one file's text at a commit
+  GET /repos/{o}/{r}/commits/{sha}/check-runs CI results (GitHub Actions etc.)
+  GET /repos/{o}/{r}/commits/{sha}/status     CI results (older systems)
+  GET /repos/{o}/{r}/tarball/{sha}            the whole project (one archive)
+  GET /repos/{o}/{r}/pulls?state=all          recent PRs (scan)
+  GET /repos/{o}/{r}/actions/runs             recent CI runs (scan)
+  GET /repos/{o}/{r}/issues?state=open        open issues (scan)
+
+Typical cost: one pull request = about 15-20 requests; a scan = 6.
+
+
+===============================================================================
+ 6. HOW TO SET IT UP AND USE IT (WINDOWS)
+===============================================================================
+
+6.1 Install (once)
+    Open PowerShell:
+
+      cd "C:\Users\undeb\Documents\PROJECTS\Major Project\mid sem"
+      python -m venv .venv
+      .venv\Scripts\activate
+      pip install -e ".[dev]"
+      pytest
+
+    If "activate" is blocked, run this once, then try again:
+      Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+6.2 Create a GitHub token
+    github.com -> your photo -> Settings -> Developer settings ->
+    Personal access tokens -> Fine-grained tokens -> Generate new token.
+    Repository access: "Public repositories (read-only)".
+    Copy it (GitHub shows it only once).
+    For PRIVATE repositories, a classic token with the "repo" scope is the
+    simplest choice.
+
+6.3 Log in
+      pinocchio login          (paste the token; nothing shows while you type)
+      pinocchio whoami         (account + requests left this hour)
+
+6.4 Use it
+    Scan a repository:
+      pinocchio fetch https://github.com/pallets/click
+
+    Fetch one pull request (plus the whole project):
+      pinocchio fetch https://github.com/pallets/click/pull/3493
+
+    Fetch one commit (e.g. one a CI run failed on):
+      pinocchio fetch https://github.com/pallets/click/commit/9ccb32e9a18f
+
+    Skip the project download:
+      pinocchio fetch <link> --no-files
+
+    A patch file that was never pushed:
+      pinocchio fetch-patch --repo https://github.com/OWNER/REPO
+                            --patch fix.diff --base main --issue 45
+      (use --issue-text "..." instead of --issue to describe the bug in
+       words; --force continues even if the patch does not fit the code)
+
+    Show a saved fetch again, without internet:
+      pinocchio show data\gateway\<id>.json
+
+    If "pinocchio" is "not recognized", use "python -m pinocchio" with the
+    same arguments.
+
+
+===============================================================================
+ 7. WHAT IT PRODUCES (OUTPUT FILES)
+===============================================================================
+
+  data\gateway\<id>.json   one fetched change. Contains:
+                             "instance" - repo, base commit, issue text, the
+                                          diff, details (PR number, title,
+                                          state, author, head commit,
+                                          where the intent came from)
+                             "bundle"   - before-patch files, test files and
+                                          reasons, CI files, CI results,
+                                          file statuses, renames, warnings
+                             plus: when it was fetched, how many GitHub
+                             requests it used, where the project files are
+  data\repos\<owner>__<repo>__<commit>\
+                           the whole project at that commit
+  data\scans\<owner>__<repo>.json
+                           a repository scan
+
+  <id> looks like:  pallets__click__pr3493__4d3db84
+                    pallets__click__commit-9ccb32e9a18f
+                    acme__shop__patch-1a2b3c4d5e
+
+The token is never written into any of these files.
+
+
+===============================================================================
+ 8. HOW IT WAS TESTED AND VERIFIED
+===============================================================================
+
+Automated:
+  - 149 tests for the gateway modules, plus command-line tests, all passing
+    on Python 3.10, 3.11, 3.12 (Windows) and 3.13.
+  - ruff and mypy --strict clean.
+
+Real runs on public GitHub:
+  - pallets/click PR #3493 (16 requests): found linked issue #3487, 3
+    changed files, 5 CI config files and 12 CI results.
+      * Every changed block of the real diff matched the fetched
+        before-files exactly, which confirms the merge-base choice (3.3).
+      * The after-patch files rebuilt locally were byte-identical to
+        GitHub's own versions at the PR's head commit (3 of 3 files).
+      * The project download had 150 files; 8 files in src/ call the
+        changed function echo(), which the verifier can now see.
+  - Repository scans:
+      * harshita-bhatnagar/HYBRIX: 22 files, 0 PRs, 0 issues, 0 CI runs,
+        0 test files. The scan correctly says there is nothing to verify yet.
+      * pallets/click: 178 files, 59 test files, 20 PRs with CI status,
+        13 failed CI runs, each with a ready-to-run command.
+  - pallets/click commit 9ccb32e: 7 changed files, every block matched the
+    parent commit.
+
+Bugs found by the real runs, and fixed:
+  - "no test found" was printed when the only matching test was inside the
+    patch itself.
+  - The "requests left" number was overwritten by the download server's own
+    number.
+  - Failed CI runs from fork PRs were not linked to their PR.
+
+
+===============================================================================
+ 9. KNOWN LIMITS
+===============================================================================
+
+  - Test files are chosen by NAME only. Tests with unrelated names are
+    missed. Smarter selection belongs to the retrieval module (after
+    mid-sem).
+  - The scan's CI column covers GitHub Actions only (last 100 runs).
+    Fetching one change reads all CI systems GitHub reports.
+  - A patch file that was never pushed has no CI results.
+  - "Sign in with GitHub" (device login) is not built yet; login uses a
+    token.
+  - Limits: 50 changed files, 8 test files, 10 CI files, 1 MB per file,
+    200 MB per project download. Each limit hit is reported as a warning.
+  - Live pull requests have no "right answer" attached, so they show the
+    system working, but cannot measure its accuracy. Measuring accuracy
+    needs labelled examples from a dataset.
+
+
+===============================================================================
+ 10. FOLDER MAP
+===============================================================================
+
+  mid sem\
+    pyproject.toml              package, pinned libraries, tool settings
+    README.md                   setup and commands
+    src\pinocchio\
+      __main__.py               lets "python -m pinocchio" work
+      common\models.py          Instance, ContextBundle, CICheck
+      common\errors.py          named errors
+      gateway\client.py         HTTP client (step 2)
+      gateway\auth.py           login (step 3)
+      gateway\links.py          links and "Fixes #45" (step 4)
+      gateway\diffparse.py      patch files (step 5)
+      gateway\selection.py      test / CI file rules (step 6)
+      gateway\fetch.py          the fetch pipeline (step 7)
+      gateway\snapshot.py       whole-project download (step 8)
+      gateway\scan.py           repository scan (step 9)
+      gateway\store.py          save / load JSON (step 10)
+      cli\main.py               the "pinocchio" command (step 11)
+    tests\unit\
+      fake_github.py            the fake GitHub used by the tests
+      test_gateway_*.py         gateway tests
+      test_cli.py               command-line tests
+
+===============================================================================
+ END
+===============================================================================

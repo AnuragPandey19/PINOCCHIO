@@ -1,0 +1,2112 @@
+{
+ "source": "Multi_Benchmarks.zip",
+ "source_sha256": "8463896558373faeee86ec5fbbb96e75d75a3196d1fdfdb993d48f1b81a597b5",
+ "seed": 42,
+ "design": "size-matched pairs within (benchmark, added band, removed band); normalised text",
+ "skipped_when_loading": {
+  "mac_metadata": 7794,
+  "empty_after_normalising": 3
+ },
+ "patches": [
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_SzFMV2018-Tavasz-AutomatedCar_351742666-351759763_0_585.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "86601476979ccd33d55563503ce1db935a4cf25db6ccb096a36d5f1ce3d9e518",
+   "cell": "Bears|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_7_3.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "ea44f33c1a429d7a6056ffb6ca05a36c11d625e1d7680e8a19b4cedf15a5c2a3",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_31_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "c4b61cb778e75dad43ba903421d2111c687469c2dce66d6cff74c48e27ba67e3",
+   "cell": "Defects4j|+1|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Mockito_27_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "a63fdd3278834eecbeae6f1cf2a51a6deb0cf083281ce991268712b69a8fe47a",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-111.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "ef8b1772b5799f3222cf3be5964ac727fe6854b5af571a29a1ab322993168786",
+   "cell": "Bugsjar|+16+|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-107.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "692215e72cd89c08d624850c46e67ebb46e7038599020c303ed2e1e95ddd6b1a",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_119.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "661c136d04f92967800ca024f43dec89deadaabd581991588e8e1b2c2db124c3",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_69273dca_0_1704.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "310739dc7dd313e1d2f8d21045a8cc2eec650acd80370d795b51c468d3c90123",
+   "cell": "Bugsjar|+16+|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Accumulo_a64151e6_0_1562.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "b28bfc052d5890bcffd5e38ef2ad8a8d8cc7b5843c8fa82f3916c6c98212fb5b",
+   "cell": "Bugsjar|+1|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Codec_10_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "3fa987cf6432f90aec0aca0fd22723eaeab2c2bae86608928a59e618fcc2ed54",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_70_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "fbe6355e4bee990298db251fd608b4a8654034013a3640a51557f2d084548633",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_a06a1584_0_119.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "eb7ad707c02588a89fe5b29180d33a15fb2bd63d6e6bdad238f9275fb61f6fe9",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-85.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "5a3daa8fcf31bb3cecc5a089d7b7b26ebae7993f2daf90aaf22fc8d3cf94afd1",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_328513f3_0_1603.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "99feebd82734b137fb78767f45d89a3ac604d59f433d37bc2cfedddcaf29c8e6",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_112_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "331f8d5ec7db711f7df5eb290a89f898ca037f9cefbd7f159755ce86ab396894",
+   "cell": "Defects4j|+4-7|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-72.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "d2d351022322046c6219d0b7c0f8c719b9a4016cedb5ad81ad8e1c829653561d",
+   "cell": "Bugsjar|+8-15|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Chart_9_6.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "8b9010b5ca741024ae335dc873bfdc85ab2d33c9d0bcb6d75a469ffb9d1789a2",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_338_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "9718642cdad62ccc20b657b4e1f2d034d74ce1a2f8f275cb890ca0cd39960c81",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_30_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "036bfd7b014db5a4fb15856bc8a398ceeec1a25042bc63c8d9f8dd0500357250",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_18_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "d0d0ba4f9d13de7c757e9fbdd3404a08a6c12b5f794223b7e846b37f9bf4689e",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_130_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "9bf9f57f12677804e849ffc78349a5727ae246f314e8a05331b28f622ea195eb",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_5_10.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "82b848cb965ae822028af5a2ad5745d5732ec2b7552bb61f534505e973181476",
+   "cell": "Defects4j|+1|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Jsoup_75_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "0aaa6cfe61d1921090e6f459e92b3f048b97820be450414b076ac52034c65696",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/camel/camel-103.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "cf6de7bcb72fedce41fa772bfab6327f9721b084471feac21c0a70557fa3133d",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_48_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "f9ef005f7ab53c255b0c32b6d632257b0a63ca7145e11df9d1dae47be5bf74ef",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_46_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "c0a54ff94bb05ce040bd5dd7233b27c379a68b09a228bd8a78d9b0b8e57f421b",
+   "cell": "Defects4j|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Closure_86_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "534313823dff2575b3fb1842904fa4cab9a1587ddb7c4e115204bb1a6d1e28ab",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Collections_21_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "55feeb9dda3fc269d8b70c772ab946c1f46551a47fd74ccdc9c4d79612bd5e81",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-113.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "535f8c6171e542670a13d3af5d9fab861b285a71a07ef09f8f4fd082456cc692",
+   "cell": "Bears|+2-3|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_40_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "46e00eb84cc3fba47925bf70193ed483df32aaf15e21c9bd4a233d93a2dfcd8c",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-115.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "bde22f86126610201953daa2f52e78fe594d27edd6390384bcac93846f5ff0bd",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_212_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "47fc8e0ab575df11c486216950cb5c2a1cd5d8ddf913081f830e3e769a3d385d",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Gson_31_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "a1b8580ccfd2a945ca958a0c173510b6830af30aa01771f3371eaba11f5a3540",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_171_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "1dd1c1d9ada9ae937e3c11b1efc89b960107767e2182ed2f9e8a5c7aceb559ef",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Chart_7_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "12905a06563a857ce208d85dfaeff519ec41c17dbc7314e927bf5434908b7051",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_a06a1584_0_176.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "d787f4e773e89377973bcaeff0037306aab4c2091e35b07cb9b825780167ae71",
+   "cell": "Bugsjar|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-227.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "bdc8b80a6ae7f7d016e39791b9e060203ba56310cd1e1b4f148cf94d1ec02439",
+   "cell": "Bugsjar|+8-15|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_105_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "99d65daa5e1b76d0dce5294ad47e364d41752ff220f883a67f2c2330b10f5191",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_86_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "29ce83b33a3af6b3479884c80aa03adf1dd4c1656d737bceafaf7203fe7f4111",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_124_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "7ba1ec080066b67442a18b9b8d44817831f6d1ca1f0c5acac9edd24b5ef81ff8",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/camel/camel-131.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "8ff4bc84482557f2edb163ee3b181b63cb708cd665bfdafd3675afd39b3b3429",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_217_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "49de23178cbb8b8c1abd01800c4356724232f60eaedbc868dca4d2e831c229d2",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-167.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "6cdb03cab0d2d2818c4a8fc7e694cd450a1a9cf5f45ee9811fa9222e3745de32",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_24_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "ee4ea00d955cc5cf208e3f1c11b9fda3efd5f9a0a7c2f01e0ade4465565315a6",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/camel/camel-19.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "477f375c568c2e394ab1f5af0c05c12bfb070f6047f452ad7c899f1c98aa693a",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-48.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "8112eaa0c2e701c79d3e4708dda5dfc3a16e13988b40a06b374549b3fc55f5bb",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_347_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "6ceffa375be2145f17be1a7c722301262fc9f9e843140c34dbb56ec9b96ca8db",
+   "cell": "Defects4j|+1|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_176_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "5ab9c7d789e543daef8fba6881afd972542af18c127040259072b178d5566d5f",
+   "cell": "Defects4j|+4-7|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_8_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "b0eab6ded3d5ad9155824d07d6eaedafe7a144b95e3fa8ded071c9ecf2257f95",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Compress_30_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "4408cf4231204b7b5282d05c52f8b494d1d67a4e4143c1299f9e0208ac0d4436",
+   "cell": "Defects4j|+0|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-20.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "ab407959258e526d105564b98bd96ba4afad7d7385a2d71a84f682c49ba0030e",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Chart_20_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "12f3fb94a24eb8efda30997be0a5965d239be5f158c90f1653a3a593d41b6f16",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-201.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "5b04b1973ab4e105aadf3fd5a571d220f7c124d9ee24bdf1025f65ae28699593",
+   "cell": "Bugsjar|+16+|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_133_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "4c1dae730d4113580b761d4aad8d3bb020fa69192a68cfdb9f97f0894c073e2d",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_120_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "b4d7c4bb14d1cbc568f0cf0a708770951056e1148517b0abec331230243bc55a",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_74_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "c194080299c0fa31654e78e3ab485e8ad728a71c82ecbf7b1e5f40c8197607b2",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Jsoup_55_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "5f8266761900d5956798a10d716b008a7c81ec6e27934894fb261c9b3583ac99",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_38_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "8664c9992875b2909c4b0fefb70f9edfd23ecf196fd0b3687b892c0fd9c4e67f",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Jsoup_85_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "1c9ac16fd7cb7d4453469b2fa0676f03898f26fce8ebc27a6c42d6ebf8f15796",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/accumulo/accumulo-91.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "2ab3d116319a29d5ae1644bfde0a9023ded1f97343f3b5def8ad79b35d364cb5",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/flink/flink-14.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "d7e2b7cd69acaa22401393b1042983ee4dd334040b0dac616e6bb4269045aa61",
+   "cell": "Bugsjar|+8-15|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_69273dca_0_83.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "b180456625c602f9eca065bbe6d011531c5075f0f5584be00235abd9040a5abe",
+   "cell": "Bugsjar|+16+|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JxPath_31_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "86e3a7593cb054c0e4cdf26adc8e54228dad435183bf235d6cbdcdd558f9158d",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_86_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "82f57391fa6d670e1afa858aa31e951bdef7e3a6b9d2800582d1a0d88de5e98a",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Csv_7_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "25e499d47d131b87724c22154f6078c62b33ac2533d93a9d3f28d36a702a4d4b",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_356_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "65d3ebb0c348652b9d4d978a552266b2ecf701bd674b85adad6a06bd303fb3c8",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_SzFMV2018-Tavasz-AutomatedCar_351742666-351759763_0_352.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "10d219d4f0614e39b4a69fa1724581d635143e114cd2a0b3a318685dca1ff693",
+   "cell": "Bears|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_a06a1584_0_1763.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "ebf48335bb902a70c1d2d3388deb5e90139a84f8221df5ddd7b01cb9f9388bd2",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_149_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "f14907b3ad82eb6cf8121c36cb6816210524581d8b60fe62b63590d708f91036",
+   "cell": "Defects4j|+2-3|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Jsoup_35_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "c393fcd8ee58a2bf5036f70347da74a05717d492dac8f7b93561f700523e8e8e",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Gson_16_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "2ba2871173f15d070594313efdd4ce2be65e066d357d79b3755d752518344ae2",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_182_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "dda005381adf25bde8685a6badd57e6b97781c253f084b125154455499253e10",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Gson_5_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "855d155b8cad78bbff5c7f492522d53b46753a53286b8f4783ad8b36b05e37ce",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Cli_57_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "1051e51cf3d3e0b6258b1821a4555a62fa4432afa6ddd3353a66489171252f68",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_JacksonCore_3_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "b0905054eef161ffcc734277e95d04bbea2f420e4da73162154cd65f396ce70b",
+   "cell": "Defects4j|+0|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/logging-log4j2/log4j2-1.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "1dda2a61e6f60ee9d3bc4ab44648506f8a5f3363b2049ec29f1b5f6b6f88bf40",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_105.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "d7426c2303f01db7dde0ac05ef23577b8b1a70bfa3297814b23363a8491a04be",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/Patch_Csv_15_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "1c433f7d6ca1d73ca4d307fa05c9be370238b7e178b9029b9e06d05c7e9838f9",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Codec_17_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "260a0b83c07ef99290fa25da078f4316226c2d4706f21fa76f022a295dee24fc",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_125_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "449aa73ac88d4b043582eed47ab2b87aa667dbce98903ff03bacfe80638f276a",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_140_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "4a8dbbdd0712c340101620f663634c33137d1c7a1f10f7e4da1604851d36d2d1",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_97_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "38b4b2fd9e945ee9a3e1f3495da576afded2095b8cc4c7051c667dcd33451753",
+   "cell": "Defects4j|+4-7|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_214_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "a7bcad9579381ce762e0576c633d82306359ee537fed664835424c2352646e6a",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-208.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "43ff3d1e82dd0b659c7375b108ccd1ddc5c4070edd011048a9a706fe9be0c5e1",
+   "cell": "Bears|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Closure_87_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "703ebc8e3ea6ac82a0bc6f4b790f01b5b521b30ca9d073452e5a0a45987c5310",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_353_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "b685da4bcd2101be9b81af3c1f14c823d6257f526fe8d72580e3c3644f000c8e",
+   "cell": "Defects4j|+8-15|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_121.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "315087b3950c4b724eebe7fcd12e9513c511f414d56fb445dc83b7d9133dc44f",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JxPath_33_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "3b55ebf1b4b767500cff5df1f1320921229f7fc3eaaeea1fb8a5e874895382ac",
+   "cell": "Defects4j|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_95_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "cbbdecb4626b293bb06df3cce8d5ec6dbafaa607a8689132b77c873f45a5ccf0",
+   "cell": "Defects4j|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/accumulo/accumulo-88.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "f1f7db9437508ac92f7e43c7ee66c158d28ac177dc465da284969876503c3e8a",
+   "cell": "Bugsjar|+8-15|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-84.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "56e0f26cc9a91039fe48ffa576486e486540e43dcda7242f17eae9a571584a9d",
+   "cell": "Bugsjar|+0|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonXml_5_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "793e3f14514f48f73b221c7784663e5c28a1adbe19f9c6ac9b583a5478e65fa3",
+   "cell": "Defects4j|+0|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-115.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "6ed6940e367f72fcb0e2c282eb5d49b2e70c7ea6d2b556593d7f61c70a578126",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_13_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "372cb33e7e48ca027c73632e18b2295f4259b45fe6659587f0354f23895907a1",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_SzFMV2018-Tavasz-AutomatedCar_351742666-351759763_0_359.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "f3adf47f0b5276cf144703f868179f910f8caa818509ceb2bd00a64ca28b31fa",
+   "cell": "Bears|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_55_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "3ee75c161f31662964f9699997156fe0d73cd9ac03da1b896dc2ec35a74742ab",
+   "cell": "Defects4j|+1|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Gson_3_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "d3c28b36145efcd52eeaa8c946b5333054da9484860f8cc9df8fdbccd3e199de",
+   "cell": "Defects4j|+1|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/logging-log4j2/log4j2-7.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "0e5a2f86bde07fd26a2006b01af8858bdb3e313848dc95de54d60ea4fcce99e5",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-79.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "ff2d7379c26c2945ffd5e76f500c928e37b991cc31c30e6557111414ea8b2952",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_118_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "d00a67a1aef403a484c15419435fae1aadafc2eb1961054b70cf0776f9c39933",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_18_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "fba5ba065404132b2c09ae440090aa825fee733dede2b988de599a42b56abca3",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Cli_36_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "b4831a8ff5354b35c37ca539cd562e1bb34adb9ed4c5f14be099c5aaca085ed3",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Time_19_3.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "abdd1f72b406833d26146bbe041fe7bb20d1a3b3581ac40f5cbd495a3d66bdaf",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_132.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "38eac6884a5e24fd37d2bab6d9fa706babf176210e966eb9c1585757c6c6145f",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-30.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "f0ea8f9fdadc08e6138e80a4ce0214226b1c15a17033502a242e1230ed6e8891",
+   "cell": "Bears|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_2a6c6409_0_25.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "5ebe4beb198ce090ad31de06608242e6ec360cec66c0ec85cd5419042fbb03d4",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-116.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "57b0f574795c6902e39c7d5500838104605eea3b358eccd93ccbd08f89a08b5c",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_24.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "b320d51c8a51d1be19741f65649e979e32fb7c11190a72476a29177a70fe8769",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_25_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "1ab5aeef79756fb49726f2cbf62f609a9b3db935c9acc74ad8aff61fc7ac4cd3",
+   "cell": "Defects4j|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Accumulo_15476a0d_0_1140.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "f13276ae308c1f1b74082f35b2d5c429d1bf522956b71f4aa8e93f6638f7d99b",
+   "cell": "Bugsjar|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-76.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "b002a5c39620818ce58d8f9b767c37e62b653081ab6e5ef9ed21a854f68628e2",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_596ccd59_0_1672.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "c46bc7265fd017e543586302484a44ac309509d6bf8c83a01d01ef702c75183d",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Collections_6_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "df5f0f7c6aefcd7c8b5730d2b0f83cac423dce0fc67806a55442c9364d9a699f",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_75_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "73c60aa406c4957ac40fba3ed6740f338cbfb8eaf444706491a6868fd472a3f6",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-13.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "842254aee37d694f66622ade381d694132f288863868e8d4c8832509fbc961fb",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-100.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "14121812d71cf3ae9c712364b4851acbe6b14802603b13226db31dc950c79a49",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_a06a1584_0_32.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "b816f66249245adbfb90d79d8a26a6cffdb833e5fa832d7a934bc78213f6dcb9",
+   "cell": "Bugsjar|+8-15|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_62_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "606c0aa389ab09d6d9e350f2580875165d6a59ee74919bd383587f74c6227208",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_129_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "0ad53522ee78c29299de16e59d1bb7bba5cd809a4ba888656cca7edff0237c7a",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_217_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "6d43ce269e6190bc02ce4ba61b4c074403e6c89cfe7a9c1e94033095246cbb5d",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Accumulo_a64151e6_0_1537.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "9baac9cfa1cc3476c062b5cfe53f7016dcebba427873fb370ab33f160862557d",
+   "cell": "Bugsjar|+0|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_185.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "5a0a6737ad91e04d168a0018c4bde543341764ca88f1ad1f86164ed602b5b6c9",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_91_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "ffd1fc091e61551dc25eeddf94223e536acf4c22b46fd53453ef3528d0b3f872",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Chart_24_7.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "3e1f5438d1599e6dbbff0d8b3699425eed6b35a964ad6c49c48b04f6b3ca2e0b",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_265.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "464f9355b2853828828a7c1ac5c310d71b7d0b36fb56856a2e3e108d96053162",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Closure_251_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "fab3b015b1d8c0c0fa18b9390bb45275680084ca81e66615c1dc37ad83ee4c8f",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_1735.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "d67fb051f418d268997383d1f7962e58195025db89b54d05e566427e6324c252",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_69273dca_0_24.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "647b88487c4bb910c2e511428c1a9e949765fc58b40ff535ff685c32b034dae4",
+   "cell": "Bugsjar|+8-15|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_traccar-traccar_255051210-255052458_0_72.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "04bb2bcb6ddcf8367eb04d405c9d0c9d07b34263e3549f49d6cfc43262ca6e80",
+   "cell": "Bears|+2-3|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/accumulo/accumulo-44.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "28f09bef295db9d8ed8c5378ed4e3ff5fae23177f15de270a725fed2b845e071",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_16_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "6365cf7143a2fd1314b2dc7a62fc319ebb3a0973b0de3461dd54ec9073c298fd",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_88.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "d6ebd15f8cc384fbe4782efc870952516326609ef74901b9cf2648152ab434dd",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-108.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "a2e1289e9107f1e3f0735f58edda47c1c722ec5eedb04cde2f3f8b52a3a08497",
+   "cell": "Bears|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_108_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "3b43ae6dfe9f50acb492ca4483e3091737e664b830ce845d5646a61e558126d2",
+   "cell": "Defects4j|+1|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_SzFMV2018-Tavasz-AutomatedCar_351742666-351759763_0_539.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "3b72ee3c7461c0ff5fe0b856bcb9495da1a4a5e5eaf6c157189777d5ad173d65",
+   "cell": "Bears|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_11_3.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "85d8f2228807450e687354c87e6afb5b05f72244e903c30ead20608e60f0e271",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_48_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "e7a83aabf12d16bc3039da824a4e27edea6071af1989f195c3298787e0adfa4c",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_88.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "ae9dac942636187a4505c641a719e6d93735b89c2caa8dec6cbd98155ae1016d",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-211.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "ead7daf213de276fa024a3619332684a9278b1f3bad4649b2ab3794f21a40f85",
+   "cell": "Bears|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_dungba88-libra_436514153-436524727_0_256.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "264c60fa5cc85eb5585659bacb4ce0d260ddd535877c01162034a14e78c0ad73",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_328513f3_0_70.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "ec9961b14e44b579809d8b45d23c85abd19bc05e7e9cb996a851bd00c21e5768",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-66.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "780ffd57564fe63338847309f5b1af21efc1a76cc0386d4521ef6177fa83bc8a",
+   "cell": "Bugsjar|+16+|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_101_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "f3c554e5c48c7b2e9bf9fe0e1feb2755918d0f79068594eea142d79fb978f00f",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Time_12_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "90577ed3d9a351e627f4722946d1312565ec1a370a7807901abe651dabf88352",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_55_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "23c9c7ec7c3f9d0ed2951b4819e129398939403b36d0aea9cae87833e53d3516",
+   "cell": "Defects4j|+1|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_281.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "94d2bc5e4c6832cf4b6b52833fb455a9cdda68942e5475e5d11bfe67197401ec",
+   "cell": "Bugsjar|+8-15|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_157_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "f90efc23ca67c4f531d73a5e4eee8864af0f9deaa7d93f7fc6d21667584ee2ca",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-65.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "660589637d25163d6d8eb0b4c34dcb691bac9660a80702cdfe584617574f0bea",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_51_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "a5f6c379e41b99d82ea6c0a01456d9ce5aeb568cc2ed77235cb196beb3d7a3ac",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-43.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "94277ae3fd6f55c80aad15bbf37b805e2fcc7164ce1c8f117e97cad2f6fc5edc",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/logging-log4j2/log4j2-11.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "68e9adf6d3f12ee5b0a9495a398116f7d6ce27df8e0dc1d2bf8b7ba48033b865",
+   "cell": "Bugsjar|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Gson_10_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "e6a9c4acb6862d5ed1ed5bbd9afe447ee7245c25e2a49fc9d32ad814af6bed2e",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_11_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "a3419fa4c1b2686040f69bd3534d3d9db3481b7437abc239293e7626b7d99ffb",
+   "cell": "Defects4j|+2-3|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_traccar-traccar_195128524-195455832_0_912.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "99b950594b182963b66b6dc055764bf56aaa066b33b452443c33c0b1eb35b14f",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_faf99727_0_158.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "42155d92ee2cd7b22ee731f5c2d1465d1f82d1f22abf539f5a89b94be93ac6c8",
+   "cell": "Bugsjar|+8-15|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_168_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "482090ee8239908e90c4a016261485417f15f5f2e2c62767ac3b5a321db06ad9",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_SzFMV2018-Tavasz-AutomatedCar_351742666-351759763_0_505.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "535ac845e107e90fdad81483fe7dbdda4c22314cf835f2c1868343636f96e343",
+   "cell": "Bears|+8-15|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-83.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "833cba085733e0563a45100dbc0b7f3f13d9aa8efb67ee467a491fdf08c6d6a3",
+   "cell": "Bears|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_20_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "e80551fcbb16cafe206418025b04ee8492ac0d45c07f9b2e42c64db80dee6d5e",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-161.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "0cfee60101dbfa54b1d5655684e32e53db72d177d6cdf7f1ffdfa3cb1c6a28d5",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_65_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "4a83c6dbf49c437eb2eaef3db5ceb09dbc64543001f3b5663aad103db4e386d5",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_76_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "f0ec5cea62e6da34fe5f2c3308931206bbbfe29bd61ae1fda33ba37ebcfbe8a6",
+   "cell": "Defects4j|+4-7|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/Patch_Jsoup_40_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "a4064f9304cab037ec135df17aeb284a6b7809d53ac497bd3cc9a4ccee131232",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-24.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "38bd7fe5b3fa8de04ea38ed04c3fb819fac93fb86e5d07c34e2a4bc13ead5cdb",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_50002_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "9c8c2523b111ad4e568e392ecb64d5fe5975c5eb76a7ce4554d6d3cc9927da8e",
+   "cell": "Defects4j|+0|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_traccar-traccar_195128524-195455832_0_1489.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "8b538645bcf0c94f883e618f5c3a7b75731e1bcb1f9e8602505443057d796d97",
+   "cell": "Bears|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_80_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "6f1d9e237cf4ba80883adfd6f3b539e084974c2fc3b925f8ae9c96d0c70a2917",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_258.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "4e9a0315663c211c0cd9fdd339312e9b2babb83b7d4812dcfb0661a7fb99c60b",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_596ccd59_0_99.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "266fd9eae2bc25cb7f496b1740fc9cdb57ae28d08a96d98e878065dfe0b5b22f",
+   "cell": "Bugsjar|+8-15|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-5.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "a734376241e5ccc903669e9548d4c15c2f504102908afda55911c500badae824",
+   "cell": "Bears|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-1.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "02e12c36942aa785b719f9daef29172c9c4dfd778e9aef19d3a9aee817aa7a71",
+   "cell": "Bears|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_26_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "691adef4bde3c67fcc1c18d717bcce9ff2944e3f0010216ce330d4d838d00d37",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Gson_4_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "f6ce231b8b646f7385c5b3a13b72bf95b38b76e6f2cabc90e0e9a291c8115a8a",
+   "cell": "Defects4j|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_29_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "3447d5461b2ce25f5b512157ad4466884b063c234c2ad4aebdaab3f7b6ead10c",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_596ccd59_0_263.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "350c29062b777ec977e2de19b00c632b396e3ff93e8d665370292717e372b707",
+   "cell": "Bugsjar|+16+|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_150_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "b68dc04a47f964980b8a23c40b236b5bc11b1e1528edfd25a8d536fdc316736a",
+   "cell": "Defects4j|+1|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-38.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "d2a72a5b9882f75171dc0ace8744bb263a673cf2a9961f91d4aa411e68b73a6c",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-47.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "b2f9599b644c655c87fbe1ce0dedb6584ee189fefe01300a9f1a7c75c86c9b23",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_89_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "08873e0d6ad50a5b8ee1bb61473a9c96a3962ab512e30753d66b1590c95a2292",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_320_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "47adba70a50b296e7e14b8ae0653e923078f93bb394fd10ee93de6a9c29333c7",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-169.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "f5684f49dbb88d181107d3b3b202be0def25a339a0e1c12eb39fa05f7ca7c226",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/Patch_Gson_6_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "b13a4bbd3b253eb455a615d47d9ee67092faf6bdc148659a0b06b1b7de90cb6c",
+   "cell": "Defects4j|+2-3|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_304_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "f5c6456e17da13668d247088ec49b2bfe70474fc4c79bfcbf0e0f8cd8153fb9c",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/accumulo/accumulo-54.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "b83f0e0088596ef80f3d75163aff9935cf4977d14107aa6376adfb0556c6c5d5",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_dungba88-libra_436514153-436524727_0_823.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "9309a5052d45fd0313982d7d1ca0fc5a5925476de948624aff3c9e28752761b7",
+   "cell": "Bears|+2-3|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_68.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "484aebfbe07dc67d891a7412e88c3061bb7ed9b281df11d6d0f7ff2578684604",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_31_3.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "c4b61cb778e75dad43ba903421d2111c687469c2dce66d6cff74c48e27ba67e3",
+   "cell": "Defects4j|+1|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_8e5867ed_0_24.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "c3ffcf538351d2fd2046a70edfbb48ea9463169cee0cadf483c898b8cdc740fd",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Compress_177_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "5956436882f6eaaa8d2f0951d56bc629022040bce367db45cf16ec26cfba0b46",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_60_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "d700794d2fe187b7dfeca7e3924ba31f7368172cb0e71179e6934722f98e5a41",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Cli_1_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "6c9b71bd3f69506dca093328d047a22c674f16effcfb3c36351a8ec169279200",
+   "cell": "Defects4j|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_133.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "ef8c0ac1cc4f7075d16142853581ddb1b753c235eaea1384eb698b88eb1a2429",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_205_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "75e034dcef9eceaf8dc59ece45008ac9e274fcf1c47845c87f37bfef0a2ae2b5",
+   "cell": "Defects4j|+0|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Compress_41_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "7d87ba0b8a18e26ad65b952d4bc79df8251de44ca864dcb3e717967ad54f0483",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Compress_141_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "9da8ec6a13963613c83f95fc363c6c9fd3f15789a9f6b4d6e2e6837fe56bc069",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_1734.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "11c643bf41fb2cb55d556b3f9219ce571f6ead3b22d89bcc634064f3aea9294d",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_293_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "8a18487057bad058cf72bc673e7c97a13730f99c58517482035b378b8bd05840",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_164_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "0669d65b0710fb7a4ca99bf5b390a147076af52d8c96d2a2cf085d4991d9254a",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/maven/maven-30.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "d9efb756147cb26ee6f40511b2faf482f73119b324b3cd0f706508e362a3b70e",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-34.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "b1663974dffe37ae513f2b8d251194a82915d1e6d6934648010e85b3e35a818f",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_1744.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "ea4a19bd1603a2653633ea6a03cabcd03dd85793e3a910768646a299deb37478",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Compress_20_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "74127e2161347a7744bc0168558a048ca5ba5c2bb6f94e6f26754ba139404c6e",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_172_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "e62399db52cc85036335162d27658b4f765b1101ecc8333eb377f89a407e7e1b",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_dungba88-libra_436514153-436524727_0_759.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "674fadba61cbff668baba3f46b8575e7d98dc1abbc2c1a28ee69b16588e6cbed",
+   "cell": "Bears|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_64_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "bbd1e395e4a0498aa48b8a499731123e1c851d57350734ee745926a85bf263ab",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-19.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "717eba34963fbd8ef7328768bf919a29fe6862b7282540e3f3d952e377ae0f22",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-12.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "fe4dda406efbe0beaf8fccbc4796f8a6c8db82ccd537baa146fceefc6247ac4b",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Jsoup_62_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "207daf9dae4a3d118446c7aa0e9af905d4ac79c8dc28ced93b6f99c71183b7f1",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_70_3.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "3872e565fc68eb21ce114ead8f4e3f134b82d23237d27c3c93d57699f6a2b35a",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_61_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "f404cd56e36ff5261c66173497e5da969f9f65845f5a94c4b81eccc36cc471d1",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/Patch_Cli_5_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "0f84ff34c228f061007b54bb9a590d610c109fa42ea9fd52935be37f89b9d14f",
+   "cell": "Defects4j|+4-7|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_38_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "d146079c9131bd8bedd1e5567b24de637259380282ee975c2a00eb1ee1462be3",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_35_3.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "cc8617abaf65832013f78938e4ba06f7017243d1aae8171460f9b60409da6336",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-140.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "c2211d2b10f4acfe0d17f16a6a686bf5279163e4a4cce3c4b0a9df22a2b547a3",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_268_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "fec19ad59411d9ba490d809fbdfbc56501872d3baf9b09cbc5f0835906358636",
+   "cell": "Defects4j|+0|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_130_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "b5c5bed59f53f57ce2b6c4dcc34e280e679b9c2a247504827819e6ad4aaf1721",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_8_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "26d5e21186fc58f549114e1449768d89ffe7c9b9a4dab90d3a0116c7efbfacb1",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_JacksonCore_16_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "e6361a9665891e94aaefe1cb8eac7e707042f557571f0d5531af5ad183e2e880",
+   "cell": "Defects4j|+4-7|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/commons-math/math-60.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "f2bf08fd819c7ba91c2e98f5dc96dda50b8507d27d838f4a0617ee4da76653ab",
+   "cell": "Bugsjar|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_dungba88-libra_436514153-436524727_0_154.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "1982be7b1574b21e082c99caa8e8b3c48bf1e0a83daf3cb0e29a37fcbdfd616b",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Compress_125_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "f9377dc4d49840e2db3e322bcd251f3e22aa0882b4de5732a72219c5b6874cdb",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_14_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "20e7014a2d8aadeb040dc50c399209194682094c370740bf2601f43dfb836ebb",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Jsoup_76_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "d823de0c20859d8aa7884aba49700aa1675708d9c2a5db9d00331db54280cd08",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_13.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "c6128b8e3c74641a906a8c3e652a08f655844d7f6b51d0f42c105e409200197c",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_38_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "658e410d913b204fbe3e9edf882a24b8c5ac451db20fbedf8d4818c3f6801135",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_JacksonXml_3_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "8f3c9a5d186b06691cd4bf65859c0bb4cdd74cd1995466076e47c20dc85bd17f",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-195.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "4f03034ef595ba7ed9b5926dbb45da71d89c983bd8926399683146a419621609",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_56_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "61c75eda9340b2e0f829c999107b4ca301ec1e47d2b1c37fb834ed02c5de8aee",
+   "cell": "Defects4j|+4-7|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-6.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "921edd0584c8e55ad0c008c4192b39a236db38c4be54eac89fa700960a5dc751",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_596ccd59_0_27.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "2d397552ea7e0b76615bed38480ea8d881a18750237928baba19ae1715c517f2",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Closure_134_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "3c94cf9f1ad3505548eb16a8f3b62a40a4156d9392b43aaad5c59a2f0823b4a7",
+   "cell": "Defects4j|+2-3|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_596ccd59_0_42.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "12b22f5c191670aca07ad0092034ee1f966b6a8c09b60d5d2e4ebc33d88a8a66",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Closure_84_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "63ee462e14886cbd1563f9c1270ade5c66b83566ac49381f47c4a68ccbab4f1d",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_8e5867ed_0_41.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "580b9b3660f889395dcf0140f74aea855afa4b483cbe8a00b6bdbfecea9e6af7",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_190_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "75336dde6ed97ef0c843c9c4f00585a225570db4eb1dbf681750c1104b735a4a",
+   "cell": "Defects4j|+4-7|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_228_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "c6be2309b4d4b8a8914ad289b33bba6cd8a1232c69d30c2bdcf17f7839406225",
+   "cell": "Defects4j|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Lang_70_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "24f3ff0a322b24a31a495ec38bf34ed29a83c3a2d5ab0bf2abb4b56d0a819ec1",
+   "cell": "Defects4j|+1|-0"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_34_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "4cb4c021a1e12f93a710de910608fdabaffde14ce6e0d564263d7250ea6fcb6a",
+   "cell": "Defects4j|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_290_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "449399014980fa9d2c838b2963fccf9e9f8a59b2e949f68204fa0c18065da603",
+   "cell": "Defects4j|+4-7|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_8e5867ed_0_40.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "fb003a499c548cd766e16d822893b5ad58912253ce9700bdc9760fdea9492ce6",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-150.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "c06657b80535ed3b8fc6d1c81954d33e12967b11e685fa5694744b7588b66f19",
+   "cell": "Bears|+8-15|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_296.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "74b55a92abc28d4736842f7d25f954ddf7455acd71f0482f5a8b86203a1522ca",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Closure_177_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "bcb1fa17b78d0a3afbbf169ab2289d1c1af8a2b419d287a2a51468231dd4ded3",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Collections_9_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "92a6da6955dcdd1062dd70fbc298ed7ba798212e8a4f6016258f77c3ecee07f5",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_58_4.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "ccff212518e5a68d0da94a651d42a459e4f57e4f1b0f794d8b1bf346fbc7bcac",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_dungba88-libra_436514153-436524727_0_286.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "c6337f7b0adb565718f1cbf405462965fa9e3136ff9645a897e95dfbe1a2fa98",
+   "cell": "Bears|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bears/patch_Bears_SzFMV2018-Tavasz-AutomatedCar_351742666-351759763_0_308.patch",
+   "label": "overfitting",
+   "benchmark": "Bears",
+   "sha256": "15f6799f7b09fb2558349abc728f242a16438dc0017726573a5546f5a1a102d1",
+   "cell": "Bears|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Csv_71_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "c8d36ec9ac38aef0ebfe3efb365e3d0913f3728280946fda8db0e48457ccdf7d",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/Patch_JacksonDatabind_96_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "24b1e08b09aee585f3b0e6435099d3b8fface68abf4f3cada04fbc52578f52ab",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_2123f780_0_1577.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "aa081c5612817d8737e350ba587ef845f8b3cf4e3322022c7dab2e35cfddc75e",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_68_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "57bc677efd1bbe77d80ce2801b5cfe8502d5bbc374cc5598d7e383e2bfcaad56",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_34_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "965bcfe13c7ae447b183553b40a489c49f3a2e93010748465fbf886352c3f59b",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/Patch_JacksonDatabind_96_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "b0a809838cb9b629fae39dcec7ba8a8908312a697dde5688a4f9d5f1923524f1",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_328513f3_0_33.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "7ad65c1189548bd53d57ec3a49e24626611af577afb99d77b655fb53764e4608",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_101_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "9ee9864b2b30f6980b2d32d99c2abeb72d558399f2ba0eb8b187858414fa1d8e",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Jsoup_13_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "712abc73e1b14d96b8bcfe10fcd912d3b6dc256be8af7c165774bbb98094e71d",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonCore_57_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "928e0ceae377a05b8084afec655173f262fcc43beb87d9275507c307d9ff3ef7",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_90_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "ad0c6561bbec7afe3328e3b4a17901f2f75a6fd1bacd8283dbb9a4750d93576f",
+   "cell": "Defects4j|+1|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_5_7.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "dd7f95f4e04af1fd17e8a86070a4e3f5dc3fb1ed018cc4258f6cdb10ae2982e3",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/accumulo/accumulo-69.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "9029dbed0209b853fea494bd7807fc82527813c51ba46349e4eadd8ad4554358",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Csv_64_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "dae7da3cb9e7d735aca9a8f2c94b5316f908fd6b571765221cc40d70aead3827",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Lang_119_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "fa5bf04fe5f99333bdb490cb0eb2b959bce3866de88ebabd11e89fc7a8fd22f5",
+   "cell": "Defects4j|+2-3|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_f6dd42b4_0_71.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "3aaa1ca997a40412582858616476d15b2b8a77b36cb0f9c799f7ec8c465a1118",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_328513f3_0_5.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "564cf8c4d66a5523ce7e5d89cc1302db02f5d62a6928a9065a42977bbfbc9c81",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_85_5.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "448236633485c68d59ef91bd97ab50c417458960b1ca04e641e10b98eb3903d5",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-154.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "3a7ca682c6a00e83125aa91e6ac2f83f3978d2d9ba5b743936701b4d9b8e5af0",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-31.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "d7d9e9318648862870b8d763cebc351d5534b3c65bc122d37ee752a7668a81f8",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_95_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "bb9d456cd73ab51c788bb01fade57991bc22dc823cc43d0404ff72e770e27b60",
+   "cell": "Defects4j|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_JacksonDatabind_70_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "8cd7dfbf42ab5273b9e7979727677e2d8631fdaecd729814d695bb2c5bdaf766",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_8e5867ed_0_4.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "0b761df0e0924998a2fa18836006db9cd3df7b820d9ec90e58944e75d5a42198",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_66_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "2c0e8d206537abfdddc8c14cf2d17f9ab4a2629706fa1270894e3ab50f1bc878",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_101.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "1ff9742709c0b4b9cde5c6066062232ba63f995932bc421ef313c2dc4ab178bb",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonXml_7_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "04c92af1df596fa418cfe7a5ef97d5b0d75dd8084453f4f4cfee9cbd014393f1",
+   "cell": "Defects4j|+0|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Compress_14_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "5391a2634475334370f9b192f499bb85dfd0913adae3b13b42a202062922d5e0",
+   "cell": "Defects4j|+8-15|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Lang_78_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "db1df7ebc97e8053006c7b595f7f06df762fb5368cf86196440c8424f9fa8fbf",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-70.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "ed639df1cff6d4682d637b9385bfcd6f0a417ec1f98da3b6d34c3c514c3ef4eb",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_a06a1584_0_76.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "de0e8536bf907c4fd901215edf7e00feb36700b3fde402fad4f4f4e21110e991",
+   "cell": "Bugsjar|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-217.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "ccd01cdfdd21b8eba9eef440e83628e3d190d90132ff2a8169af0acaf31f8c60",
+   "cell": "Bugsjar|+1|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-232.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "dccee82874740d405b1c28876c6fc3d3d63b1ef78531e89b771016a99b02e255",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_9e0c5ad4_0_16.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "e445acaa3202f52750e9800e81a7d3e471b025d779aea80e5688f63d20a1b9fe",
+   "cell": "Bugsjar|+16+|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_328513f3_0_128.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "225d3ae406c6b7e8324d1b56a25ea6254a18bdd3644fd652decd20ee06dfe728",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_33_4.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "e256711593530e4cd3e9baa950bc8bfd0430ada50599459ee7571d086e2164ca",
+   "cell": "Defects4j|+4-7|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_57_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "3151fd72edb9b0d81c645f77ff29960b9ec03d8094c092bd54d34cc8e10e2db0",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/Patch_JacksonDatabind_24_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "ad227ed0dd58d71e104329db0cb31bf4fe2d092b537d24e428c9ae3ab388e7ad",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/jackrabbit-oak/OAK-46.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "53b48ae0ee89844cd344ee69c683e082685b56ef2c5fe266448897f8c415a7c8",
+   "cell": "Bugsjar|+8-15|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Closure_122_2.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "61381d2fb1041852d9172fa6ba88630c27b976cbf59b2f72b1a174822e3eec40",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-25.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "fcbc35238822b2c69e4c0f25106d8916fec046617574df620dad51469e60811a",
+   "cell": "Bugsjar|+4-7|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Compress_138_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "c2bda5876f0178e7ba683a2875d0795024440ca213dddf7b9aa1c864c70add90",
+   "cell": "Defects4j|+1|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-103.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "2b715ef703b1d2fc52ee7704462b586211651e73bca810b5c2f5843d4d18abe1",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_Jsoup_143_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "153fa3e8d9b51a6ab7cdca44d17cda1da5f11d8445aa0dd144ffacd2ba982011",
+   "cell": "Defects4j|+0|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/camel/camel-9.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "3a3d05e83d2877733c34c7c955e94289e5d37b0d0115d3742b0fde798a2a677f",
+   "cell": "Bugsjar|+16+|-8-15"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bears/Bears-57.patch",
+   "label": "correct",
+   "benchmark": "Bears",
+   "sha256": "77bfa8d1b9bab510ed523dabc5987f1fea00c891047093ac9191a87615a5a8e1",
+   "cell": "Bears|+2-3|-16+"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Math_46_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "98e5dc496187e0fac2edb9720997964cab035a616a34c349974d295e3f694285",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Bugsjar/wicket/wicket-162.patch",
+   "label": "correct",
+   "benchmark": "Bugsjar",
+   "sha256": "94c9d50b0525e946bea9b11d3409535f3b24dd0ce0f5ed5d5b8b96878a20e93f",
+   "cell": "Bugsjar|+8-15|-4-7"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_8e5867ed_0_64.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "4e611eb9c1d9b97070e157f904352ddddc911f20824fff973b5109816d0cb1e5",
+   "cell": "Bugsjar|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/correct/Defects4j/patch_Lang_6_1.patch",
+   "label": "correct",
+   "benchmark": "Defects4j",
+   "sha256": "7967dc43d5713a0d69e25012071c93afc03e89e3d4886c6b6829d3ab981c6be2",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/Patch_JacksonDatabind_199_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "04de446d2a6c90c71fd6dbb76ddf948e6b57cad345c3eba3006dd01151b48394",
+   "cell": "Defects4j|+1|-1"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Bugsjar/patch_Bugs.jar_Commons-Math_328513f3_0_1611.patch",
+   "label": "overfitting",
+   "benchmark": "Bugsjar",
+   "sha256": "1f2ca003dda326500ae143a1228496329bb54c68194dce4fe7ec8d9f58ba900e",
+   "cell": "Bugsjar|+4-7|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Chart_98_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "d46aab389cd23b5c4fc21f83838d171391db41bd366d9fcf6e25a2375db84f39",
+   "cell": "Defects4j|+2-3|-2-3"
+  },
+  {
+   "patch_id": "Multi_Benchmarks/overfitting/Defects4j/patch_Math_250_1.patch",
+   "label": "overfitting",
+   "benchmark": "Defects4j",
+   "sha256": "a40f33e5d54dcd323a935f41d7504eef984fac02b79082b3683709f91c87556b",
+   "cell": "Defects4j|+1|-16+"
+  }
+ ]
+}

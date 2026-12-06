@@ -1,0 +1,206 @@
+{
+  "catalog_version": "1.1.0",
+  "description": "20 redistributable developer test cases covering language parsing, dependency traversal, knapsack budget allocation, and compression invariants.",
+  "cases": [
+    {
+      "case_id": "case_01_small_python",
+      "title": "Small Python function",
+      "language": "python",
+      "filename": "math_utils.py",
+      "expected_behavior": "Extracts pure AST function definition and bounds, packs within 100 tokens.",
+      "file_path": "cases/case_01_small_python.py",
+      "is_protected": false,
+      "recommended_budget": 100
+    },
+    {
+      "case_id": "case_02_large_python",
+      "title": "Large Python file with classes and methods",
+      "language": "python",
+      "filename": "pipeline_executor.py",
+      "expected_behavior": "Extracts multiple classes and methods; knapsack selects highest priority symbols within budget.",
+      "file_path": "cases/case_02_large_python.py",
+      "is_protected": false,
+      "recommended_budget": 500
+    },
+    {
+      "case_id": "case_03_java_class",
+      "title": "Java class with annotations and interfaces",
+      "language": "java",
+      "filename": "UserService.java",
+      "expected_behavior": "Parses class structure if Tree-Sitter is present, or raises GrammarUnavailableError without crashing.",
+      "file_path": "cases/case_03_java_class.java",
+      "is_protected": false,
+      "recommended_budget": 400
+    },
+    {
+      "case_id": "case_04_javascript_module",
+      "title": "JavaScript module with CommonJS exports",
+      "language": "javascript",
+      "filename": "auth_middleware.js",
+      "expected_behavior": "Extracts exported functions and middleware handlers; compression preserves contract guards.",
+      "file_path": "cases/case_04_javascript_module.js",
+      "is_protected": false,
+      "recommended_budget": 300
+    },
+    {
+      "case_id": "case_05_typescript_interface",
+      "title": "TypeScript interface and typed classes",
+      "language": "typescript",
+      "filename": "data_models.ts",
+      "expected_behavior": "Preserves type annotations, generic parameters, and exported interfaces.",
+      "file_path": "cases/case_05_typescript_interface.ts",
+      "is_protected": false,
+      "recommended_budget": 350
+    },
+    {
+      "case_id": "case_06_cpp_template",
+      "title": "C++ template struct and header declarations",
+      "language": "cpp",
+      "filename": "vector_pool.hpp",
+      "expected_behavior": "Extracts template struct and method signatures while preserving headers and includes.",
+      "file_path": "cases/case_06_cpp_template.hpp",
+      "is_protected": false,
+      "recommended_budget": 300
+    },
+    {
+      "case_id": "case_07_interdependent_functions",
+      "title": "Directly interdependent functions (Caller-Callee pair)",
+      "language": "python",
+      "filename": "order_processing.py",
+      "expected_behavior": "Resolves Tier 1 direct invocation edge between caller and callee; prioritizes callee inclusion.",
+      "file_path": "cases/case_07_interdependent_functions.py",
+      "is_protected": false,
+      "recommended_budget": 250
+    },
+    {
+      "case_id": "case_08_cyclic_dependencies",
+      "title": "Complex cyclic dependencies across symbols",
+      "language": "python",
+      "filename": "graph_nodes.py",
+      "expected_behavior": "Multi-hop graph traversal detects cycles gracefully without infinite recursion or stack overflow.",
+      "file_path": "cases/case_08_cyclic_dependencies.py",
+      "is_protected": false,
+      "recommended_budget": 400
+    },
+    {
+      "case_id": "case_09_duplicate_evidence",
+      "title": "Alpha-equivalent duplicate function bodies",
+      "language": "python",
+      "filename": "duplicate_helpers.py",
+      "expected_behavior": "TwoStageDeduplicator flags alpha-equivalent code and eliminates duplicate item from selection.",
+      "file_path": "cases/case_09_duplicate_evidence.py",
+      "is_protected": false,
+      "recommended_budget": 200
+    },
+    {
+      "case_id": "case_10_irrelevant_evidence",
+      "title": "Irrelevant boilerplate and test mocks",
+      "language": "python",
+      "filename": "legacy_unused.py",
+      "expected_behavior": "Low priority score ensures irrelevant evidence is pruned before knapsack packing ceiling.",
+      "file_path": "cases/case_10_irrelevant_evidence.py",
+      "is_protected": false,
+      "recommended_budget": 150
+    },
+    {
+      "case_id": "case_11_protected_evidence",
+      "title": "Modified patch hunks and regression assertions",
+      "language": "python",
+      "filename": "security_guard.py",
+      "expected_behavior": "Protected chunks marked is_protected=True cannot be dropped under any budget condition.",
+      "file_path": "cases/case_11_protected_evidence.py",
+      "is_protected": true,
+      "recommended_budget": 150
+    },
+    {
+      "case_id": "case_12_large_evidence_bundle",
+      "title": "Large multi-file evidence bundle (50+ candidate symbols)",
+      "language": "python",
+      "filename": "multi_module_bundle.json",
+      "expected_behavior": "Knapsack DP packs optimal subset within integer budget without exceeding capacity.",
+      "file_path": "cases/case_12_large_evidence_bundle.json",
+      "is_protected": false,
+      "recommended_budget": 1000
+    },
+    {
+      "case_id": "case_13_empty_input",
+      "title": "Empty source file",
+      "language": "python",
+      "filename": "empty.py",
+      "expected_behavior": "Returns 0 tokens, 0 chunks, and SUCCESS_WITHIN_BUDGET cleanly without exception.",
+      "file_path": "cases/case_13_empty_input.py",
+      "is_protected": false,
+      "recommended_budget": 100
+    },
+    {
+      "case_id": "case_14_invalid_input",
+      "title": "Binary or invalid UTF-8 byte stream",
+      "language": "unknown",
+      "filename": "corrupt.dat",
+      "expected_behavior": "Safely decoded with replacement characters; non-crashing graceful fallback.",
+      "file_path": "cases/case_14_invalid_input.dat",
+      "is_protected": false,
+      "recommended_budget": 100
+    },
+    {
+      "case_id": "case_15_malformed_syntax",
+      "title": "Unclosed brackets and broken indentation",
+      "language": "python",
+      "filename": "syntax_error.py",
+      "expected_behavior": "AST parser catches SyntaxError and safely falls back to verbatim retention.",
+      "file_path": "cases/case_15_malformed_syntax.py",
+      "is_protected": false,
+      "recommended_budget": 200
+    },
+    {
+      "case_id": "case_16_budget_overflow",
+      "title": "Protected evidence exceeding requested budget ceiling",
+      "language": "python",
+      "filename": "large_protected.py",
+      "expected_behavior": "Triggers 4-step recovery ladder and reports PROTECTED_EVIDENCE_OVERFLOW honestly.",
+      "file_path": "cases/case_16_budget_overflow.py",
+      "is_protected": true,
+      "recommended_budget": 50
+    },
+    {
+      "case_id": "case_17_compression_increases_tokens",
+      "title": "Minimal one-liner function where ellipsis increases tokens",
+      "language": "python",
+      "filename": "one_liner.py",
+      "expected_behavior": "Evaluates that compressed token count >= original; retains original representation with explicit reason.",
+      "file_path": "cases/case_17_compression_increases_tokens.py",
+      "is_protected": false,
+      "recommended_budget": 100
+    },
+    {
+      "case_id": "case_18_very_small_budget",
+      "title": "Extremely restrictive budget (20 tokens)",
+      "language": "python",
+      "filename": "micro_budget.py",
+      "expected_behavior": "Packs highest density symbol or prunes safely without negative budget indices.",
+      "file_path": "cases/case_18_very_small_budget.py",
+      "is_protected": false,
+      "recommended_budget": 20
+    },
+    {
+      "case_id": "case_19_large_budget",
+      "title": "Generous budget (8,000 tokens)",
+      "language": "python",
+      "filename": "generous_budget.py",
+      "expected_behavior": "Selects all candidates without unnecessary omission when budget is abundant.",
+      "file_path": "cases/case_19_large_budget.py",
+      "is_protected": false,
+      "recommended_budget": 8000
+    },
+    {
+      "case_id": "case_20_missing_optional_dep",
+      "title": "Requesting non-existent grammar parser",
+      "language": "rust",
+      "filename": "service.rs",
+      "expected_behavior": "Raises explicit GrammarUnavailableError or falls back cleanly; never claims fake AST parsing.",
+      "file_path": "cases/case_20_missing_optional_dep.rs",
+      "is_protected": false,
+      "recommended_budget": 200
+    }
+  ]
+}

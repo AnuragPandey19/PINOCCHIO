@@ -1,0 +1,44 @@
+{
+  "evaluation_name": "PINOCCHIO_Repository_Disjoint_Evaluation",
+  "random_seed": 42,
+  "n_held_out_patches": 1949,
+  "phase5_calibration": {
+    "uncalibrated": {
+      "brier_score": 0.0959,
+      "ece": 0.1626,
+      "mce": 0.4485
+    },
+    "platt_sigmoid": {
+      "brier_score": 0.1153,
+      "ece": 0.1995,
+      "mce": 0.5424
+    },
+    "isotonic_regression": {
+      "brier_score": 0.0558,
+      "ece": 0.0213,
+      "mce": 0.0922
+    }
+  },
+  "phase6_selective": {
+    "tau_low": 0.1,
+    "tau_high": 0.7,
+    "initial_coverage": 0.0498,
+    "initial_abstention_count": 1852
+  },
+  "phase7_escalation": {
+    "dynamic_coverage": 0.9687,
+    "total_cost_usd": 54.97,
+    "avg_cost_per_patch": 0.0282,
+    "avg_latency_seconds": 21.51,
+    "resolution_rate": 0.9671,
+    "escalation_efficiency": 0.9671,
+    "cost_reduction_vs_tier3": 0.765
+  },
+  "error_analysis": {
+    "correct_accept_count": 705,
+    "correct_reject_count": 1134,
+    "false_accept_count": 0,
+    "false_reject_count": 49,
+    "persistent_abstain_count": 61
+  }
+}

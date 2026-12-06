@@ -1,0 +1,15 @@
+{
+ "model": {
+  "mode": "llm",
+  "provider": "custom",
+  "model": "qwen/qwen3-14b"
+ },
+ "format_leak_check": {
+  "n": 7791.0,
+  "format_only_accuracy": 0.6569118213323065,
+  "majority_baseline": 0.6569118213323065
+ },
+ "tau_low": 0.4,
+ "tau_high": 0.7,
+ "started": "2026-12-05 03:45:52"
+}

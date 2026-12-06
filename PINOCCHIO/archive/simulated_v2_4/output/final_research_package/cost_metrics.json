@@ -1,0 +1,56 @@
+{
+  "strategies": {
+    "tier_1": {
+      "total_patches": 1949,
+      "decided_count": 12,
+      "abstained_count": 1937,
+      "coverage": 0.0062,
+      "total_cost_usd": 3.9,
+      "avg_cost_per_patch": 0.002,
+      "avg_latency_s_per_patch": 0.15,
+      "resolution_rate": 0.0,
+      "escalation_efficiency": 0.0,
+      "cost_per_resolution": null,
+      "cost_reduction_vs_tier3": 0.9833
+    },
+    "dynamic": {
+      "total_patches": 1949,
+      "decided_count": 1885,
+      "abstained_count": 64,
+      "coverage": 0.9672,
+      "total_cost_usd": 57.29,
+      "avg_cost_per_patch": 0.0294,
+      "avg_latency_s_per_patch": 22.49,
+      "resolution_rate": 0.967,
+      "escalation_efficiency": 0.967,
+      "cost_per_resolution": 0.0285,
+      "cost_reduction_vs_tier3": 0.7551
+    },
+    "tier_2": {
+      "total_patches": 1949,
+      "decided_count": 1656,
+      "abstained_count": 292,
+      "coverage": 0.85,
+      "total_cost_usd": 48.73,
+      "avg_cost_per_patch": 0.025,
+      "avg_latency_s_per_patch": 15.0,
+      "resolution_rate": 0.0,
+      "escalation_efficiency": 0.0,
+      "cost_per_resolution": null,
+      "cost_reduction_vs_tier3": 0.7917
+    },
+    "tier_3": {
+      "total_patches": 1949,
+      "decided_count": 1851,
+      "abstained_count": 97,
+      "coverage": 0.95,
+      "total_cost_usd": 233.88,
+      "avg_cost_per_patch": 0.12,
+      "avg_latency_s_per_patch": 60.0,
+      "resolution_rate": 0.0,
+      "escalation_efficiency": 0.0,
+      "cost_per_resolution": null,
+      "cost_reduction_vs_tier3": null
+    }
+  }
+}

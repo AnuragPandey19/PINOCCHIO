@@ -1,0 +1,11 @@
+instance_id,case,gold_functions,retrieved_locations
+R-01,exact_match,toy/billing.py::average_order_value;toy/billing.py::total_revenue,toy/billing.py::average_order_value;toy/billing.py::total_revenue
+R-02,partial_match,toy/parsing.py::parse_duration;toy/parsing.py::parse_hours;toy/parsing.py::parse_minutes,toy/parsing.py::parse_duration;toy/parsing.py::parse_hours;toy/billing.py::apply_discount
+R-03,complete_miss,toy/stats.py::median;toy/stats.py::value_range,toy/billing.py::average_order_value;toy/billing.py::total_revenue
+R-04,empty_retrieval,toy/parsing.py::parse_duration;toy/parsing.py::parse_hours;toy/parsing.py::parse_minutes,
+R-05,shotgun_20_read_1_of_2_gold,toy/stats.py::median;toy/stats.py::value_range,toy/billing.py::average_order_value;toy/billing.py::total_revenue;toy/billing.py::order_subtotal;toy/billing.py::apply_discount;toy/billing.py::refund_total;toy/billing.py::format_currency;toy/billing.py::round_total;toy/stats.py::median;toy/stats.py::mean;toy/stats.py::variance;toy/stats.py::std_dev;toy/stats.py::percentile;toy/stats.py::moving_average;toy/parsing.py::parse_duration;toy/parsing.py::parse_hours;toy/parsing.py::parse_minutes;toy/parsing.py::parse_seconds;toy/parsing.py::split_tokens;toy/parsing.py::normalize_text;toy/parsing.py::duration_to_seconds
+R-06,one_gold_five_read,toy/billing.py::average_order_value,toy/billing.py::average_order_value;toy/billing.py::total_revenue;toy/billing.py::order_subtotal;toy/stats.py::median;toy/parsing.py::parse_duration
+R-07,one_of_four_gold_found,toy/billing.py::average_order_value;toy/billing.py::total_revenue;toy/billing.py::order_subtotal;toy/billing.py::apply_discount,toy/billing.py::average_order_value
+R-08,both_gold_two_extra,toy/stats.py::median;toy/stats.py::value_range,toy/stats.py::median;toy/stats.py::value_range;toy/stats.py::mean;toy/stats.py::variance
+R-09,five_gold_three_read,toy/parsing.py::parse_duration;toy/parsing.py::parse_hours;toy/parsing.py::parse_minutes;toy/parsing.py::parse_seconds;toy/parsing.py::duration_to_seconds,toy/parsing.py::parse_duration;toy/parsing.py::parse_hours;toy/billing.py::refund_total
+R-10,two_gold_two_extra,toy/parsing.py::parse_duration;toy/parsing.py::duration_to_seconds,toy/parsing.py::parse_duration;toy/parsing.py::duration_to_seconds;toy/parsing.py::parse_hours;toy/parsing.py::normalize_text

@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "package_version": "1.1.0",
+    "input_path": "TokenOptimizer_Developer_Edition\\examples\\basic_usage.py",
+    "files_analyzed": 1,
+    "configuration": "C_semantic_knapsack_lossless",
+    "requested_budget": 500,
+    "effective_budget": 500,
+    "retained_tokens": 341,
+    "original_tokens": 341,
+    "token_savings": 0,
+    "overflow_tokens": 0,
+    "status": "SUCCESS_WITHIN_BUDGET",
+    "is_compliant": true,
+    "selected_chunks_count": 1,
+    "excluded_chunks_count": 0,
+    "runtime_ms": 1.17
+  },
+  "serialized_markdown": "### Evidence Chunk: `basic_usage.py::main::L5-L44`\n```python\ndef main():\n    optimizer = TokenOptimizer(default_budget=500)\n    \n    chunks = [\n        ScoredChunk(\n            chunk_id=\"chunk_core_patch\",\n            content=\"def calculate_total(items):\\n    return sum(item.price for item in items)\",\n            tokens=80,\n            category=\"patch_hunk\",\n            is_protected=True,\n            score=10.0,\n        ),\n        ScoredChunk(\n            chunk_id=\"chunk_primary_caller\",\n            content=\"def checkout(cart):\\n    total = calculate_total(cart.items)\\n    return process_payment(total)\",\n            tokens=120,\n            category=\"caller\",\n            is_protected=False,\n            score=8.5,\n        ),\n        ScoredChunk(\n            chunk_id=\"chunk_logging_util\",\n            content=\"def log_event(name, payload):\\n    logger.info(f'{name}: {payload}')\",\n            tokens=150,\n            category=\"utility\",\n            is_protected=False,\n            score=2.0,\n        ),\n    ]\n    \n    selected, total_tokens, total_score = optimizer.optimize_chunks(\n        chunks=chunks,\n        token_budget=250,\n    )\n    \n    print(f\"Retained chunks: {len(selected)}\")\n    print(f\"Total tokens used: {total_tokens} (budget: 250)\")\n    print(f\"Total score: {total_score:.2f}\")\n    for c in selected:\n        print(f\" - [{c.chunk_id}] protected={c.is_protected} tokens={c.tokens} score={c.score}\")\n```",
+  "selected_chunks": [
+    {
+      "chunk_id": "basic_usage.py::main::L5-L44",
+      "file_path": "basic_usage.py",
+      "symbol_name": "main",
+      "tokens": 341,
+      "category": "hop2_helper",
+      "is_protected": false
+    }
+  ]
+}

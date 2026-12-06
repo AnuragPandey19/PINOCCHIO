@@ -1,0 +1,59 @@
+{
+  "project": "PINOCCHIO v2.4",
+  "title": "Final End-to-End Integration & Presentation Readiness Test Results",
+  "timestamp": "2026-11-29T19:55:24+05:30",
+  "environment": {
+    "os": "Windows (win32)",
+    "python_version": "3.11.15",
+    "pytest_version": "9.1.1",
+    "venv_path": "PINOCCHIO\\.venv"
+  },
+  "repositories_tested": {
+    "token_optimizer_developer_edition": {
+      "path": "TokenOptimizer_Developer_Edition",
+      "command": "python -m pytest tests --junitxml=junit_token_optimizer_final.xml -q",
+      "junit_xml": "junit_token_optimizer_final.xml",
+      "collected": 320,
+      "junit_tests": 320,
+      "executed": 320,
+      "passed": 320,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "duration_seconds": 26.97,
+      "pass_rate_percent": 100.0
+    },
+    "pinocchio": {
+      "path": "PINOCCHIO",
+      "command": "python -m pytest tests --junitxml=junit_pinocchio_final.xml -q",
+      "junit_xml": "junit_pinocchio_final.xml",
+      "collected": 384,
+      "junit_tests": 383,
+      "executed": 382,
+      "passed": 382,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "deselected": 1,
+      "duration_seconds": 108.06,
+      "pass_rate_percent": 100.0
+    }
+  },
+  "summary_metrics": {
+    "execution_definition": "total_executed = total_passed + total_failed + total_errors (excludes skipped and deselected tests); total_junit_tests = total_executed + total_skipped; total_collected = total_junit_tests + total_deselected",
+    "total_collected": 704,
+    "total_junit_tests": 703,
+    "total_executed": 702,
+    "total_passed": 702,
+    "total_failed": 0,
+    "total_errors": 0,
+    "total_skipped": 1,
+    "total_deselected": 1,
+    "overall_pass_rate_percent": 100.0
+  },
+  "skipped_and_deselected_details": {
+    "skipped": "tests.unit.test_t8_security_isolation::test_symlink_access_to_sealed_oracle_blocked (Symlink creation requires elevated permissions on Windows)",
+    "deselected": "tests/unit/test_okf_and_runtime.py::test_live_openrouter_call_opt_in (Excluded by pyproject.toml addopts: -m 'not live and not live_llm')"
+  }
+}

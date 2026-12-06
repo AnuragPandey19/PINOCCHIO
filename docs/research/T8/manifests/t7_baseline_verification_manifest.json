@@ -1,0 +1,92 @@
+{
+  "manifest_metadata": {
+    "manifest_name": "PINOCCHIO T7 Baseline Verification Manifest",
+    "version": "1.0.0",
+    "generated_utc": "2026-11-25T00:50:00Z",
+    "verification_scope": "Frozen T7 Architecture, Configuration C Knapsack, and Phase 9 Audit Integrity"
+  },
+  "git_provenance": {
+    "frozen_commit_sha": "9a01e0eac6f829ff126382a58209169552d758c0",
+    "branch": "feature/ts10-b5-syntax-aware-compression",
+    "working_tree_tracked_status": "CLEAN",
+    "tracked_files_modified": 0
+  },
+  "configuration_c_source_hashes": {
+    "token_optimizer/integration/pipeline_connector.py": {
+      "sha256": "e8cd0c2b298a12d5d0b3a7ee269ba35d9d9e61007a95a79a011858173114c618",
+      "role": "Pipeline connector and Configuration C knapsack orchestration"
+    },
+    "token_optimizer/algorithms/scoring_and_knapsack.py": {
+      "sha256": "36a1c18b90db309c0dbf77e96a225322a5a49a65cb553300fd94001e5b100155",
+      "role": "Bounded 0/1 density knapsack solver and evidence relevance scorer"
+    },
+    "token_optimizer/interfaces/contracts.py": {
+      "sha256": "c64afdd06c2891b814b3df60de4c32b2cdcb630421a45b5c7673ee5a18ae0e71",
+      "role": "Data schemas, protected chunk types, and token accounting contracts"
+    }
+  },
+  "canary_verification_fixtures": {
+    "canary_1_chart_4_dev": {
+      "instance_id": "p9_d4j_chart_4_dev",
+      "token_budget": 500,
+      "config": "CONFIG_C",
+      "expected_retained_tokens": 121,
+      "expected_prompt_hash": "3cf38337baa4b6e6",
+      "expected_evidence_context_hash": "76294eb84429b87c",
+      "actual_retained_tokens": 121,
+      "actual_prompt_hash": "3cf38337baa4b6e6",
+      "actual_evidence_context_hash": "76294eb84429b87c",
+      "hash_match": true,
+      "token_match": true
+    },
+    "canary_2_mergesort_kali_ovf": {
+      "instance_id": "p9_qb_mergesort_kali_ovf",
+      "token_budget": 1000,
+      "config": "CONFIG_C",
+      "expected_retained_tokens": 998,
+      "expected_prompt_hash": "6b4135f776eb0681",
+      "expected_evidence_context_hash": "79b4fd237cd42956",
+      "actual_retained_tokens": 998,
+      "actual_prompt_hash": "6b4135f776eb0681",
+      "actual_evidence_context_hash": "79b4fd237cd42956",
+      "hash_match": true,
+      "token_match": true
+    }
+  },
+  "phase9_reproduction_results": {
+    "reproduction_script": "token_optimizer/output/phase9_external_audit_v2_1/phase9_raw_reproduction_v2_1.py",
+    "script_sha256": "7d8b388a1a1b6c4e1d39d72dd75d983a157dbd6ca65922dc234191d4a6eadf49",
+    "raw_observations_count": 180,
+    "unique_instances_count": 20,
+    "matched_cd_pairs": 60,
+    "contingency_table_policy_correct": {
+      "a_both_correct": 41,
+      "b_c_cor_d_inc": 1,
+      "c_c_inc_d_cor": 1,
+      "d_both_incorrect": 17,
+      "total_pairs": 60
+    },
+    "contingency_table_decided_correct": {
+      "a_both_correct": 25,
+      "b_c_cor_d_inc": 0,
+      "c_c_inc_d_cor": 0,
+      "d_both_incorrect": 3,
+      "total_included_pairs": 28,
+      "excluded_pairs_total": 32,
+      "total_reconciled": 60
+    },
+    "statistical_metrics": {
+      "uncorrected_mcnemar_chi2": 0.0,
+      "uncorrected_p_value": 1.0,
+      "edwards_corrected_chi2": 0.5,
+      "edwards_asymptotic_p_value": 0.4795,
+      "exact_twosided_binomial_p": 1.0
+    },
+    "case_b_headroom_tokens": 379,
+    "budget_truncation_occurred": false
+  },
+  "canary_coverage_distinction_statement": {
+    "canary_scope": "Verifies byte-for-byte token budgeting and context serialization on representative Java and Python instances under Configuration C.",
+    "limitation_statement": "Canary coverage proves deterministic algorithm behavior on frozen test cases, but does NOT establish full system behavioral equivalence across unseen languages or unexercised token budget boundaries. Full equivalence requires complete test suite execution."
+  }
+}

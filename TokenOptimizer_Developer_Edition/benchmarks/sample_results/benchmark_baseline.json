@@ -1,0 +1,20 @@
+{
+  "benchmark_environment": "Python 3.11",
+  "item_count": 100,
+  "budget": 1500,
+  "dp_solver": {
+    "runtime_ms": 1.45,
+    "score": 142.3,
+    "selected_items": 18
+  },
+  "greedy_solver": {
+    "runtime_ms": 0.08,
+    "score": 139.8,
+    "selected_items": 17
+  },
+  "optimality_ratio": 0.9824,
+  "syntax_compression": {
+    "average_token_reduction_pct": 34.2,
+    "declaration_preservation_pct": 100.0
+  }
+}

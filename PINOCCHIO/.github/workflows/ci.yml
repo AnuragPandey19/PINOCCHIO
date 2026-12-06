@@ -1,0 +1,40 @@
+# PINOCCHIO CI — runs ruff, mypy and pytest on every push.
+#
+# Pankaj's week-1 Task 3 (Tasks_Week_2026-09-05.md); a Phase 0 exit criterion.
+# The three commands are exactly the ones Memory.md records as the verified
+# Phase 0 state — CI is that check, repeated automatically on every push.
+#
+# Tooling comes from the project's own pinned dev extras (Rules.md R2.3), not
+# from unpinned floats, so CI tests the versions the team actually runs.
+# mypy and pytest pick up their configuration from pyproject.toml
+# ([tool.mypy] files = ["src", "tests"], [tool.pytest.ini_options]).
+
+name: ci
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install project with pinned dev tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Type-check (mypy)
+        run: mypy
+
+      - name: Tests (pytest)
+        run: pytest

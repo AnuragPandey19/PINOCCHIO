@@ -1,0 +1,62 @@
+[
+  {
+    "pr_spec": "nodejs/node#54800",
+    "language": "JavaScript",
+    "title": "buffer: improve toJSON performance",
+    "patch_hash": "474c2083adab442c",
+    "overfitting_score": 0.0,
+    "llm_confidence": 0.8,
+    "soft_score": 0.8461,
+    "calibrated_p_correct": 1.0,
+    "verdict": "ACCEPT",
+    "scientific_assessment": "Plausible ACCEPT; not independently proven correct. Modified lines covered by tests (coverage establishes execution, not semantic correctness)."
+  },
+  {
+    "pr_spec": "golang/go#60015",
+    "language": "Go",
+    "title": "cmd/compile: add reassociate pass to find better optimization opportunities within commutative expressions",
+    "patch_hash": "8cab95748407a290",
+    "overfitting_score": 0.8558,
+    "llm_confidence": 0.8,
+    "soft_score": 0.35,
+    "calibrated_p_correct": 0.3398,
+    "verdict": "ABSTAIN",
+    "scientific_assessment": "The system abstained rather than issuing a rejection despite heuristic signals, illustrating conservative behavior under uncertainty."
+  },
+  {
+    "pr_spec": "gin-gonic/gin#4866",
+    "language": "Go",
+    "title": "fix: prevent nil pointer dereference in PostForm methods when Request is nil",
+    "patch_hash": "c0ffe6318b3a83f4",
+    "overfitting_score": 0.9954,
+    "llm_confidence": 0.95,
+    "soft_score": 0.2556,
+    "calibrated_p_correct": 0.25,
+    "verdict": "REJECT",
+    "scientific_assessment": "Demonstrated false positive. The legitimate nil-request guard and regression tests triggered test-specific-constant heuristics."
+  },
+  {
+    "pr_spec": "rust-lang/rust#125000",
+    "language": "Rust",
+    "title": "Rollup of 4 pull requests",
+    "patch_hash": "95a127606cbda877",
+    "overfitting_score": 0.0,
+    "llm_confidence": 0.95,
+    "soft_score": 0.8838,
+    "calibrated_p_correct": 1.0,
+    "verdict": "ACCEPT",
+    "scientific_assessment": "Plausible ACCEPT; clean AST profile and zero heuristic anti-patterns."
+  },
+  {
+    "pr_spec": "rustdesk/rustdesk#7500",
+    "language": "Rust",
+    "title": "ui: update localized translation strings",
+    "patch_hash": "85ef0a30b427a149",
+    "overfitting_score": 0.0,
+    "llm_confidence": 0.95,
+    "soft_score": 0.8846,
+    "calibrated_p_correct": 1.0,
+    "verdict": "ACCEPT",
+    "scientific_assessment": "Low observed functional risk profile; consistent with patch scope but not proof of zero regression risk."
+  }
+]

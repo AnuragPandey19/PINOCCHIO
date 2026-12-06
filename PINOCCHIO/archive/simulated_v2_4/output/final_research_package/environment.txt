@@ -1,0 +1,7 @@
+Python Version: 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+Platform: Windows-11-10.0.26300-SP0
+Machine: AMD64
+Processor: AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD
+Seed: 42
+Frozen Thresholds: tau_low=0.26, tau_high=0.70
+Calibration Method: Isotonic Regression

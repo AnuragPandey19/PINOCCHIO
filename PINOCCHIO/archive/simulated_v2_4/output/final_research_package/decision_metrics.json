@@ -1,0 +1,16 @@
+{
+  "frozen_thresholds": {
+    "tau_low": 0.26,
+    "tau_high": 0.7
+  },
+  "initial_coverage": 0.0062,
+  "initial_selective_accuracy": 0.0,
+  "initial_selective_risk": 1.0,
+  "aurc": 0.6709,
+  "initial_abstention_breakdown": {
+    "LOW_CONFIDENCE": 1937,
+    "EVIDENCE_CONFLICT": 0,
+    "MODALITY_GAP": 0,
+    "AMBIGUOUS_EXECUTION": 0
+  }
+}

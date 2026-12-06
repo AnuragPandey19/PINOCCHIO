@@ -1,0 +1,254 @@
+{
+ "rules_version": "rules-v1-2026-12-05",
+ "result_lines": 302,
+ "replaced_by_retry": 2,
+ "main_rule": "A",
+ "split": "test",
+ "by_rule": {
+  "A": {
+   "judged": 300,
+   "ok": 300,
+   "errors": 0,
+   "error_kinds": {},
+   "labels": {
+    "correct": 150,
+    "overfitting": 150
+   },
+   "verdicts": {
+    "ACCEPT": 81,
+    "ABSTAIN": 150,
+    "REJECT": 69
+   },
+   "coverage": {
+    "k": 150,
+    "n": 300,
+    "value": 0.5,
+    "ci95": [
+     0.4438,
+     0.5562
+    ]
+   },
+   "selective_accuracy": {
+    "k": 102,
+    "n": 150,
+    "value": 0.68,
+    "ci95": [
+     0.6017,
+     0.7494
+    ]
+   },
+   "false_accept_rate": {
+    "k": 19,
+    "n": 59,
+    "value": 0.322,
+    "ci95": [
+     0.2169,
+     0.449
+    ]
+   },
+   "false_reject_rate": {
+    "k": 29,
+    "n": 91,
+    "value": 0.3187,
+    "ci95": [
+     0.232,
+     0.4201
+    ]
+   },
+   "auc_model_score": 0.6411,
+   "auc_support_share": 0.6658,
+   "median_seconds": 72.5,
+   "total_tokens": 367388,
+   "thinking_tokens": 0,
+   "models_used": [
+    "qwen/qwen3-14b"
+   ]
+  },
+  "B": {
+   "judged": 300,
+   "ok": 300,
+   "errors": 0,
+   "error_kinds": {},
+   "labels": {
+    "correct": 150,
+    "overfitting": 150
+   },
+   "verdicts": {
+    "ACCEPT": 81,
+    "REJECT": 219
+   },
+   "coverage": {
+    "k": 300,
+    "n": 300,
+    "value": 1.0,
+    "ci95": [
+     0.9874,
+     1.0
+    ]
+   },
+   "selective_accuracy": {
+    "k": 193,
+    "n": 300,
+    "value": 0.6433,
+    "ci95": [
+     0.5876,
+     0.6954
+    ]
+   },
+   "false_accept_rate": {
+    "k": 19,
+    "n": 150,
+    "value": 0.1267,
+    "ci95": [
+     0.0826,
+     0.1894
+    ]
+   },
+   "false_reject_rate": {
+    "k": 88,
+    "n": 150,
+    "value": 0.5867,
+    "ci95": [
+     0.5067,
+     0.6623
+    ]
+   },
+   "auc_model_score": 0.6411,
+   "auc_support_share": 0.6658,
+   "median_seconds": 72.5,
+   "total_tokens": 367388,
+   "thinking_tokens": 0,
+   "models_used": [
+    "qwen/qwen3-14b"
+   ]
+  },
+  "pipeline": {
+   "judged": 300,
+   "ok": 300,
+   "errors": 0,
+   "error_kinds": {},
+   "labels": {
+    "correct": 150,
+    "overfitting": 150
+   },
+   "verdicts": {
+    "REJECT": 254,
+    "ACCEPT": 17,
+    "ABSTAIN": 29
+   },
+   "coverage": {
+    "k": 271,
+    "n": 300,
+    "value": 0.9033,
+    "ci95": [
+     0.8646,
+     0.9319
+    ]
+   },
+   "selective_accuracy": {
+    "k": 155,
+    "n": 271,
+    "value": 0.572,
+    "ci95": [
+     0.5124,
+     0.6295
+    ]
+   },
+   "false_accept_rate": {
+    "k": 3,
+    "n": 144,
+    "value": 0.0208,
+    "ci95": [
+     0.0071,
+     0.0595
+    ]
+   },
+   "false_reject_rate": {
+    "k": 113,
+    "n": 127,
+    "value": 0.8898,
+    "ci95": [
+     0.8234,
+     0.9332
+    ]
+   },
+   "auc_model_score": 0.6411,
+   "auc_support_share": 0.6658,
+   "median_seconds": 72.5,
+   "total_tokens": 367388,
+   "thinking_tokens": 0,
+   "models_used": [
+    "qwen/qwen3-14b"
+   ]
+  }
+ },
+ "all_model_jurors_uncertain": {
+  "correct": 59,
+  "overfitting": 91
+ },
+ "by_benchmark_main_rule": {
+  "Defects4j": {
+   "judged": 300,
+   "ok": 300,
+   "errors": 0,
+   "error_kinds": {},
+   "labels": {
+    "correct": 150,
+    "overfitting": 150
+   },
+   "verdicts": {
+    "ACCEPT": 81,
+    "ABSTAIN": 150,
+    "REJECT": 69
+   },
+   "coverage": {
+    "k": 150,
+    "n": 300,
+    "value": 0.5,
+    "ci95": [
+     0.4438,
+     0.5562
+    ]
+   },
+   "selective_accuracy": {
+    "k": 102,
+    "n": 150,
+    "value": 0.68,
+    "ci95": [
+     0.6017,
+     0.7494
+    ]
+   },
+   "false_accept_rate": {
+    "k": 19,
+    "n": 59,
+    "value": 0.322,
+    "ci95": [
+     0.2169,
+     0.449
+    ]
+   },
+   "false_reject_rate": {
+    "k": 29,
+    "n": 91,
+    "value": 0.3187,
+    "ci95": [
+     0.232,
+     0.4201
+    ]
+   },
+   "auc_model_score": 0.6411,
+   "auc_support_share": 0.6658,
+   "median_seconds": 72.5,
+   "total_tokens": 367388,
+   "thinking_tokens": 0,
+   "models_used": [
+    "qwen/qwen3-14b"
+   ]
+  }
+ },
+ "baselines": {
+  "always_reject_accuracy": 0.5,
+  "tier1_auc": 0.4937
+ }
+}

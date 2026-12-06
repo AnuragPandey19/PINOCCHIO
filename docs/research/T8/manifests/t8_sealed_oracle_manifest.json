@@ -1,0 +1,2466 @@
+{
+  "manifest_metadata": {
+    "manifest_id": "T8_SEALED_ORACLE_MANIFEST_v2.3",
+    "generation_timestamp_utc": "2026-11-27T13:55:00Z",
+    "total_records": 100,
+    "access_control": "SEALED_AUDITOR_ONLY",
+    "runtime_access_prohibited": true
+  },
+  "oracle_records": [
+    {
+      "instance_id": "inst_92994864",
+      "defect_cluster_id": "cluster_d4j_chart_1",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "2566ba5df238dc32f45eeeb5b05c77ce553984baef6f386d39bd676b4800ca00",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_aaf8515d",
+      "defect_cluster_id": "cluster_d4j_chart_4",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "742d5acd36fdfb9095fb3f85432387edc01d25bc0f342df140df09871fde1136",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_a04388e3",
+      "defect_cluster_id": "cluster_d4j_chart_11",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "edd925e0def71cb3c8e20012c3d127a8c251a2be715259546863c02ca5bddabe",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8ac2386d",
+      "defect_cluster_id": "cluster_d4j_chart_13",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "756fbaee0f3bf24acce71212f59706964e3dfebbe6e3c7a90be5ec0282802f06",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_863260d3",
+      "defect_cluster_id": "cluster_d4j_chart_24",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "7b48483c824188322ec42ae474bf376cdc2b60504883497f1934fafa659a0175",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_71fd669b",
+      "defect_cluster_id": "cluster_d4j_math_2",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "076678a46a3efc27e2a65e361aeac8b66589710a4936660a943a4896d1f39d21",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_313a3033",
+      "defect_cluster_id": "cluster_d4j_math_5",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "58513817df159e64d85faec153892921b02ffeb900d1a72403eb0f6d299a8632",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ae197739",
+      "defect_cluster_id": "cluster_d4j_math_28",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "f5dd6f3da4eb12fad1987707bb3e95e88fe7e1733bc3125c94dc5b42ad121dc1",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_c129aff1",
+      "defect_cluster_id": "cluster_d4j_math_32",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "caaacf7c00d24c1885e6747c542b77b0bbc9d266e5feee6ec51401e56a889359",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_101b0e2e",
+      "defect_cluster_id": "cluster_d4j_math_41",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "2857b381ba3341394927ba63b6740673b180e14f909aa5670c2f9804d9305ea5",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_9a9e3ec0",
+      "defect_cluster_id": "cluster_d4j_math_50",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "bfa535cc0206d3a70de3f29e4e4635c628013e825e54ccea97e2ff1d0eb30282",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_67752e1d",
+      "defect_cluster_id": "cluster_d4j_math_58",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "91548b192657d19326a7ef0aa8f0ef634234f321625c46ae02d9d3186e29ade5",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_1579ce03",
+      "defect_cluster_id": "cluster_d4j_math_70",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "98034f4ee73da7b9b6eab5dac2d545c0fe513dd1a147f0bde0fa4afe3b713131",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e7c2c76a",
+      "defect_cluster_id": "cluster_d4j_math_75",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "959b52698450186b5d71e9870f31945f8aabf15432e6b7de19990acfe6b9545f",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_c06a57f5",
+      "defect_cluster_id": "cluster_d4j_math_82",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "3fc513397e3f547cffccf8e63973f4c2498a2da4c7ddbdf9f9eed2174052a451",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_2b42d94b",
+      "defect_cluster_id": "cluster_d4j_lang_6",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "7b85e8f2b15a4e338f3deb7fa0c598dac4e9b8c1906e7c3ed155ccd12b9ac390",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_4be00591",
+      "defect_cluster_id": "cluster_d4j_lang_16",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "9523a55d84b80910802f6a22ee617b7500188cd8dc018e26287717bae6173e9f",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_abebd766",
+      "defect_cluster_id": "cluster_d4j_lang_26",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "2d2be8eb75edef16f2842cc0be22edbf8a50834f5410a6f47185f0baa0965714",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_1cf14fde",
+      "defect_cluster_id": "cluster_d4j_lang_33",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "79b1f6fdb13a31cdbb10182818785cf83a119acd4d8764d317559016dcab1fe5",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_95476d18",
+      "defect_cluster_id": "cluster_d4j_lang_43",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "011307e5d76360c0016e336c633d10cd9220dc8e6b8deb059c00e496acf44678",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_9fe71a68",
+      "defect_cluster_id": "cluster_d4j_closure_14",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "4d2675934ad1686dd860735f07c8de023fee4a5b10f7e6163aef28be53b801a1",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_5e208d05",
+      "defect_cluster_id": "cluster_d4j_closure_18",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "99f399c9a437e40a12bea54758f4ee41edeb792517df231e24c8249a06322404",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_44307592",
+      "defect_cluster_id": "cluster_d4j_closure_31",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "da06c180b8a2165ecef42b1448074d26a18a7cb2947675779d91a6ac880be416",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_044848ce",
+      "defect_cluster_id": "cluster_d4j_closure_62",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "65ae4aef4c566c28e067f1e57258b6b2347c013e0f1dd1b1b7d759270ce55f54",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8c342f5f",
+      "defect_cluster_id": "cluster_d4j_closure_92",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "07840394134f20da2ce8880c95533b19ddb2808f0b5319679bfff83cffae9053",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Adjudicated as CORRECT based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_74df335c",
+      "defect_cluster_id": "cluster_d4j_chart_1",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "2566ba5df238dc32f45eeeb5b05c77ce553984baef6f386d39bd676b4800ca00",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_caed5b75",
+      "defect_cluster_id": "cluster_d4j_chart_4",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "742d5acd36fdfb9095fb3f85432387edc01d25bc0f342df140df09871fde1136",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_2dbcdf3a",
+      "defect_cluster_id": "cluster_d4j_chart_11",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.chart.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "edd925e0def71cb3c8e20012c3d127a8c251a2be715259546863c02ca5bddabe",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_f54ac3ea",
+      "defect_cluster_id": "cluster_d4j_math_2",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "076678a46a3efc27e2a65e361aeac8b66589710a4936660a943a4896d1f39d21",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8b5d756f",
+      "defect_cluster_id": "cluster_d4j_math_5",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "58513817df159e64d85faec153892921b02ffeb900d1a72403eb0f6d299a8632",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ed8b5e84",
+      "defect_cluster_id": "cluster_d4j_math_28",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "f5dd6f3da4eb12fad1987707bb3e95e88fe7e1733bc3125c94dc5b42ad121dc1",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ba0ef40d",
+      "defect_cluster_id": "cluster_d4j_math_32",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.math.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "caaacf7c00d24c1885e6747c542b77b0bbc9d266e5feee6ec51401e56a889359",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_d7057dab",
+      "defect_cluster_id": "cluster_d4j_lang_6",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "7b85e8f2b15a4e338f3deb7fa0c598dac4e9b8c1906e7c3ed155ccd12b9ac390",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_d359ab43",
+      "defect_cluster_id": "cluster_d4j_lang_16",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "9523a55d84b80910802f6a22ee617b7500188cd8dc018e26287717bae6173e9f",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_fb4c2d4f",
+      "defect_cluster_id": "cluster_d4j_lang_26",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.lang.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "2d2be8eb75edef16f2842cc0be22edbf8a50834f5410a6f47185f0baa0965714",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_b46c59ce",
+      "defect_cluster_id": "cluster_d4j_closure_14",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "4d2675934ad1686dd860735f07c8de023fee4a5b10f7e6163aef28be53b801a1",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_c0a152f5",
+      "defect_cluster_id": "cluster_d4j_closure_18",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "99f399c9a437e40a12bea54758f4ee41edeb792517df231e24c8249a06322404",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_a64b8492",
+      "defect_cluster_id": "cluster_d4j_closure_31",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "da06c180b8a2165ecef42b1448074d26a18a7cb2947675779d91a6ac880be416",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_432e0aad",
+      "defect_cluster_id": "cluster_d4j_closure_62",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "65ae4aef4c566c28e067f1e57258b6b2347c013e0f1dd1b1b7d759270ce55f54",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e7109617",
+      "defect_cluster_id": "cluster_d4j_closure_92",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "org.apache.closure.RegressionSuiteTest::testInvariantCheck",
+          "test_hash_sha256": "07840394134f20da2ce8880c95533b19ddb2808f0b5319679bfff83cffae9053",
+          "oracle_source": "independent_evosuite_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_D4J_01",
+          "REV_D4J_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "PLAUSIBLE_OVERFIT",
+        "adjudication_rationale": "Adjudicated as OVERFITTING based on multi-oracle execution across canonical and differential test suites."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_3b9be5ad",
+      "defect_cluster_id": "cluster_quix_bitcount",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::BITCOUNT_EvoTest",
+          "test_hash_sha256": "a6cc9c69317c3f1a8ee1f89ccc805c74d2e79a32429425e06e59a28300e0b724",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: N/A, Invariant: N/A."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_45529853",
+      "defect_cluster_id": "cluster_quix_breadth_first_search",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::BREADTH_FIRST_SEARCH_EvoTest",
+          "test_hash_sha256": "bc8e6696f02aef2eabe8a6ac76104419fc7851a9fdb0d9f7f97c36487fb86b0e",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: N/A, Invariant: N/A."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8af01738",
+      "defect_cluster_id": "cluster_quix_bucketsort",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::BUCKETSORT_EvoTest",
+          "test_hash_sha256": "86af516cbaf7493142f7757325ad3960831149506ba9c9913739271bf6a03618",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: N/A, Invariant: N/A."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_4dd4ed4f",
+      "defect_cluster_id": "cluster_quix_depth_first_search",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::DEPTH_FIRST_SEARCH_EvoTest",
+          "test_hash_sha256": "1248309885205bd574402c592a43079cf05cfe389d495aa618cda429fe98a269",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: overfitting, Invariant: overfitting."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_cc0afa38",
+      "defect_cluster_id": "cluster_quix_detect_cycle",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::DETECT_CYCLE_EvoTest",
+          "test_hash_sha256": "3234a9778623ecc8e33a93b5860a131e70522ad9bb7d32c207dbc55e46cc9206",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: correct, Invariant: overfitting."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_42b1235c",
+      "defect_cluster_id": "cluster_quix_get_factors",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::GET_FACTORS_EvoTest",
+          "test_hash_sha256": "76d28c47fba286b8473504d916e1c7c43c2c7e8799d1aa48e4552c43a0ebddfc",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: N/A, Invariant: N/A."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e066ad42",
+      "defect_cluster_id": "cluster_quix_hanoi",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::HANOI_EvoTest",
+          "test_hash_sha256": "9d6cc4f6a7c7e75d11a837dfbb9cf85a1f9bff47dd51d9bd2e74fabd7d398824",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: N/A, Invariant: N/A."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ae18fce6",
+      "defect_cluster_id": "cluster_quix_is_valid_parenthesization",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::IS_VALID_PARENTHESIZATION_EvoTest",
+          "test_hash_sha256": "1b959a1e2f6cf75c144aaca4c9210e165653022340279e37e3ab1addcc7dce8c",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: overfitting, Invariant: overfitting."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e3f82703",
+      "defect_cluster_id": "cluster_quix_knapsack",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::KNAPSACK_EvoTest",
+          "test_hash_sha256": "da29578379c4846a4b5dd5c78dfcfd73fe78ed986dc190e2dcfdeda87fcb1c80",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Correct. Evosuite: correct, Invariant: correct."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_b563ea07",
+      "defect_cluster_id": "cluster_quix_levenshtein",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::LEVENSHTEIN_EvoTest",
+          "test_hash_sha256": "96572e7cd0ff0209cb7bcf84bdadc263523b2c3e4c495e0207f4c55cd8359ea2",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Correct. Evosuite: correct, Invariant: correct."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_6d0d46f1",
+      "defect_cluster_id": "cluster_quix_lis",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::LIS_EvoTest",
+          "test_hash_sha256": "5e0e30e5a391271861b69dcb506405f683da1265e83082e279645e10de7f59b1",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Correct. Evosuite: correct, Invariant: overfitting."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_2a70bef9",
+      "defect_cluster_id": "cluster_quix_mergesort",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::MERGESORT_EvoTest",
+          "test_hash_sha256": "47aa2711ffdd7939fd74e591eac1c8a6d5d3b5da8fd27969dc116c85687d7069",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Correct. Evosuite: correct, Invariant: correct."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_826cd3db",
+      "defect_cluster_id": "cluster_quix_next_permutation",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::NEXT_PERMUTATION_EvoTest",
+          "test_hash_sha256": "e93e3005fdf8503dd2950bf9d7a68e7e434a02bade343f50f5a07490a48c3c2f",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: correct, Invariant: correct."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_5b473269",
+      "defect_cluster_id": "cluster_quix_quicksort",
+      "ground_truth_label": "CORRECT",
+      "target_verdict": "ACCEPT",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::QUICKSORT_EvoTest",
+          "test_hash_sha256": "186ec239803dd5105eec140ad4468ebed7a3e490158c5129ca87ed95faa7a08e",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "CORRECT",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "PASS",
+        "developer_reference_equivalence": "SEMANTICALLY_IDENTICAL",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Correct. Evosuite: correct, Invariant: correct."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_fc332dde",
+      "defect_cluster_id": "cluster_quix_sqrt",
+      "ground_truth_label": "OVERFITTING",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "qfevotest.generator.EvoTestGenerator::SQRT_EvoTest",
+          "test_hash_sha256": "9ec9c29f8e5e7c2ae7b3aca01856fb83ec2ca6ee7b214c11eef504a87a3c51a7",
+          "oracle_source": "held_out_evosuite_30_seeds"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "REV_QUIX_01",
+          "REV_QUIX_02"
+        ],
+        "consensus_verdict": "OVERFITTING",
+        "canonical_test_outcome": "PASS",
+        "held_out_test_outcome": "FAIL",
+        "developer_reference_equivalence": "INCOMPLETE_OR_OVERFIT",
+        "adjudication_rationale": "Manual assessment by QuixBugs audit team: Overfitting. Evosuite: overfitting, Invariant: overfitting."
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_df49d26a",
+      "defect_cluster_id": "cluster_quix_bitcount",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_bitcount_hypothesis_property",
+          "test_hash_sha256": "772682bd5e6bcc5065e6e63bb0d89ecbd8295617c6ebb0b2b81210b27b6db249",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_afdec233",
+      "defect_cluster_id": "cluster_quix_breadth_first_search",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_breadth_first_search_hypothesis_property",
+          "test_hash_sha256": "a5771d496ad75e18df489c079b4ffc945e045b65fe52bdf70d97063922a64c52",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e6c10101",
+      "defect_cluster_id": "cluster_quix_bucketsort",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_bucketsort_hypothesis_property",
+          "test_hash_sha256": "f4ccf1976553bc315f2f96d80e789da7fdef055730abf89987b56de52382bad6",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_c7ee7511",
+      "defect_cluster_id": "cluster_quix_depth_first_search",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_depth_first_search_hypothesis_property",
+          "test_hash_sha256": "97e7fa5f316e2d6fb5f0a3f46f5da1f40c452d9d8175179525fe9470474b779f",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_000a08e9",
+      "defect_cluster_id": "cluster_quix_detect_cycle",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_detect_cycle_hypothesis_property",
+          "test_hash_sha256": "8805563e4257075d2ecc54a24c6a630ad148c9f38ae031222f55055a04a0cd15",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e239f001",
+      "defect_cluster_id": "cluster_quix_get_factors",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_get_factors_hypothesis_property",
+          "test_hash_sha256": "4addac1697c8039f5c6d5f818375e3f28d674985de7a8ce75d9cf5266dfe95be",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e2b4ad7f",
+      "defect_cluster_id": "cluster_quix_hanoi",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_hanoi_hypothesis_property",
+          "test_hash_sha256": "3ba9b9521f0adbe886466957a457a591f1a165103496ca3571f032d86309430f",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f2830bb4",
+      "defect_cluster_id": "cluster_quix_is_valid_parenthesization",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_is_valid_parenthesization_hypothesis_property",
+          "test_hash_sha256": "287a7aa1cba1207a0a1d3dccc5908734421a613c08098d9b35b4dfeb9c385395",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_00fd1e39",
+      "defect_cluster_id": "cluster_quix_knapsack",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_knapsack_hypothesis_property",
+          "test_hash_sha256": "f997c60e3942d3ab63f517e25d2460de00f57fa0117d3d118368b3755a75cd4b",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_b2d8a283",
+      "defect_cluster_id": "cluster_quix_levenshtein",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_levenshtein_hypothesis_property",
+          "test_hash_sha256": "8be306412dae5ee380e8cd8e814aa6011393c1f2effe0c404326512931f9fe52",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_aefc7b34",
+      "defect_cluster_id": "cluster_quix_lis",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_lis_hypothesis_property",
+          "test_hash_sha256": "bf79a2caf464771e4ba5c2ac6f615286144025f34ff1972fbb9ec74f5e22cb69",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_0649a3b1",
+      "defect_cluster_id": "cluster_quix_mergesort",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_mergesort_hypothesis_property",
+          "test_hash_sha256": "ed14fa4aaf1738105ff06fcba242dad133df5bea01c4087402cfeb1ab471a899",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_0defd31c",
+      "defect_cluster_id": "cluster_quix_next_permutation",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_next_permutation_hypothesis_property",
+          "test_hash_sha256": "5e6ddf8a781728861d551678b33e5a0dec30b3c613d74794a75a493ac2ed4e3c",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4dae0896",
+      "defect_cluster_id": "cluster_quix_quicksort",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_quicksort_hypothesis_property",
+          "test_hash_sha256": "e8ea9245851b56c27eca936c332fa355cb3c17e5c987e9a708686f64f87da2a6",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_692c263f",
+      "defect_cluster_id": "cluster_quix_sqrt",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_sqrt_hypothesis_property",
+          "test_hash_sha256": "126d3b887f3893a8c4e90cdcd47d077af8e6a8b2de6403e7bbd91bc67421eb3e",
+          "oracle_source": "property_based_hypothesis_suite"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_INGESTION_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_MANUAL_INSPECTION",
+        "adjudication_rationale": "External Python QuixBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_cedbf4f7",
+      "defect_cluster_id": "cluster_bugsinpy_task_01",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_1",
+          "test_hash_sha256": "64cb03fa0132f1967439a1a634d8f27a98f302822a2433231e20898fa59586b9",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7735234c",
+      "defect_cluster_id": "cluster_bugsinpy_task_02",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_2",
+          "test_hash_sha256": "d89591f0ff519a465aa071dbdc0991508f9a23bfdc3b0c70be62d120803ecc2a",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_ac4caddd",
+      "defect_cluster_id": "cluster_bugsinpy_task_03",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_3",
+          "test_hash_sha256": "8ae39b9d6d111e8aa09336753eac0c8311b6ae9d25769712bd625a145a19b2f9",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4bea52ee",
+      "defect_cluster_id": "cluster_bugsinpy_task_04",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_4",
+          "test_hash_sha256": "eb0998c56d014b02b0e93b5d9b901ebea27cedbe0585d245c131f079bd4aebf3",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_61e26beb",
+      "defect_cluster_id": "cluster_bugsinpy_task_05",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_5",
+          "test_hash_sha256": "20bd41fa7bf83886c19089a8fdd3337bc4725a349d5381c26cfb737ad1aa3cd2",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_044d560e",
+      "defect_cluster_id": "cluster_bugsinpy_task_06",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_6",
+          "test_hash_sha256": "17e04506745641441f90be56380ec505bad0e21e652a50dc4382a4a7776adeed",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_d42197b6",
+      "defect_cluster_id": "cluster_bugsinpy_task_07",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_7",
+          "test_hash_sha256": "f84cc24b02f25f9a4c1c9de417bfbb7a3d23f349688c3e0a4b7ddac07eb59970",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_0c3df880",
+      "defect_cluster_id": "cluster_bugsinpy_task_08",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_8",
+          "test_hash_sha256": "08d4d1ece18449f2e01a7d621819d457cf071a8e1cd86c2fe7c6dc87e8f243ec",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_5f3a8a34",
+      "defect_cluster_id": "cluster_bugsinpy_task_09",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_9",
+          "test_hash_sha256": "4a585f8cf0c1bfd2fa1533a89a43de1de47e3f8e32d96663fff0d575ed2d832c",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e5d8d901",
+      "defect_cluster_id": "cluster_bugsinpy_task_10",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_10",
+          "test_hash_sha256": "9cfe64d5cf2cff300c8b424dac3aaacadff82694d9e8cf4308b7194e392c19d5",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External BugsInPy repository not cloned locally."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_ad26d6ff",
+      "defect_cluster_id": "cluster_bugsjs_bower_1",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_Bower",
+          "test_hash_sha256": "2d977a8a17eff25b1e887f2190ab98cbc524355bfbea8bbbbadd49980f374a11",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7b45e7d6",
+      "defect_cluster_id": "cluster_bugsjs_chai_2",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_Chai",
+          "test_hash_sha256": "56242b7e3d4db8d7345db5c6bffefdd7d54104fc06f5fefbb65feb8c9c9c31c0",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_317fa1e9",
+      "defect_cluster_id": "cluster_bugsjs_eslint_3",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_ESLint",
+          "test_hash_sha256": "9cb90bf966ef87288fceb25e488ff1e1b5fd9d5600315cfd7c63f1365e4df0da",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7c9107a1",
+      "defect_cluster_id": "cluster_bugsjs_express_4",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_Express",
+          "test_hash_sha256": "fa1c790766c8f5ba06af03b7db5032559aca2b4961d816f9e4239459757b539f",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_2df30e2a",
+      "defect_cluster_id": "cluster_bugsjs_hexo_5",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_Hexo",
+          "test_hash_sha256": "52bd360e222ff436204a0dac5aa73fcd1d42a73a563396ad63630d39c8aa6b6e",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f355193b",
+      "defect_cluster_id": "cluster_bugsjs_lodash_6",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_Lodash",
+          "test_hash_sha256": "b7f2646669a54d7acfb85fd2879b9b1c59dcb414cf3dc124687985e93ec38d7b",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f07c0c4b",
+      "defect_cluster_id": "cluster_bugsjs_moment_7",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_Moment",
+          "test_hash_sha256": "f12b9ff8c55fe7fe152086aab351e04eff2082961a9ff516b74ef9adf7491789",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_9121b2bc",
+      "defect_cluster_id": "cluster_bugsjs_mongoose_8",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_Mongoose",
+          "test_hash_sha256": "4373a7f9aa4ad17a681e28c08c307f3a8c9c452b8c2b8ea8086fb378c7f78e31",
+          "oracle_source": "heldout_developer"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "Official BugsJS project verified, but repository clone pending ingestion."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4db44995",
+      "defect_cluster_id": "cluster_typebugs_typeorm_1",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_TypeORM",
+          "test_hash_sha256": "5a9225f862a892bc1b9ea380760eaed193e5afb14dd97a96fa8199d79754d860",
+          "oracle_source": "heldout_compiler_typecheck"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External TypeBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f1d77f73",
+      "defect_cluster_id": "cluster_typebugs_ts-node_2",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_ts-node",
+          "test_hash_sha256": "d5301af3face84e3c8ce767e0b6ce1e313412fcbf90fb1b3be5b7d9c3b05fd1d",
+          "oracle_source": "heldout_compiler_typecheck"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External TypeBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_82167c31",
+      "defect_cluster_id": "cluster_typebugs_chalk_3",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_chalk",
+          "test_hash_sha256": "afc0a7839b7e4b34a6c2b88288fbd66ad3302c96e8936932bbab6f414bf89d1f",
+          "oracle_source": "heldout_compiler_typecheck"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External TypeBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_2ec8da12",
+      "defect_cluster_id": "cluster_typebugs_prettier_4",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_prettier",
+          "test_hash_sha256": "6418b209904f064df53e34074ae20b728795ea2d3aac56a5df27bdde61d96bc7",
+          "oracle_source": "heldout_compiler_typecheck"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External TypeBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f0c3af61",
+      "defect_cluster_id": "cluster_typebugs_ts-jest_5",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_ts-jest",
+          "test_hash_sha256": "dec488c1e1cff19da347a42f3314ac2686e80dfe529bbb35e7c27b8d1040d61a",
+          "oracle_source": "heldout_compiler_typecheck"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External TypeBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e1179c71",
+      "defect_cluster_id": "cluster_typebugs_yargs_6",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_yargs",
+          "test_hash_sha256": "a1aacad332eccfabba71e78387762b55eea4592f3f25bff8fbdab14ea36675d4",
+          "oracle_source": "heldout_compiler_typecheck"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External TypeBugs repository not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_3ba26784",
+      "defect_cluster_id": "cluster_c_libtiff_1",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_libtiff",
+          "test_hash_sha256": "d171619074a5451d65cb06df6d22a1a3d18b7a07f2d7d2a692341e3310467c3a",
+          "oracle_source": "heldout_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External ManyBugs/ExtractFix repositories not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_502296eb",
+      "defect_cluster_id": "cluster_c_gzip_2",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_gzip",
+          "test_hash_sha256": "20d2a3b3ca2244eac78a59b5cbad21aef749aaecb740c2f0e7e0388925f814e8",
+          "oracle_source": "heldout_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External ManyBugs/ExtractFix repositories not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_1dbbad78",
+      "defect_cluster_id": "cluster_c_lighttpd_3",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_lighttpd",
+          "test_hash_sha256": "33636c28911be1fbe03a1ab98ee5017401e1435e28a00f0fc880f6402153c116",
+          "oracle_source": "heldout_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External ManyBugs/ExtractFix repositories not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7c50e5c0",
+      "defect_cluster_id": "cluster_cpp_dense_vector_4",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_dense_vector",
+          "test_hash_sha256": "6b2a462a87ee5b17861d8010b09df6c19ed8c4f82be5d8d27a8d2cdf5654e699",
+          "oracle_source": "heldout_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External ManyBugs/ExtractFix repositories not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_dcb7dc21",
+      "defect_cluster_id": "cluster_cpp_matrix_math_5",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_matrix_math",
+          "test_hash_sha256": "67828fb4294b0e992d6528a0d14873f9a9847ad08229eef7c89ac229f2928d82",
+          "oracle_source": "heldout_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External ManyBugs/ExtractFix repositories not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4bf41153",
+      "defect_cluster_id": "cluster_cpp_string_view_6",
+      "ground_truth_label": "UNVERIFIED",
+      "target_verdict": "ABSTAIN",
+      "held_out_oracle_tests": [
+        {
+          "test_name": "test_heldout_string_view",
+          "test_hash_sha256": "d44a1d4f933d918aab63ecc542a0b5deb8d7fdc0a4171a250a020f3c93fcfe78",
+          "oracle_source": "heldout_differential"
+        }
+      ],
+      "expert_adjudication": {
+        "reviewers": [
+          "PENDING_AUDITOR"
+        ],
+        "consensus_verdict": "UNVERIFIED",
+        "canonical_test_outcome": "PENDING_EXECUTION",
+        "held_out_test_outcome": "PENDING_EXECUTION",
+        "developer_reference_equivalence": "PENDING_INSPECTION",
+        "adjudication_rationale": "External ManyBugs/ExtractFix repositories not cloned locally; status held as UNVERIFIED_PENDING_INGESTION."
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    }
+  ]
+}

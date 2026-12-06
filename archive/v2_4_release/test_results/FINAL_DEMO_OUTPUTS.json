@@ -1,0 +1,64 @@
+{
+  "demo1_budget_optimization": {
+    "budget": 100,
+    "exact": {
+      "selected_ids": [
+        "auth_guard",
+        "opt_pair_1",
+        "opt_pair_2"
+      ],
+      "dropped_ids": [
+        "high_density_trap"
+      ],
+      "retained_tokens": 100,
+      "total_score": 190.0,
+      "algorithm_used": "EXACT_01_KNAPSACK",
+      "optimality_guarantee": "GLOBAL_OPTIMUM"
+    },
+    "greedy": {
+      "selected_ids": [
+        "auth_guard",
+        "high_density_trap",
+        "opt_pair_1"
+      ],
+      "retained_tokens": 80,
+      "total_score": 165.0,
+      "algorithm_used": "GREEDY_DENSITY",
+      "optimality_guarantee": "HEURISTIC_NO_GUARANTEE"
+    }
+  },
+  "demo2_protected_evidence": {
+    "original_tokens": 65,
+    "compressed_tokens": 58,
+    "syntax_validated": true,
+    "preserved_return": true,
+    "preserved_guard": true,
+    "preserved_exception": true,
+    "preserved_nested_fn": true,
+    "preserved_augassign": true,
+    "removed_trivial_comment": true
+  },
+  "demo3_language_and_fallback": {
+    "python": {
+      "lang": "python",
+      "parser": "python_stdlib_ast",
+      "fallback": false
+    },
+    "javascript": {
+      "lang": "javascript",
+      "parser": "tree_sitter_javascript",
+      "fallback": false
+    },
+    "unknown": {
+      "lang": "unknown",
+      "fallback": true,
+      "reason": "unknown_language"
+    },
+    "missing_cpp_grammar": {
+      "lang": "cpp",
+      "available": false,
+      "fallback": true,
+      "reason": "missing_grammar_dependency: import of tree_sitter_cpp halted; None in sys.modules"
+    }
+  }
+}

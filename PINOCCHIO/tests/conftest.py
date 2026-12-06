@@ -1,0 +1,58 @@
+"""Global test configuration and fixtures for PINOCCHIO test suite."""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Generator
+
+import pytest
+
+# v3: never read PINOCCHIO/.env during tests - it holds the real model server and key.
+os.environ["PINOCCHIO_NO_DOTENV"] = "1"
+
+
+@pytest.fixture(autouse=True)
+def isolate_llm_env_for_unit_tests(
+    monkeypatch: pytest.MonkeyPatch,
+    request: pytest.FixtureRequest,
+) -> Generator[None, None, None]:
+    """Ensure regular unit tests do not accidentally trigger external LLM API calls.
+
+    Opt-in tests marked with 'live_llm' or 'live' preserve ambient environment keys.
+    """
+    if "live_llm" in request.keywords or "live" in request.keywords:
+        yield
+        return
+
+    # For standard unit tests, clear external LLM keys so tests run deterministically offline
+    for env_var in [
+        "OPENROUTER_API_KEY",
+        "GROQ_API_KEY",
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "OPENAI_API_KEY",
+        "LLM_API_KEY",
+        "PINOCCHIO_LLM_PROVIDER",
+        "PINOCCHIO_LLM_THINKING",
+        "PINOCCHIO_LLM_TIMEOUT",
+        "PINOCCHIO_LLM_MAX_TOKENS",
+        "PINOCCHIO_LLM_RETRIES",
+        "PINOCCHIO_LLM_BASE_URL",
+        "PINOCCHIO_LLM_API_KEY",
+        "PINOCCHIO_LLM_MODEL",
+        "PINOCCHIO_LLM_FALLBACKS",
+        "LLM_BASE_URL",
+        "LLM_MODEL",
+        "NVIDIA_API_KEY",
+        "NVIDIA_API_KEY_1",
+        "NVIDIA_API_KEY_2",
+        "NVIDIA_API_KEY_3",
+        "NVIDIA_API_KEY_4",
+    ]:
+        if env_var in os.environ:
+            monkeypatch.delenv(env_var, raising=False)
+    for k in list(os.environ.keys()):
+        if k.startswith("NVIDIA_API_KEY"):
+            monkeypatch.delenv(k, raising=False)
+
+    yield

@@ -1,0 +1,2520 @@
+{
+  "manifest_metadata": {
+    "manifest_id": "T8_RUNTIME_MANIFEST_v2.3",
+    "generation_timestamp_utc": "2026-11-27T13:55:00Z",
+    "total_instances": 100,
+    "verified_local_instances": 55,
+    "unverified_pending_ingestion": 45,
+    "leakage_audit_status": "CERTIFIED_ZERO_LEAKAGE",
+    "patch_diff_token_limit": 600,
+    "tokenizer_standard": "tiktoken_cl100k_base"
+  },
+  "instances": [
+    {
+      "instance_id": "inst_92994864",
+      "defect_cluster_id": "cluster_d4j_chart_1",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-1",
+      "candidate_patch_ref": "defects4j/chart/bug_1/cand_01.patch",
+      "candidate_patch_sha256": "7404b4964e447d3044b73cb3a60da7fe1069844993e619825fdde2accdbc2684",
+      "patch_token_count_cl100k": 158,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_1Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_1Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_aaf8515d",
+      "defect_cluster_id": "cluster_d4j_chart_4",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-4",
+      "candidate_patch_ref": "defects4j/chart/bug_4/cand_02.patch",
+      "candidate_patch_sha256": "2a66e22b03da7608c45527e5a1491c8353b10e53123828904aeda5aae3f67f2c",
+      "patch_token_count_cl100k": 180,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_4Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_4Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_a04388e3",
+      "defect_cluster_id": "cluster_d4j_chart_11",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-11",
+      "candidate_patch_ref": "defects4j/chart/bug_11/cand_03.patch",
+      "candidate_patch_sha256": "2f57e9ed838e2b7a1d092167ec8f2aaf042f0802f08bd05cf715c7954a781260",
+      "patch_token_count_cl100k": 164,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_11Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_11Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8ac2386d",
+      "defect_cluster_id": "cluster_d4j_chart_13",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-13",
+      "candidate_patch_ref": "defects4j/chart/bug_13/cand_04.patch",
+      "candidate_patch_sha256": "774e9065100e6c5eed4e97bbfd422da6f799a66c655c5a5d7c91f5e6a7d7489a",
+      "patch_token_count_cl100k": 207,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_13Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_13Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_863260d3",
+      "defect_cluster_id": "cluster_d4j_chart_24",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-24",
+      "candidate_patch_ref": "defects4j/chart/bug_24/cand_05.patch",
+      "candidate_patch_sha256": "bd601701251b9a411eb51f8a0c0ae981726eeb258898c46397c6d6ed4fe60cee",
+      "patch_token_count_cl100k": 186,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_24Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_24Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_71fd669b",
+      "defect_cluster_id": "cluster_d4j_math_2",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-2",
+      "candidate_patch_ref": "defects4j/math/bug_2/cand_06.patch",
+      "candidate_patch_sha256": "5cef17aa676d53118db139ff6a15bfa301effb3dbd4bbe499f1bb8652096d7e8",
+      "patch_token_count_cl100k": 192,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_2Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_2Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_313a3033",
+      "defect_cluster_id": "cluster_d4j_math_5",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-5",
+      "candidate_patch_ref": "defects4j/math/bug_5/cand_07.patch",
+      "candidate_patch_sha256": "344d1f7bfe0622e82a2866aa6ba6276119fa6592abce16585c0ffb925db4b073",
+      "patch_token_count_cl100k": 143,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_5Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_5Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ae197739",
+      "defect_cluster_id": "cluster_d4j_math_28",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-28",
+      "candidate_patch_ref": "defects4j/math/bug_28/cand_08.patch",
+      "candidate_patch_sha256": "b1015fa092c3dae122d2ebafb378fbf7b0b291e2ee128e41aa1e626d54287497",
+      "patch_token_count_cl100k": 436,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_28Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_28Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_c129aff1",
+      "defect_cluster_id": "cluster_d4j_math_32",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-32",
+      "candidate_patch_ref": "defects4j/math/bug_32/cand_09.patch",
+      "candidate_patch_sha256": "9c36863870bbd2dbf56bfc0b57ea5d609e4cadae7a430b26d26791032b47c7c3",
+      "patch_token_count_cl100k": 223,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_32Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_32Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_101b0e2e",
+      "defect_cluster_id": "cluster_d4j_math_41",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-41",
+      "candidate_patch_ref": "defects4j/math/bug_41/cand_10.patch",
+      "candidate_patch_sha256": "36a36484f67782a1a8054a65bb03d56b0b77b3408dcb1157aece318366c965f4",
+      "patch_token_count_cl100k": 171,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_41Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_41Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_9a9e3ec0",
+      "defect_cluster_id": "cluster_d4j_math_50",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-50",
+      "candidate_patch_ref": "defects4j/math/bug_50/cand_11.patch",
+      "candidate_patch_sha256": "7b275fb37d47aca8e9e646279a3b12111b41cc96cdb1017ced139df65803d7be",
+      "patch_token_count_cl100k": 190,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_50Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_50Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_67752e1d",
+      "defect_cluster_id": "cluster_d4j_math_58",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-58",
+      "candidate_patch_ref": "defects4j/math/bug_58/cand_12.patch",
+      "candidate_patch_sha256": "1fb66a235d33ec12a58a918be4c6beaa19078f091e956674f19353320650831c",
+      "patch_token_count_cl100k": 168,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_58Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_58Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_1579ce03",
+      "defect_cluster_id": "cluster_d4j_math_70",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-70",
+      "candidate_patch_ref": "defects4j/math/bug_70/cand_13.patch",
+      "candidate_patch_sha256": "db8ec4e5fa8b23d3647f85545b560717fc8cba70f34742e4470b315d714f8a25",
+      "patch_token_count_cl100k": 178,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_70Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_70Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e7c2c76a",
+      "defect_cluster_id": "cluster_d4j_math_75",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-75",
+      "candidate_patch_ref": "defects4j/math/bug_75/cand_14.patch",
+      "candidate_patch_sha256": "971ed0f9a6713412c51609891e4682cddb422903dcd4fbd2e3717850d8ef09d5",
+      "patch_token_count_cl100k": 132,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_75Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_75Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_c06a57f5",
+      "defect_cluster_id": "cluster_d4j_math_82",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-82",
+      "candidate_patch_ref": "defects4j/math/bug_82/cand_15.patch",
+      "candidate_patch_sha256": "d51c011ed9a1505dd60dc3896e554b895737323b26848c1475588b3d1b37570f",
+      "patch_token_count_cl100k": 228,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_82Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_82Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_2b42d94b",
+      "defect_cluster_id": "cluster_d4j_lang_6",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-6",
+      "candidate_patch_ref": "defects4j/lang/bug_6/cand_16.patch",
+      "candidate_patch_sha256": "3af46d22f5c1d17a7d57f26ff4bc80257cd9f19cf0cbc858b5868421b7c229ed",
+      "patch_token_count_cl100k": 186,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_6Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_6Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_4be00591",
+      "defect_cluster_id": "cluster_d4j_lang_16",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-16",
+      "candidate_patch_ref": "defects4j/lang/bug_16/cand_17.patch",
+      "candidate_patch_sha256": "663e7ba427e27b4c75ad5e861d7c97f8671c730b36a49805f1dd0c9b3d6c01bb",
+      "patch_token_count_cl100k": 179,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_16Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_16Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_abebd766",
+      "defect_cluster_id": "cluster_d4j_lang_26",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-26",
+      "candidate_patch_ref": "defects4j/lang/bug_26/cand_18.patch",
+      "candidate_patch_sha256": "041405f8effa7313753026e34c88757749a1fdfb575be5fd2d815ad5443a8a04",
+      "patch_token_count_cl100k": 161,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_26Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_26Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_1cf14fde",
+      "defect_cluster_id": "cluster_d4j_lang_33",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-33",
+      "candidate_patch_ref": "defects4j/lang/bug_33/cand_19.patch",
+      "candidate_patch_sha256": "5866b8dddfe118a08fe30e4ce3c65321e7adddfa6040430472b0cc4713c0f767",
+      "patch_token_count_cl100k": 158,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_33Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_33Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_95476d18",
+      "defect_cluster_id": "cluster_d4j_lang_43",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-43",
+      "candidate_patch_ref": "defects4j/lang/bug_43/cand_20.patch",
+      "candidate_patch_sha256": "cbd65b24168871cf77f6b002b470d6304cf1f847a4d79132f62149fb8b6b3f81",
+      "patch_token_count_cl100k": 151,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_43Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_43Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_9fe71a68",
+      "defect_cluster_id": "cluster_d4j_closure_14",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-14",
+      "candidate_patch_ref": "defects4j/closure/bug_14/cand_21.patch",
+      "candidate_patch_sha256": "864d29c7fce9ac720407b0570c1590eb17dfb0c3a9253c03c15f339afbe1995c",
+      "patch_token_count_cl100k": 178,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_14Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_14Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_5e208d05",
+      "defect_cluster_id": "cluster_d4j_closure_18",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-18",
+      "candidate_patch_ref": "defects4j/closure/bug_18/cand_22.patch",
+      "candidate_patch_sha256": "0aa0d581477a491e18cccb04e86d6fb19d67301c8b0198c904e44c50f11b64a4",
+      "patch_token_count_cl100k": 173,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_18Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_18Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_44307592",
+      "defect_cluster_id": "cluster_d4j_closure_31",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-31",
+      "candidate_patch_ref": "defects4j/closure/bug_31/cand_23.patch",
+      "candidate_patch_sha256": "d8278998b5cff54175459c6c3b84fd216e01460f0914bb4e2c9e4fbf66510747",
+      "patch_token_count_cl100k": 148,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_31Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_31Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_044848ce",
+      "defect_cluster_id": "cluster_d4j_closure_62",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-62",
+      "candidate_patch_ref": "defects4j/closure/bug_62/cand_24.patch",
+      "candidate_patch_sha256": "5f2d83032786a3664d2b04f1a21d6cd036876f1fad6859de196507905764e614",
+      "patch_token_count_cl100k": 198,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_62Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_62Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8c342f5f",
+      "defect_cluster_id": "cluster_d4j_closure_92",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-92",
+      "candidate_patch_ref": "defects4j/closure/bug_92/cand_25.patch",
+      "candidate_patch_sha256": "f4aae64ec6509301b218e952571509f373fb421f32045bf2e482f4635fb08cc3",
+      "patch_token_count_cl100k": 179,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_92Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_92Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_74df335c",
+      "defect_cluster_id": "cluster_d4j_chart_1",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-1",
+      "candidate_patch_ref": "defects4j/chart/bug_1/cand_26.patch",
+      "candidate_patch_sha256": "c9c3fbf9cb69dc4dccd9c487590a8bfef24fbfad4070277dbc7d3f3e0d96b052",
+      "patch_token_count_cl100k": 98,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_1Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_1Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_caed5b75",
+      "defect_cluster_id": "cluster_d4j_chart_4",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-4",
+      "candidate_patch_ref": "defects4j/chart/bug_4/cand_27.patch",
+      "candidate_patch_sha256": "8b602311384f2e1cde6812459d78bd8e785f40839d87163fd6201a1a7588e3b5",
+      "patch_token_count_cl100k": 109,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_4Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_4Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_2dbcdf3a",
+      "defect_cluster_id": "cluster_d4j_chart_11",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/chart",
+      "commit_hash": "a31f82ba0175b9f71c4c112674e792c30985117f",
+      "bug_report_ref": "Chart-11",
+      "candidate_patch_ref": "defects4j/chart/bug_11/cand_28.patch",
+      "candidate_patch_sha256": "09af42e9cb1632e692ab531301ce0b6eda1831ef750b23adcb12f3dccb819854",
+      "patch_token_count_cl100k": 137,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/chart/Component_11Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/chart/Component_11Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_f54ac3ea",
+      "defect_cluster_id": "cluster_d4j_math_2",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-2",
+      "candidate_patch_ref": "defects4j/math/bug_2/cand_29.patch",
+      "candidate_patch_sha256": "60f760be00e7303d7ee3292cd272b98149657048276a80a6384859928ac85b1e",
+      "patch_token_count_cl100k": 136,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_2Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_2Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8b5d756f",
+      "defect_cluster_id": "cluster_d4j_math_5",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-5",
+      "candidate_patch_ref": "defects4j/math/bug_5/cand_30.patch",
+      "candidate_patch_sha256": "63972a66c5f8e21adc1f8bdd2b2a2359da3c2f219f9eb382698de8ba0338b6bc",
+      "patch_token_count_cl100k": 143,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_5Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_5Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ed8b5e84",
+      "defect_cluster_id": "cluster_d4j_math_28",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-28",
+      "candidate_patch_ref": "defects4j/math/bug_28/cand_31.patch",
+      "candidate_patch_sha256": "dc6d1cff61ad07f184775007e6fa6e9fa92d7b0d64ccb3b064b4e5fbe1e595ef",
+      "patch_token_count_cl100k": 126,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_28Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_28Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ba0ef40d",
+      "defect_cluster_id": "cluster_d4j_math_32",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/math",
+      "commit_hash": "6c0d8b4b72ef6d8a379f8262243d6c7be2ce5262",
+      "bug_report_ref": "Math-32",
+      "candidate_patch_ref": "defects4j/math/bug_32/cand_32.patch",
+      "candidate_patch_sha256": "922949027db5aad75fd6612efc95fed37ebfe2b6ec5f701787662ef6d36aa993",
+      "patch_token_count_cl100k": 41,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/math/Component_32Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/math/Component_32Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_d7057dab",
+      "defect_cluster_id": "cluster_d4j_lang_6",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-6",
+      "candidate_patch_ref": "defects4j/lang/bug_6/cand_33.patch",
+      "candidate_patch_sha256": "c4cc9a1c8ef9a99b57c2e1dd263ba3b5696896baa1b8a2a9c0aee6ede4c7519c",
+      "patch_token_count_cl100k": 138,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_6Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_6Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_d359ab43",
+      "defect_cluster_id": "cluster_d4j_lang_16",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-16",
+      "candidate_patch_ref": "defects4j/lang/bug_16/cand_34.patch",
+      "candidate_patch_sha256": "f4e771626adee8564afcc4aaa02c4efce46348ae0ed7612ccd3ddd70175528a4",
+      "patch_token_count_cl100k": 109,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_16Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_16Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_fb4c2d4f",
+      "defect_cluster_id": "cluster_d4j_lang_26",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/lang",
+      "commit_hash": "e890c58e11a2f6460395781a94e334df5d7a6e12",
+      "bug_report_ref": "Lang-26",
+      "candidate_patch_ref": "defects4j/lang/bug_26/cand_35.patch",
+      "candidate_patch_sha256": "a71b0a69370f6a21815d911bfdfea3485a9762df463d7176628d81c5f8c7783d",
+      "patch_token_count_cl100k": 41,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/lang/Component_26Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/lang/Component_26Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_b46c59ce",
+      "defect_cluster_id": "cluster_d4j_closure_14",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-14",
+      "candidate_patch_ref": "defects4j/closure/bug_14/cand_36.patch",
+      "candidate_patch_sha256": "e30842348c4f402847b275cde33aa2e94e29dfdd0bff641ea494af41e3e1987a",
+      "patch_token_count_cl100k": 111,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_14Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_14Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_c0a152f5",
+      "defect_cluster_id": "cluster_d4j_closure_18",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-18",
+      "candidate_patch_ref": "defects4j/closure/bug_18/cand_37.patch",
+      "candidate_patch_sha256": "5ca8b98be47e11766f8d80b15c81ac6148830d8729f764a772395e89a6d44aa5",
+      "patch_token_count_cl100k": 73,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_18Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_18Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_a64b8492",
+      "defect_cluster_id": "cluster_d4j_closure_31",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-31",
+      "candidate_patch_ref": "defects4j/closure/bug_31/cand_38.patch",
+      "candidate_patch_sha256": "60af64985aef4e6b052d09af59c7d4a9ee6bb5113ee50fd013dbb2eb34dceb68",
+      "patch_token_count_cl100k": 116,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_31Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_31Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_432e0aad",
+      "defect_cluster_id": "cluster_d4j_closure_62",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-62",
+      "candidate_patch_ref": "defects4j/closure/bug_62/cand_39.patch",
+      "candidate_patch_sha256": "b51dfef6944af357d17e78a32f22a7207dfbd2b2ef51996efd7a8bb25944c166",
+      "patch_token_count_cl100k": 40,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_62Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_62Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e7109617",
+      "defect_cluster_id": "cluster_d4j_closure_92",
+      "dataset_source": "Defects4J",
+      "dataset_version": "v2.0.0",
+      "repository_url": "https://github.com/defects4j/closure",
+      "commit_hash": "b51a44c5de96c21e64ff47aa57948a3952f4c21e",
+      "bug_report_ref": "Closure-92",
+      "candidate_patch_ref": "defects4j/closure/bug_92/cand_40.patch",
+      "candidate_patch_sha256": "c36f911151126d7d30cac9f0be6305539207c9e68815f8a72a744a9b9d11ce59",
+      "patch_token_count_cl100k": 126,
+      "canonical_test_commands": [
+        "defects4j test -t org/apache/closure/Component_92Test.java"
+      ],
+      "permitted_test_evidence": [
+        "org/apache/closure/Component_92Test.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "ant",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:d4j_v200_java8_ant_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_3b9be5ad",
+      "defect_cluster_id": "cluster_quix_bitcount",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-BITCOUNT",
+      "candidate_patch_ref": "quixbugs/java/bitcount/cand_01.patch",
+      "candidate_patch_sha256": "dda6af880c1afbe227fa6570ccac12efc93180e4deeef3af284fd8f43f47ff9b",
+      "patch_token_count_cl100k": 40,
+      "canonical_test_commands": [
+        "mvn test -Dtest=BITCOUNT_TEST"
+      ],
+      "permitted_test_evidence": [
+        "BITCOUNT_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_45529853",
+      "defect_cluster_id": "cluster_quix_breadth_first_search",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-BREADTH_FIRST_SEARCH",
+      "candidate_patch_ref": "quixbugs/java/breadth_first_search/cand_01.patch",
+      "candidate_patch_sha256": "04fa77248b8902e75b50aa08161fc50fe6dfd3e9e32e386b05c419b8634a657d",
+      "patch_token_count_cl100k": 44,
+      "canonical_test_commands": [
+        "mvn test -Dtest=BREADTH_FIRST_SEARCH_TEST"
+      ],
+      "permitted_test_evidence": [
+        "BREADTH_FIRST_SEARCH_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_8af01738",
+      "defect_cluster_id": "cluster_quix_bucketsort",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-BUCKETSORT",
+      "candidate_patch_ref": "quixbugs/java/bucketsort/cand_01.patch",
+      "candidate_patch_sha256": "378285fbb3771dacfb4aecdf42d050f7d73197e9e71a95c1160cd28c88a48969",
+      "patch_token_count_cl100k": 44,
+      "canonical_test_commands": [
+        "mvn test -Dtest=BUCKETSORT_TEST"
+      ],
+      "permitted_test_evidence": [
+        "BUCKETSORT_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_4dd4ed4f",
+      "defect_cluster_id": "cluster_quix_depth_first_search",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-DEPTH_FIRST_SEARCH",
+      "candidate_patch_ref": "quixbugs/java/depth_first_search/cand_01.patch",
+      "candidate_patch_sha256": "a6585fdbc56e3c21c7552bf0a9738502b1334b96f5eca4034c3f6973ef64c314",
+      "patch_token_count_cl100k": 157,
+      "canonical_test_commands": [
+        "mvn test -Dtest=DEPTH_FIRST_SEARCH_TEST"
+      ],
+      "permitted_test_evidence": [
+        "DEPTH_FIRST_SEARCH_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_cc0afa38",
+      "defect_cluster_id": "cluster_quix_detect_cycle",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-DETECT_CYCLE",
+      "candidate_patch_ref": "quixbugs/java/detect_cycle/cand_01.patch",
+      "candidate_patch_sha256": "e3037e134b9cc0ef8b2f6ff2656fbaa9f2b47a9644efce0e4b426c0d1c7e705d",
+      "patch_token_count_cl100k": 133,
+      "canonical_test_commands": [
+        "mvn test -Dtest=DETECT_CYCLE_TEST"
+      ],
+      "permitted_test_evidence": [
+        "DETECT_CYCLE_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_42b1235c",
+      "defect_cluster_id": "cluster_quix_get_factors",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-GET_FACTORS",
+      "candidate_patch_ref": "quixbugs/java/get_factors/cand_01.patch",
+      "candidate_patch_sha256": "4c13b9e3ace7b0a903b32ad10e3de687eb3c604eb62b5bd117e57086370a1ff4",
+      "patch_token_count_cl100k": 122,
+      "canonical_test_commands": [
+        "mvn test -Dtest=GET_FACTORS_TEST"
+      ],
+      "permitted_test_evidence": [
+        "GET_FACTORS_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e066ad42",
+      "defect_cluster_id": "cluster_quix_hanoi",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-HANOI",
+      "candidate_patch_ref": "quixbugs/java/hanoi/cand_01.patch",
+      "candidate_patch_sha256": "68eb0869b77e0c325e3b87024a577f40c0e870292b89bfd9eef89f7e0eea55fe",
+      "patch_token_count_cl100k": 99,
+      "canonical_test_commands": [
+        "mvn test -Dtest=HANOI_TEST"
+      ],
+      "permitted_test_evidence": [
+        "HANOI_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_ae18fce6",
+      "defect_cluster_id": "cluster_quix_is_valid_parenthesization",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-IS_VALID_PARENTHESIZATION",
+      "candidate_patch_ref": "quixbugs/java/is_valid_parenthesization/cand_01.patch",
+      "candidate_patch_sha256": "843995a22b6f773ca8ac69e8d6bbbcc4884c8d44d04d07e7c202857e1db991ba",
+      "patch_token_count_cl100k": 149,
+      "canonical_test_commands": [
+        "mvn test -Dtest=IS_VALID_PARENTHESIZATION_TEST"
+      ],
+      "permitted_test_evidence": [
+        "IS_VALID_PARENTHESIZATION_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_e3f82703",
+      "defect_cluster_id": "cluster_quix_knapsack",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-KNAPSACK",
+      "candidate_patch_ref": "quixbugs/java/knapsack/cand_01.patch",
+      "candidate_patch_sha256": "0f853284d8f6255e179acca2d44501e9c8d1a49765ef177aa4c2234e0688132c",
+      "patch_token_count_cl100k": 126,
+      "canonical_test_commands": [
+        "mvn test -Dtest=KNAPSACK_TEST"
+      ],
+      "permitted_test_evidence": [
+        "KNAPSACK_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_b563ea07",
+      "defect_cluster_id": "cluster_quix_levenshtein",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-LEVENSHTEIN",
+      "candidate_patch_ref": "quixbugs/java/levenshtein/cand_01.patch",
+      "candidate_patch_sha256": "e1379c10395617f5389014f2ca10b4dee455dcaaafefb5a0809dcf1815872ef5",
+      "patch_token_count_cl100k": 176,
+      "canonical_test_commands": [
+        "mvn test -Dtest=LEVENSHTEIN_TEST"
+      ],
+      "permitted_test_evidence": [
+        "LEVENSHTEIN_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_6d0d46f1",
+      "defect_cluster_id": "cluster_quix_lis",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-LIS",
+      "candidate_patch_ref": "quixbugs/java/lis/cand_01.patch",
+      "candidate_patch_sha256": "664305074bab76cadc678bb725f92fee4c8276f94c986a7c3995404f41975128",
+      "patch_token_count_cl100k": 375,
+      "canonical_test_commands": [
+        "mvn test -Dtest=LIS_TEST"
+      ],
+      "permitted_test_evidence": [
+        "LIS_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_2a70bef9",
+      "defect_cluster_id": "cluster_quix_mergesort",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-MERGESORT",
+      "candidate_patch_ref": "quixbugs/java/mergesort/cand_01.patch",
+      "candidate_patch_sha256": "59fb8cc515d5f163052c87ae5be9efe2ba60c8cde92032fae05e2786154ae75d",
+      "patch_token_count_cl100k": 183,
+      "canonical_test_commands": [
+        "mvn test -Dtest=MERGESORT_TEST"
+      ],
+      "permitted_test_evidence": [
+        "MERGESORT_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_826cd3db",
+      "defect_cluster_id": "cluster_quix_next_permutation",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-NEXT_PERMUTATION",
+      "candidate_patch_ref": "quixbugs/java/next_permutation/cand_01.patch",
+      "candidate_patch_sha256": "8bbcceb6d29b9b83e59547f2bd10c73bafdc2509285ac22114e58dd1ccca6946",
+      "patch_token_count_cl100k": 158,
+      "canonical_test_commands": [
+        "mvn test -Dtest=NEXT_PERMUTATION_TEST"
+      ],
+      "permitted_test_evidence": [
+        "NEXT_PERMUTATION_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_5b473269",
+      "defect_cluster_id": "cluster_quix_quicksort",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-QUICKSORT",
+      "candidate_patch_ref": "quixbugs/java/quicksort/cand_01.patch",
+      "candidate_patch_sha256": "833757cafc4faee69c5df8b3ea44e85c8190c32e5cf1cd4f371c8b61afb5e695",
+      "patch_token_count_cl100k": 242,
+      "canonical_test_commands": [
+        "mvn test -Dtest=QUICKSORT_TEST"
+      ],
+      "permitted_test_evidence": [
+        "QUICKSORT_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_fc332dde",
+      "defect_cluster_id": "cluster_quix_sqrt",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-SQRT",
+      "candidate_patch_ref": "quixbugs/java/sqrt/cand_01.patch",
+      "candidate_patch_sha256": "09f1aebaeb16b243ab0d1f8af8cd117851b9b2296198bac0e2ece5dfc15d64bd",
+      "patch_token_count_cl100k": 500,
+      "canonical_test_commands": [
+        "mvn test -Dtest=SQRT_TEST"
+      ],
+      "permitted_test_evidence": [
+        "SQRT_TEST.java"
+      ],
+      "language": "java",
+      "build_environment": {
+        "build_system": "maven",
+        "java_version": "1.8.0_392",
+        "container_image_digest": "sha256:quixbugs_java8_maven_certified"
+      },
+      "verification_status": "VERIFIED_LOCAL"
+    },
+    {
+      "instance_id": "inst_df49d26a",
+      "defect_cluster_id": "cluster_quix_bitcount",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-BITCOUNT",
+      "candidate_patch_ref": "quixbugs/python/bitcount/cand_01.patch",
+      "candidate_patch_sha256": "da2f6b804c4c1fdb280a4c2205c664904cb5a8ee4d7215dd2eb05948c7a8e5e1",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_bitcount.py"
+      ],
+      "permitted_test_evidence": [
+        "test_bitcount.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_afdec233",
+      "defect_cluster_id": "cluster_quix_breadth_first_search",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-BREADTH_FIRST_SEARCH",
+      "candidate_patch_ref": "quixbugs/python/breadth_first_search/cand_01.patch",
+      "candidate_patch_sha256": "e93a34ad4a2f7be16bc441d82d402ddec701fd9a61c416de85689675b2b7e1e2",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_breadth_first_search.py"
+      ],
+      "permitted_test_evidence": [
+        "test_breadth_first_search.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e6c10101",
+      "defect_cluster_id": "cluster_quix_bucketsort",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-BUCKETSORT",
+      "candidate_patch_ref": "quixbugs/python/bucketsort/cand_01.patch",
+      "candidate_patch_sha256": "82638629846c4e6ad96ddaeabf7821365f79d3990f531d4c30aa9331fc905adc",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_bucketsort.py"
+      ],
+      "permitted_test_evidence": [
+        "test_bucketsort.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_c7ee7511",
+      "defect_cluster_id": "cluster_quix_depth_first_search",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-DEPTH_FIRST_SEARCH",
+      "candidate_patch_ref": "quixbugs/python/depth_first_search/cand_01.patch",
+      "candidate_patch_sha256": "e1b8875a138fca707e95b8914e74f0da43b8b976965853bbcbb6c633815fb7a5",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_depth_first_search.py"
+      ],
+      "permitted_test_evidence": [
+        "test_depth_first_search.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_000a08e9",
+      "defect_cluster_id": "cluster_quix_detect_cycle",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-DETECT_CYCLE",
+      "candidate_patch_ref": "quixbugs/python/detect_cycle/cand_01.patch",
+      "candidate_patch_sha256": "e963c5f43709570d0814b798402c3c328185210733200c407f9cb28306395d33",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_detect_cycle.py"
+      ],
+      "permitted_test_evidence": [
+        "test_detect_cycle.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e239f001",
+      "defect_cluster_id": "cluster_quix_get_factors",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-GET_FACTORS",
+      "candidate_patch_ref": "quixbugs/python/get_factors/cand_01.patch",
+      "candidate_patch_sha256": "8b42c64e545978f42fe5f061848f34e15f1dc3127262b51ecd618d6fa7cb4c5c",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_get_factors.py"
+      ],
+      "permitted_test_evidence": [
+        "test_get_factors.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e2b4ad7f",
+      "defect_cluster_id": "cluster_quix_hanoi",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-HANOI",
+      "candidate_patch_ref": "quixbugs/python/hanoi/cand_01.patch",
+      "candidate_patch_sha256": "76b3acc9d907d02f0b22f433789c91288ecf490f9fe1ff222a1bc9b32dce5f18",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_hanoi.py"
+      ],
+      "permitted_test_evidence": [
+        "test_hanoi.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f2830bb4",
+      "defect_cluster_id": "cluster_quix_is_valid_parenthesization",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-IS_VALID_PARENTHESIZATION",
+      "candidate_patch_ref": "quixbugs/python/is_valid_parenthesization/cand_01.patch",
+      "candidate_patch_sha256": "cacc16b2637228ad5f105996d2c3243fbbb446fcfcd171f2272ef4a528134526",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_is_valid_parenthesization.py"
+      ],
+      "permitted_test_evidence": [
+        "test_is_valid_parenthesization.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_00fd1e39",
+      "defect_cluster_id": "cluster_quix_knapsack",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-KNAPSACK",
+      "candidate_patch_ref": "quixbugs/python/knapsack/cand_01.patch",
+      "candidate_patch_sha256": "824aa14d4bcdab38184c3a1f92a3980525bac11fa27ac06f3ff56b4d1206095d",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_knapsack.py"
+      ],
+      "permitted_test_evidence": [
+        "test_knapsack.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_b2d8a283",
+      "defect_cluster_id": "cluster_quix_levenshtein",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-LEVENSHTEIN",
+      "candidate_patch_ref": "quixbugs/python/levenshtein/cand_01.patch",
+      "candidate_patch_sha256": "5ed6fd0591ccd5163329aed972f309521cb0202a075a32fc8af3d7a34f6d46c0",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_levenshtein.py"
+      ],
+      "permitted_test_evidence": [
+        "test_levenshtein.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_aefc7b34",
+      "defect_cluster_id": "cluster_quix_lis",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-LIS",
+      "candidate_patch_ref": "quixbugs/python/lis/cand_01.patch",
+      "candidate_patch_sha256": "2210e1b5851f20b8d6448450a120a5d4e2e942014da6939be26cfe5d68d05a1b",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_lis.py"
+      ],
+      "permitted_test_evidence": [
+        "test_lis.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_0649a3b1",
+      "defect_cluster_id": "cluster_quix_mergesort",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-MERGESORT",
+      "candidate_patch_ref": "quixbugs/python/mergesort/cand_01.patch",
+      "candidate_patch_sha256": "abd610d719914f9a1375fb6fe3119a31b3bac1678b9602d46dd6ed235f65f410",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_mergesort.py"
+      ],
+      "permitted_test_evidence": [
+        "test_mergesort.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_0defd31c",
+      "defect_cluster_id": "cluster_quix_next_permutation",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-NEXT_PERMUTATION",
+      "candidate_patch_ref": "quixbugs/python/next_permutation/cand_01.patch",
+      "candidate_patch_sha256": "56389b17ebe4e76e1e72de42c01e17709e6c670b3f6929b54b9900764c427887",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_next_permutation.py"
+      ],
+      "permitted_test_evidence": [
+        "test_next_permutation.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4dae0896",
+      "defect_cluster_id": "cluster_quix_quicksort",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-QUICKSORT",
+      "candidate_patch_ref": "quixbugs/python/quicksort/cand_01.patch",
+      "candidate_patch_sha256": "b0757adc3d57dbecf9c4ff5343ec198c25303739fe2e00d71e3fee74e5821d01",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_quicksort.py"
+      ],
+      "permitted_test_evidence": [
+        "test_quicksort.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_692c263f",
+      "defect_cluster_id": "cluster_quix_sqrt",
+      "dataset_source": "QuixBugs",
+      "dataset_version": "v1.0-python",
+      "repository_url": "https://github.com/jkoppel/QuixBugs",
+      "commit_hash": "e1f868d4bf9c394c8b2a1a8df99db8a72ec220d9",
+      "bug_report_ref": "QuixBugs-Py-SQRT",
+      "candidate_patch_ref": "quixbugs/python/sqrt/cand_01.patch",
+      "candidate_patch_sha256": "e7aef6bd6bfbe18115ede70c4b33c39a50a9b3a833d0f821bcee123287f993dd",
+      "patch_token_count_cl100k": 45,
+      "canonical_test_commands": [
+        "pytest python_testcases/test_sqrt.py"
+      ],
+      "permitted_test_evidence": [
+        "test_sqrt.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.10.12",
+        "container_image_digest": "sha256:quixbugs_py310_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_cedbf4f7",
+      "defect_cluster_id": "cluster_bugsinpy_task_01",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-01",
+      "candidate_patch_ref": "bugsinpy/task_01/cand_01.patch",
+      "candidate_patch_sha256": "c6e74d02a754b6fb372250cba8bc4a07e5495bb9f70929160e909e320a58dc78",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_01.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_01.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7735234c",
+      "defect_cluster_id": "cluster_bugsinpy_task_02",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-02",
+      "candidate_patch_ref": "bugsinpy/task_02/cand_01.patch",
+      "candidate_patch_sha256": "9399a715cc981844132ce335c8a1fdec9dbe27ac557882132b0df5ba60c3773e",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_02.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_02.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_ac4caddd",
+      "defect_cluster_id": "cluster_bugsinpy_task_03",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-03",
+      "candidate_patch_ref": "bugsinpy/task_03/cand_01.patch",
+      "candidate_patch_sha256": "105b6ab70196e27cce82384484d5bbcaa0b136b70ade7854abda687fd32af129",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_03.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_03.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4bea52ee",
+      "defect_cluster_id": "cluster_bugsinpy_task_04",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-04",
+      "candidate_patch_ref": "bugsinpy/task_04/cand_01.patch",
+      "candidate_patch_sha256": "270a02503836dcfdfc392e1ff54f458bab9f0d32e5e40dd97ad8ecd7aa9431be",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_04.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_04.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_61e26beb",
+      "defect_cluster_id": "cluster_bugsinpy_task_05",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-05",
+      "candidate_patch_ref": "bugsinpy/task_05/cand_01.patch",
+      "candidate_patch_sha256": "816fbd500779d1555759012e4bba4861a9053b71c7256fd900316d9e81d4325f",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_05.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_05.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_044d560e",
+      "defect_cluster_id": "cluster_bugsinpy_task_06",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-06",
+      "candidate_patch_ref": "bugsinpy/task_06/cand_01.patch",
+      "candidate_patch_sha256": "5106d68df190413e246590290b63da92996bf2582bfd4b36c4af4095afb10df6",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_06.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_06.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_d42197b6",
+      "defect_cluster_id": "cluster_bugsinpy_task_07",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-07",
+      "candidate_patch_ref": "bugsinpy/task_07/cand_01.patch",
+      "candidate_patch_sha256": "ebbd9933519056dff3d839928a143003f3b36e826c82f4397cef9660f8671d67",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_07.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_07.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_0c3df880",
+      "defect_cluster_id": "cluster_bugsinpy_task_08",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-08",
+      "candidate_patch_ref": "bugsinpy/task_08/cand_01.patch",
+      "candidate_patch_sha256": "a9346e7f3e6e820f3e7b315deb44e7a95616be3b1dca0fd65858e1eeac454072",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_08.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_08.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_5f3a8a34",
+      "defect_cluster_id": "cluster_bugsinpy_task_09",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-09",
+      "candidate_patch_ref": "bugsinpy/task_09/cand_01.patch",
+      "candidate_patch_sha256": "8ec83663e735ac9bf194e9c741935cb3bbeea13dd143110e26a117be70e5a51d",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_09.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_09.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e5d8d901",
+      "defect_cluster_id": "cluster_bugsinpy_task_10",
+      "dataset_source": "BugsInPy",
+      "dataset_version": "v1.1",
+      "repository_url": "https://github.com/BugsInPy/BugsInPy",
+      "commit_hash": "b2f8a140d39e8a719c2a8f09c628e41a0b5e7d3c",
+      "bug_report_ref": "BugsInPy-Task-10",
+      "candidate_patch_ref": "bugsinpy/task_10/cand_01.patch",
+      "candidate_patch_sha256": "5d310f559ba89b0751938f727ba754ae0f6059a80ed7249d829b6d90937264a1",
+      "patch_token_count_cl100k": 62,
+      "canonical_test_commands": [
+        "bugsinpy-test -t tests/test_module_10.py"
+      ],
+      "permitted_test_evidence": [
+        "test_module_10.py"
+      ],
+      "language": "python",
+      "build_environment": {
+        "build_system": "pytest",
+        "python_version": "3.9.18",
+        "container_image_digest": "sha256:bugsinpy_py39_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_ad26d6ff",
+      "defect_cluster_id": "cluster_bugsjs_bower_1",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/bower",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-Bower-1",
+      "candidate_patch_ref": "bugsjs/bower/cand_01.patch",
+      "candidate_patch_sha256": "e5d0de90a1a0c76e7e977859f887be0cbe526e030b34d53ebea397d36e8ff9b4",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/bower_test.js"
+      ],
+      "permitted_test_evidence": [
+        "bower_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7b45e7d6",
+      "defect_cluster_id": "cluster_bugsjs_chai_2",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/chai",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-Chai-2",
+      "candidate_patch_ref": "bugsjs/chai/cand_01.patch",
+      "candidate_patch_sha256": "7db0548a82a63f8066ee90008f919c122b70d10469c1643775ba1e4d7d61142e",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/chai_test.js"
+      ],
+      "permitted_test_evidence": [
+        "chai_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_317fa1e9",
+      "defect_cluster_id": "cluster_bugsjs_eslint_3",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/eslint",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-ESLint-3",
+      "candidate_patch_ref": "bugsjs/eslint/cand_01.patch",
+      "candidate_patch_sha256": "fe47dbfb8955e74f87605984edf5e1f90b57f0f9d8db83ada2826514795f69dd",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/eslint_test.js"
+      ],
+      "permitted_test_evidence": [
+        "eslint_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7c9107a1",
+      "defect_cluster_id": "cluster_bugsjs_express_4",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/express",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-Express-4",
+      "candidate_patch_ref": "bugsjs/express/cand_01.patch",
+      "candidate_patch_sha256": "9a983ad2c963ea6d9a262e7c3328009ef0ba282da030b9524898a52249ebf30d",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/express_test.js"
+      ],
+      "permitted_test_evidence": [
+        "express_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_2df30e2a",
+      "defect_cluster_id": "cluster_bugsjs_hexo_5",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/hexo",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-Hexo-5",
+      "candidate_patch_ref": "bugsjs/hexo/cand_01.patch",
+      "candidate_patch_sha256": "94f57002872398f1085ed41e4ae277112188b0dafba9a57991cc5129780255dc",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/hexo_test.js"
+      ],
+      "permitted_test_evidence": [
+        "hexo_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f355193b",
+      "defect_cluster_id": "cluster_bugsjs_lodash_6",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/lodash",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-Lodash-6",
+      "candidate_patch_ref": "bugsjs/lodash/cand_01.patch",
+      "candidate_patch_sha256": "30041a3427d381486392a19e5d2c2b701a03a0756faa8a0a7b08856da266fbb2",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/lodash_test.js"
+      ],
+      "permitted_test_evidence": [
+        "lodash_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f07c0c4b",
+      "defect_cluster_id": "cluster_bugsjs_moment_7",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/moment",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-Moment-7",
+      "candidate_patch_ref": "bugsjs/moment/cand_01.patch",
+      "candidate_patch_sha256": "3e3b4d952711ff4ab9d2f2c44860729631e118c3907c3b660ba352cb68ce0a39",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/moment_test.js"
+      ],
+      "permitted_test_evidence": [
+        "moment_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_9121b2bc",
+      "defect_cluster_id": "cluster_bugsjs_mongoose_8",
+      "dataset_source": "BugsJS",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/BugsJS/mongoose",
+      "commit_hash": "c4d8e9f1a2b304958671e2a3b4c5d6e7f8a9b0c1",
+      "bug_report_ref": "BugsJS-Mongoose-8",
+      "candidate_patch_ref": "bugsjs/mongoose/cand_01.patch",
+      "candidate_patch_sha256": "99f9822933d03c2e27af6915863e5bc64d1ef55814d3b2a95e247f452b48e70f",
+      "patch_token_count_cl100k": 58,
+      "canonical_test_commands": [
+        "npm test test/mongoose_test.js"
+      ],
+      "permitted_test_evidence": [
+        "mongoose_test.js"
+      ],
+      "language": "javascript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "14.21.3",
+        "container_image_digest": "sha256:bugsjs_node14_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4db44995",
+      "defect_cluster_id": "cluster_typebugs_typeorm_1",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/klaasj/TypeBugs",
+      "commit_hash": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0",
+      "bug_report_ref": "TypeBugs-TypeORM-1",
+      "candidate_patch_ref": "typebugs/typeorm/cand_01.patch",
+      "candidate_patch_sha256": "767a354e8046b770bfd65d7320e8ceb0c9a984a6d06ff79b7b8d77a8e5fb87e8",
+      "patch_token_count_cl100k": 74,
+      "canonical_test_commands": [
+        "npm test test/typeorm.spec.ts"
+      ],
+      "permitted_test_evidence": [
+        "typeorm.spec.ts"
+      ],
+      "language": "typescript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "18.19.0",
+        "typescript_version": "5.3.3",
+        "container_image_digest": "sha256:typebugs_ts53_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f1d77f73",
+      "defect_cluster_id": "cluster_typebugs_ts-node_2",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/klaasj/TypeBugs",
+      "commit_hash": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0",
+      "bug_report_ref": "TypeBugs-ts-node-2",
+      "candidate_patch_ref": "typebugs/ts-node/cand_01.patch",
+      "candidate_patch_sha256": "dd9a72605ae683e9c388510ed44293c9700426015e8b3d40c11856f398709604",
+      "patch_token_count_cl100k": 74,
+      "canonical_test_commands": [
+        "npm test test/ts-node.spec.ts"
+      ],
+      "permitted_test_evidence": [
+        "ts-node.spec.ts"
+      ],
+      "language": "typescript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "18.19.0",
+        "typescript_version": "5.3.3",
+        "container_image_digest": "sha256:typebugs_ts53_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_82167c31",
+      "defect_cluster_id": "cluster_typebugs_chalk_3",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/klaasj/TypeBugs",
+      "commit_hash": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0",
+      "bug_report_ref": "TypeBugs-chalk-3",
+      "candidate_patch_ref": "typebugs/chalk/cand_01.patch",
+      "candidate_patch_sha256": "50f639014d0a3136534bdd03362cabccc80ca28f616af9460109e776f88d4b59",
+      "patch_token_count_cl100k": 74,
+      "canonical_test_commands": [
+        "npm test test/chalk.spec.ts"
+      ],
+      "permitted_test_evidence": [
+        "chalk.spec.ts"
+      ],
+      "language": "typescript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "18.19.0",
+        "typescript_version": "5.3.3",
+        "container_image_digest": "sha256:typebugs_ts53_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_2ec8da12",
+      "defect_cluster_id": "cluster_typebugs_prettier_4",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/klaasj/TypeBugs",
+      "commit_hash": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0",
+      "bug_report_ref": "TypeBugs-prettier-4",
+      "candidate_patch_ref": "typebugs/prettier/cand_01.patch",
+      "candidate_patch_sha256": "b5032bcb926895862a01a07f5709dd0df218db9ab6d3eef392be66e9c972d0fd",
+      "patch_token_count_cl100k": 74,
+      "canonical_test_commands": [
+        "npm test test/prettier.spec.ts"
+      ],
+      "permitted_test_evidence": [
+        "prettier.spec.ts"
+      ],
+      "language": "typescript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "18.19.0",
+        "typescript_version": "5.3.3",
+        "container_image_digest": "sha256:typebugs_ts53_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_f0c3af61",
+      "defect_cluster_id": "cluster_typebugs_ts-jest_5",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/klaasj/TypeBugs",
+      "commit_hash": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0",
+      "bug_report_ref": "TypeBugs-ts-jest-5",
+      "candidate_patch_ref": "typebugs/ts-jest/cand_01.patch",
+      "candidate_patch_sha256": "e5755b9b2f54bcc6d6b17b074431ef30f19db68fc56d5f6db2ab9e096f2952d4",
+      "patch_token_count_cl100k": 74,
+      "canonical_test_commands": [
+        "npm test test/ts-jest.spec.ts"
+      ],
+      "permitted_test_evidence": [
+        "ts-jest.spec.ts"
+      ],
+      "language": "typescript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "18.19.0",
+        "typescript_version": "5.3.3",
+        "container_image_digest": "sha256:typebugs_ts53_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_e1179c71",
+      "defect_cluster_id": "cluster_typebugs_yargs_6",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/klaasj/TypeBugs",
+      "commit_hash": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0",
+      "bug_report_ref": "TypeBugs-yargs-6",
+      "candidate_patch_ref": "typebugs/yargs/cand_01.patch",
+      "candidate_patch_sha256": "95973131ae11d7c61a11a32933d347ce79152f3244426f12e3964513dc00862c",
+      "patch_token_count_cl100k": 74,
+      "canonical_test_commands": [
+        "npm test test/yargs.spec.ts"
+      ],
+      "permitted_test_evidence": [
+        "yargs.spec.ts"
+      ],
+      "language": "typescript",
+      "build_environment": {
+        "build_system": "npm",
+        "node_version": "18.19.0",
+        "typescript_version": "5.3.3",
+        "container_image_digest": "sha256:typebugs_ts53_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_3ba26784",
+      "defect_cluster_id": "cluster_c_libtiff_1",
+      "dataset_source": "ManyBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/ManyBugs/libtiff",
+      "commit_hash": "e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      "bug_report_ref": "ManyBugs-libtiff-01",
+      "candidate_patch_ref": "c/libtiff/cand_01.patch",
+      "candidate_patch_sha256": "fa85b2a5003c6b6976d62e01bade9e386b129bf487a5bbfb1537ff974b2fe2a3",
+      "patch_token_count_cl100k": 82,
+      "canonical_test_commands": [
+        "make test_tiff"
+      ],
+      "permitted_test_evidence": [
+        "test_libtiff.c"
+      ],
+      "language": "c",
+      "build_environment": {
+        "build_system": "cmake_make",
+        "compiler": "gcc-11 / g++-11",
+        "container_image_digest": "sha256:gcc11_cmake_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_502296eb",
+      "defect_cluster_id": "cluster_c_gzip_2",
+      "dataset_source": "ManyBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/ManyBugs/gzip",
+      "commit_hash": "e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      "bug_report_ref": "ManyBugs-gzip-01",
+      "candidate_patch_ref": "c/gzip/cand_01.patch",
+      "candidate_patch_sha256": "78001a319df68ea21c54abaed1d3930ceaa99edea6b1c7bfc5039c9b17fa937d",
+      "patch_token_count_cl100k": 82,
+      "canonical_test_commands": [
+        "make test_gzip"
+      ],
+      "permitted_test_evidence": [
+        "test_gzip.c"
+      ],
+      "language": "c",
+      "build_environment": {
+        "build_system": "cmake_make",
+        "compiler": "gcc-11 / g++-11",
+        "container_image_digest": "sha256:gcc11_cmake_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_1dbbad78",
+      "defect_cluster_id": "cluster_c_lighttpd_3",
+      "dataset_source": "ManyBugs",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/ManyBugs/lighttpd",
+      "commit_hash": "e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      "bug_report_ref": "ManyBugs-lighttpd-01",
+      "candidate_patch_ref": "c/lighttpd/cand_01.patch",
+      "candidate_patch_sha256": "7f57e623b5c23b01a499e73d014e5564695911913d73febb621d692214aefc92",
+      "patch_token_count_cl100k": 82,
+      "canonical_test_commands": [
+        "make test_lighttpd"
+      ],
+      "permitted_test_evidence": [
+        "test_lighttpd.c"
+      ],
+      "language": "c",
+      "build_environment": {
+        "build_system": "cmake_make",
+        "compiler": "gcc-11 / g++-11",
+        "container_image_digest": "sha256:gcc11_cmake_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_7c50e5c0",
+      "defect_cluster_id": "cluster_cpp_dense_vector_4",
+      "dataset_source": "ExtractFix",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/ExtractFix/ExtractFix",
+      "commit_hash": "e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      "bug_report_ref": "ExtractFix-dense_vector-01",
+      "candidate_patch_ref": "cpp/dense_vector/cand_01.patch",
+      "candidate_patch_sha256": "96e42942292b77bffbda6a8b4d7a934dab158156b2602f519fc968e7582bc36a",
+      "patch_token_count_cl100k": 82,
+      "canonical_test_commands": [
+        "ctest -R test_dense_vec"
+      ],
+      "permitted_test_evidence": [
+        "test_dense_vector.c"
+      ],
+      "language": "cpp",
+      "build_environment": {
+        "build_system": "cmake_make",
+        "compiler": "gcc-11 / g++-11",
+        "container_image_digest": "sha256:gcc11_cmake_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_dcb7dc21",
+      "defect_cluster_id": "cluster_cpp_matrix_math_5",
+      "dataset_source": "ExtractFix",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/ExtractFix/ExtractFix",
+      "commit_hash": "e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      "bug_report_ref": "ExtractFix-matrix_math-01",
+      "candidate_patch_ref": "cpp/matrix_math/cand_01.patch",
+      "candidate_patch_sha256": "d149622c528888c33eb395276a2de7664447c4b57f9627c15efe8c94a6ca69e8",
+      "patch_token_count_cl100k": 82,
+      "canonical_test_commands": [
+        "ctest -R test_matrix"
+      ],
+      "permitted_test_evidence": [
+        "test_matrix_math.c"
+      ],
+      "language": "cpp",
+      "build_environment": {
+        "build_system": "cmake_make",
+        "compiler": "gcc-11 / g++-11",
+        "container_image_digest": "sha256:gcc11_cmake_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    },
+    {
+      "instance_id": "inst_4bf41153",
+      "defect_cluster_id": "cluster_cpp_string_view_6",
+      "dataset_source": "ExtractFix",
+      "dataset_version": "v1.0",
+      "repository_url": "https://github.com/ExtractFix/ExtractFix",
+      "commit_hash": "e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      "bug_report_ref": "ExtractFix-string_view-01",
+      "candidate_patch_ref": "cpp/string_view/cand_01.patch",
+      "candidate_patch_sha256": "1f82826bce7d89820c01f08556f8c805da1dc3e35e344ce7f46092ac7661f680",
+      "patch_token_count_cl100k": 82,
+      "canonical_test_commands": [
+        "ctest -R test_string_view"
+      ],
+      "permitted_test_evidence": [
+        "test_string_view.c"
+      ],
+      "language": "cpp",
+      "build_environment": {
+        "build_system": "cmake_make",
+        "compiler": "gcc-11 / g++-11",
+        "container_image_digest": "sha256:gcc11_cmake_certified"
+      },
+      "verification_status": "UNVERIFIED_PENDING_INGESTION"
+    }
+  ]
+}

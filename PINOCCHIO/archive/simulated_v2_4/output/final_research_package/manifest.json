@@ -1,0 +1,68 @@
+{
+  "project": "PINOCCHIO",
+  "release_phase": "Phase 9 Release Freeze",
+  "git_commit": "8916eaf92236fbd10f1a779a64f987f341c9e642",
+  "file_count": 15,
+  "files": {
+    "benchmark_manifest.json": {
+      "size_bytes": 154592,
+      "sha256": "bc0dea4719a5018167f6f9ddeea139219735099d9b778660b257aa9e9e1584cc"
+    },
+    "benchmark_metrics.json": {
+      "size_bytes": 2934,
+      "sha256": "8d09225c2eb092b77f9da466a985187a6aab22b73edcecfe665887269ee24786"
+    },
+    "calibration_metrics.json": {
+      "size_bytes": 291,
+      "sha256": "88d2180f5833900f25f08d674119fbae3db7d4395f3d28a21c4c6e13db8e5cfe"
+    },
+    "cost_metrics.json": {
+      "size_bytes": 1609,
+      "sha256": "411e8e3a9368f0d701ccefdbc7c18328eb08e36133b61bc936711d62bb45caff"
+    },
+    "decision_metrics.json": {
+      "size_bytes": 355,
+      "sha256": "960dacb64c28b839d0057b75d6cd626c48992b548de578e8d6631e6deed2819f"
+    },
+    "environment.txt": {
+      "size_bytes": 313,
+      "sha256": "a3a3c051261bd1f781caa1525ec2a725b65f27ab8fb772b9562c6667183ae225"
+    },
+    "evaluation_taxonomy.md": {
+      "size_bytes": 13021,
+      "sha256": "74dcd40cee257d5c9423456f70b81af97fb2c020115538f8d12bbfb2fdf3d777"
+    },
+    "git_state.txt": {
+      "size_bytes": 126,
+      "sha256": "d5a562cfe2bdf0f042520d6e228378e6b34f65d370299a17f581c2c41fb25506"
+    },
+    "jury_evaluation.json": {
+      "size_bytes": 3152,
+      "sha256": "322553bbf230f394fc45e03e102514a94f41a5658681f73e0a91ee127b47de7e"
+    },
+    "limitations.md": {
+      "size_bytes": 7201,
+      "sha256": "a07346a874f5efb1636de96d81ccb17440821e9ebd4858b6443cca1ec2621a3f"
+    },
+    "live_pr_results.json": {
+      "size_bytes": 2427,
+      "sha256": "3cb9ce9f967dd34c4e5f60b0c7215575107f1b1e76dbd1d1f5acc6c4eae2ae05"
+    },
+    "README.md": {
+      "size_bytes": 2270,
+      "sha256": "757d65fad79ca63356df4f5d6509a7057fe58b95c137e6be467b71ae3e40f91f"
+    },
+    "reproducibility_report.md": {
+      "size_bytes": 7633,
+      "sha256": "340c8d200b7bb768700d090efe66d98f1959340c4a72c3285198c8b8fe9b0f43"
+    },
+    "research_claim_audit.md": {
+      "size_bytes": 5829,
+      "sha256": "1cf9543f42be7493117f2cc027ffbc5f509d45330a8d57d7cef4231037b2384d"
+    },
+    "test_results.txt": {
+      "size_bytes": 1516,
+      "sha256": "1927bdfeebd8ad0673430b29539012a21fb22a62c5701e47cbef5158596cad25"
+    }
+  }
+}

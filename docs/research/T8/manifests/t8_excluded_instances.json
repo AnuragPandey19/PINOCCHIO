@@ -1,0 +1,460 @@
+{
+  "manifest_metadata": {
+    "manifest_id": "T8_EXCLUDED_INSTANCES_v2.5",
+    "generation_timestamp_utc": "2026-11-27T14:30:00Z",
+    "total_excluded_instances": 45,
+    "policy": "STRICT_ALLOWLIST_ENFORCEMENT: Runner aborts if instance not in pilot execution manifest."
+  },
+  "excluded_instances": [
+    {
+      "instance_id": "inst_f62b24f9b322191eadd065f904988c13",
+      "defect_cluster_id": "cluster_quix_bitcount",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-BITCOUNT",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_71f7ef09773e430df0fcdc2f7373ab3e",
+      "defect_cluster_id": "cluster_quix_breadth_first_search",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-BREADTH_FIRST_SEARCH",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_a867d15b49cd33e94d7d1982754952fc",
+      "defect_cluster_id": "cluster_quix_bucketsort",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-BUCKETSORT",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_310666b230b056699288cf536270246a",
+      "defect_cluster_id": "cluster_quix_depth_first_search",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-DEPTH_FIRST_SEARCH",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_91e1439d23cbbdcd1e89005ca9bebb1f",
+      "defect_cluster_id": "cluster_quix_detect_cycle",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-DETECT_CYCLE",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_ae468011e1748fc5fef7486767086a1a",
+      "defect_cluster_id": "cluster_quix_get_factors",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-GET_FACTORS",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_c64be8ce2e12fd595d7e9c5f63dc40bf",
+      "defect_cluster_id": "cluster_quix_hanoi",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-HANOI",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_5f893675f9ebe34aba34e448482fe5e8",
+      "defect_cluster_id": "cluster_quix_is_valid_parenthesization",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-IS_VALID_PARENTHESIZATION",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_3b1d256c160345eae95321e6b440ee22",
+      "defect_cluster_id": "cluster_quix_knapsack",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-KNAPSACK",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_b649dd01db9374e50364b0856a8b667c",
+      "defect_cluster_id": "cluster_quix_levenshtein",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-LEVENSHTEIN",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_8ddb44e86a2a9d6804ee876aedaed557",
+      "defect_cluster_id": "cluster_quix_lis",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-LIS",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_21d08cf6ca11ed213bd86d7ac7965859",
+      "defect_cluster_id": "cluster_quix_mergesort",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-MERGESORT",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_10f7f669935fb1d77e145ddca18359c0",
+      "defect_cluster_id": "cluster_quix_next_permutation",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-NEXT_PERMUTATION",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_a9a6b0d31616db0fa39faebbe13538bb",
+      "defect_cluster_id": "cluster_quix_quicksort",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-QUICKSORT",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_2a2fa698d9cb1dc1a8528274045d82d9",
+      "defect_cluster_id": "cluster_quix_sqrt",
+      "dataset_source": "QuixBugs",
+      "bug_report_ref": "QuixBugs-Py-SQRT",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: QuixBugs Python source directory not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_ecd96c6ea7f72762e77ebf16a211d255",
+      "defect_cluster_id": "cluster_bugsinpy_task_01",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-01",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_12636aff62a2d606dfb78f3d6d4ae8f7",
+      "defect_cluster_id": "cluster_bugsinpy_task_02",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-02",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_63a13fa0907dfdf30e347eec0b94c928",
+      "defect_cluster_id": "cluster_bugsinpy_task_03",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-03",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_5394fcb2182e36edb416210d7e43dbbe",
+      "defect_cluster_id": "cluster_bugsinpy_task_04",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-04",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_f9883d319ef54c6cda584de3160d4e40",
+      "defect_cluster_id": "cluster_bugsinpy_task_05",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-05",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_4fd86dc1910a013b1d7042c9075b8e16",
+      "defect_cluster_id": "cluster_bugsinpy_task_06",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-06",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_bbc8159b95e62c7e123e6236c1da566a",
+      "defect_cluster_id": "cluster_bugsinpy_task_07",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-07",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_30e8c3fc6fb527d4f3a2f702c3f56fc7",
+      "defect_cluster_id": "cluster_bugsinpy_task_08",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-08",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_fe70808c13cd6cbe9720ab64d81e56a4",
+      "defect_cluster_id": "cluster_bugsinpy_task_09",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-09",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_3e14b42c00afd1faf5d4fd8d970745db",
+      "defect_cluster_id": "cluster_bugsinpy_task_10",
+      "dataset_source": "BugsInPy",
+      "bug_report_ref": "BugsInPy-Task-10",
+      "language": "python",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsInPy repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_80d55ad612ddc681d5041af5171e0d12",
+      "defect_cluster_id": "cluster_bugsjs_bower_1",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-Bower-1",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_0ba5d6a6589bd1c0ed5651bf2fbf55ed",
+      "defect_cluster_id": "cluster_bugsjs_chai_2",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-Chai-2",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_6df7ef6697a9a0ad72da0c51be9857cc",
+      "defect_cluster_id": "cluster_bugsjs_eslint_3",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-ESLint-3",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_7e723d1c22b530162cc6a6da689e846d",
+      "defect_cluster_id": "cluster_bugsjs_express_4",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-Express-4",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_47ccc1b745f0d66092adb1e4b422a651",
+      "defect_cluster_id": "cluster_bugsjs_hexo_5",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-Hexo-5",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_9d038d723fab4d85862d8426594a12a0",
+      "defect_cluster_id": "cluster_bugsjs_lodash_6",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-Lodash-6",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_18716d98cc634c3fea26060abfbef999",
+      "defect_cluster_id": "cluster_bugsjs_moment_7",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-Moment-7",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_9f312c335c1235a8290c4aa91e5d3983",
+      "defect_cluster_id": "cluster_bugsjs_mongoose_8",
+      "dataset_source": "BugsJS",
+      "bug_report_ref": "BugsJS-Mongoose-8",
+      "language": "javascript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: BugsJS repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_876dc54d67a11d1ef1fba6e8ef3f974d",
+      "defect_cluster_id": "cluster_typebugs_typeorm_1",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "bug_report_ref": "TypeBugs-TypeORM-1",
+      "language": "typescript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: TypeBugs repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_e8c0b7ef0f82d39c9dd7cc984d76fa32",
+      "defect_cluster_id": "cluster_typebugs_ts-node_2",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "bug_report_ref": "TypeBugs-ts-node-2",
+      "language": "typescript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: TypeBugs repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_f0788715d2e7496d32a0759b33836c5f",
+      "defect_cluster_id": "cluster_typebugs_chalk_3",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "bug_report_ref": "TypeBugs-chalk-3",
+      "language": "typescript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: TypeBugs repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_6b62d51ac00c69bf6a87103e1dfa71e6",
+      "defect_cluster_id": "cluster_typebugs_prettier_4",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "bug_report_ref": "TypeBugs-prettier-4",
+      "language": "typescript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: TypeBugs repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_c28a3398384b932b9c17a02cadc83c6b",
+      "defect_cluster_id": "cluster_typebugs_ts-jest_5",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "bug_report_ref": "TypeBugs-ts-jest-5",
+      "language": "typescript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: TypeBugs repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_10743fcabc934bcb247bbf7e946f458a",
+      "defect_cluster_id": "cluster_typebugs_yargs_6",
+      "dataset_source": "Defects4TS_TypeBugs",
+      "bug_report_ref": "TypeBugs-yargs-6",
+      "language": "typescript",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: TypeBugs repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_6ce690f0773c392988a2bfb717c830c0",
+      "defect_cluster_id": "cluster_c_libtiff_1",
+      "dataset_source": "ManyBugs",
+      "bug_report_ref": "ManyBugs-libtiff-01",
+      "language": "c",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: ManyBugs benchmark repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_7d601b87981abd38081044f5ac5cc3a6",
+      "defect_cluster_id": "cluster_c_gzip_2",
+      "dataset_source": "ManyBugs",
+      "bug_report_ref": "ManyBugs-gzip-01",
+      "language": "c",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: ManyBugs benchmark repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_5549bfc6bc11e97413464d5e113a1e81",
+      "defect_cluster_id": "cluster_c_lighttpd_3",
+      "dataset_source": "ManyBugs",
+      "bug_report_ref": "ManyBugs-lighttpd-01",
+      "language": "c",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: ManyBugs benchmark repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_8ecb0a9df1e59481952bddeddfa0564c",
+      "defect_cluster_id": "cluster_cpp_dense_vector_4",
+      "dataset_source": "ExtractFix",
+      "bug_report_ref": "ExtractFix-dense_vector-01",
+      "language": "cpp",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: ExtractFix benchmark repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_8031d5f2d77e27d34a632ebaa2609764",
+      "defect_cluster_id": "cluster_cpp_matrix_math_5",
+      "dataset_source": "ExtractFix",
+      "bug_report_ref": "ExtractFix-matrix_math-01",
+      "language": "cpp",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: ExtractFix benchmark repository not present in local workspace.",
+      "assigned_model_verdict": null
+    },
+    {
+      "instance_id": "inst_7b2b9030a2452059631bd3a8554202a9",
+      "defect_cluster_id": "cluster_cpp_string_view_6",
+      "dataset_source": "ExtractFix",
+      "bug_report_ref": "ExtractFix-string_view-01",
+      "language": "cpp",
+      "verification_status": "EXCLUDED_EXTERNAL",
+      "exclusion_reason": "REPOSITORY_NOT_CLONED_LOCALLY: ExtractFix benchmark repository not present in local workspace.",
+      "assigned_model_verdict": null
+    }
+  ]
+}
