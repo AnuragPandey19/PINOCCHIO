@@ -43,7 +43,6 @@ PINOCCHIO_v3/
 │   ├── docs/gateway/               Gateway_Build_Guide.txt (how the gateway was built)
 │   └── archive/simulated_v2_4/     QUARANTINED simulated scripts + reports - do not cite
 ├── TokenOptimizer_Developer_Edition/   knapsack + compression package (unchanged)
-├── frontend/                       React web app (prebuilt in frontend/dist)
 ├── docs/
 │   ├── guides/                     the v2.4 guides (install, API, architecture ...)
 │   ├── architecture/, modules/     deep-dive docs
@@ -77,11 +76,17 @@ shows whether a GitHub token and a model are configured.
 build environment), 1 deselected (live LLM, opt-in); `test_t8_manifest_integrity.py` needs the tokenizer vocabulary to load and runs on a machine that has it. `TokenOptimizer`: 320 passed.
 New in v3: `PINOCCHIO/tests/gateway/` (gateway, model clients, bridge, end-to-end).
 
-## Web portal
+## Website
 
-Start the backend (`scripts/run_backend.ps1`), then open **http://127.0.0.1:8000/portal**:
-sign in, connect a GitHub repository, click **Verify** on a pull request (or paste a PR link)
-and watch the verdict page fill in. The older dashboard is still at http://127.0.0.1:8000/.
+Start the backend (`scripts/run_backend.ps1`), then open **http://127.0.0.1:8000/**.
+The public pages (home, how it works, About, Contact) need no account. Create an account,
+then use the dashboard: connect a GitHub repository, click **Verify** on a pull request
+(or paste a PR link) and watch the verdict page fill in. Also: history with filters,
+copy / download a result, settings (profile, password, default token budget, theme) and a
+Messages page for what visitors send through Contact (stored locally, never e-mailed).
+The whole site is one file, `PINOCCHIO/src/pinocchio/api/static/site.html`, so there is
+no Node.js build step. The old React dashboard (`frontend/`) was removed in v3; the old
+`/portal` link redirects to the dashboard.
 For your own local model set, in the same PowerShell window before starting the backend:
 
 ```

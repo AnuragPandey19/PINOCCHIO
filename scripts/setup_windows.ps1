@@ -68,15 +68,7 @@ if ($PyOk.Trim() -ne "1") {
     exit 1
 }
 
-# 2. Detect Node.js (optional unless rebuilding frontend)
-$NodeCmd = Get-Command node -ErrorAction SilentlyContinue
-if ($NodeCmd) {
-    $NodeVer = ""
-    Invoke-CheckedCommand -Label "node --version" -Command { $script:NodeVer = & node --version }
-    Write-Host "Detected Node.js: $NodeVer"
-} else {
-    Write-Host "Node.js not detected. Prebuilt frontend/dist will be used." -ForegroundColor Yellow
-}
+# 2. (No Node.js needed: the website is one HTML file served by the backend.)
 
 # 3. Create virtual environment if missing (never overwrites existing .venv)
 if (-not (Test-Path $VenvPython)) {
@@ -99,26 +91,6 @@ Invoke-CheckedCommand -Label "pip install -e TokenOptimizer_Developer_Edition" -
 }
 Invoke-CheckedCommand -Label "pip install -e PINOCCHIO" -Command {
     & $VenvPython -m pip install --no-deps -e (Join-Path $ReleaseRoot "PINOCCHIO")
-}
-
-# 5. Optional frontend rebuild
-$FrontendDir = Join-Path $ReleaseRoot "frontend"
-$DistDir = Join-Path $FrontendDir "dist"
-if ($RebuildFrontend -or -not (Test-Path (Join-Path $DistDir "index.html"))) {
-    if (-not $NodeCmd) {
-        Write-Host "ERROR: Frontend rebuild requested or dist missing, but Node.js is not installed." -ForegroundColor Red
-        exit 1
-    }
-    Write-Host "Installing frontend dependencies and building production bundle..."
-    Push-Location $FrontendDir
-    try {
-        Invoke-CheckedCommand -Label "npm ci" -Command { npm ci }
-        Invoke-CheckedCommand -Label "npm run build" -Command { npm run build }
-    } finally {
-        Pop-Location
-    }
-} else {
-    Write-Host "Using prebuilt frontend bundle at $DistDir"
 }
 
 # 6. Ensure runtime data directory & initialize SQLite database safely

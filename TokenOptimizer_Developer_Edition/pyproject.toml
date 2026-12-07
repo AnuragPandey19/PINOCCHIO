@@ -65,8 +65,6 @@ dev = [
     "pytest-cov>=4.1.0",
 ]
 
-[project.scripts]
-token-optimizer = "token_optimizer.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/pinocchio-project/token-optimizer"

@@ -36,3 +36,5 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+# research key: keep out of git
+docs/research/T8/manifests/keys/

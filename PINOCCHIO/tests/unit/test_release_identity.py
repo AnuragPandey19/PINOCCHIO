@@ -3,7 +3,7 @@
 Validates:
 1. Backend release_identity module exports all 6 required release dimensions.
 2. API endpoint /api/system/health returns canonical release identity.
-3. Frontend package.json semver matches backend semver.
+3. The website (static/site.html) ships with the backend; the classic frontend/ is gone.
 4. Root VERSION file matches backend semver.
 5. Manifest anchor identifier in release identity matches trusted pilot manifest anchor.
 6. Explicit incompatibility detector fails if versions diverge.
@@ -11,7 +11,6 @@ Validates:
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pytest
@@ -51,16 +50,11 @@ def test_release_identity_fields():
     assert ident["manifest_anchor_identifier"] == ANCHOR_PILOT_MANIFEST_SHA256
 
 
-def test_frontend_backend_version_compatibility():
-    """Fails if frontend and backend declare incompatible semver releases."""
-    assert FRONTEND_PKG.exists(), f"Frontend package.json not found at {FRONTEND_PKG}"
-    pkg_data = json.loads(FRONTEND_PKG.read_text(encoding="utf-8"))
-    frontend_ver = pkg_data.get("version")
-
-    assert frontend_ver == SEMVER_VERSION, (
-        f"RELEASE INCOMPATIBILITY DETECTED: Frontend semver '{frontend_ver}' "
-        f"does not match backend semver '{SEMVER_VERSION}'"
-    )
+def test_website_ships_with_the_backend():
+    """The classic React dashboard was removed in v3; the website is one file the backend serves."""
+    site = REPO_ROOT / "PINOCCHIO" / "src" / "pinocchio" / "api" / "static" / "site.html"
+    assert site.exists(), f"Website not found at {site}"
+    assert not FRONTEND_PKG.exists(), "the classic frontend/ was removed; nothing should rebuild it"
 
     if ROOT_VERSION_FILE.exists():
         root_ver = ROOT_VERSION_FILE.read_text(encoding="utf-8").strip()

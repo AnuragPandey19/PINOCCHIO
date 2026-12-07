@@ -4,10 +4,8 @@ import os
 import sys
 from pathlib import Path
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, FileResponse
-from fastapi.staticfiles import StaticFiles
 
 # Ensure package roots are in sys.path
 SRC_DIR = Path(__file__).resolve().parent.parent.parent
@@ -42,7 +40,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan
     )
 
-    # CORS configuration for frontend development
+    # CORS (the website is served from this same server, so this only matters for API tools)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],  # Allows all origins in development
@@ -61,22 +59,7 @@ def create_app() -> FastAPI:
     app.include_router(monitoring.router, prefix="/api")
     app.include_router(gateway.router, prefix="/api")
     app.include_router(portal.router, prefix="/api")
-    app.include_router(portal.page_router)  # /portal - registered before the old UI's catch-all
-
-    # Serve built frontend static assets if dist exists
-    frontend_dist = ROOT_DIR.parent / "frontend" / "dist"
-    if frontend_dist.exists() and frontend_dist.is_dir():
-        app.mount("/assets", StaticFiles(directory=str(frontend_dist / "assets")), name="static_assets")
-
-        @app.get("/{full_path:path}")
-        async def serve_spa(request: Request, full_path: str):
-            # API requests should not be caught by SPA route
-            if full_path.startswith("api/"):
-                return JSONResponse(status_code=404, content={"detail": "API endpoint not found"})
-            file_candidate = frontend_dist / full_path
-            if file_candidate.is_file():
-                return FileResponse(str(file_candidate))
-            return FileResponse(str(frontend_dist / "index.html"))
+    app.include_router(portal.page_router)  # the website at / (static/site.html)
 
     return app
 

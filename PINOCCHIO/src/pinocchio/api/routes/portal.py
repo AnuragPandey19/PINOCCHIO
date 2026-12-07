@@ -1,6 +1,6 @@
 """PINOCCHIO portal (v3): sign-in, "paste a PR link", live progress and the verdict page.
 
-    GET  /portal                         the single-page portal (static/portal.html)
+    GET  /portal                         redirects to the website's dashboard (/#/dashboard)
     POST /api/portal/register            {"username", "password", "name"} -> signed in
     POST /api/portal/login               {"username", "password"}          -> signed in
     POST /api/portal/logout
@@ -13,6 +13,13 @@
     GET  /api/portal/repos               the user's connected repositories
     GET  /api/portal/repos/{id}/pulls    its pull requests (?state=open|closed|all)
     DELETE /api/portal/repos/{id}        disconnect (past runs are kept)
+    GET  /api/portal/stats               dashboard numbers for the signed-in user
+    POST /api/portal/profile             {"name"} change the display name
+    POST /api/portal/password            {"current", "new"} change password (signs out other sessions)
+    POST /api/portal/contact             {"name", "email", "subject", "message"} - public, no sign-in
+    GET  /api/portal/messages            contact messages received by this installation
+    POST /api/portal/messages/{id}/read  mark one as read
+    GET  /  (and /portal)                the website (static/site.html)
 
 Accounts are LOCAL to this installation: users live in the app's SQLite database,
 passwords are stored as PBKDF2-SHA256 hashes (200,000 iterations, per-user salt),
@@ -34,8 +41,8 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Response, status
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Request, Response, status
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from pinocchio.api.routes import gateway as gateway_route
@@ -44,7 +51,7 @@ from pinocchio.storage.database import StorageEngine
 router = APIRouter(prefix="/portal", tags=["Portal"])
 page_router = APIRouter(tags=["Portal"])
 
-PAGE = Path(__file__).resolve().parents[1] / "static" / "portal.html"
+PAGE = Path(__file__).resolve().parents[1] / "static" / "site.html"
 COOKIE = "pinocchio_session"
 SESSION_DAYS = 7
 PBKDF2_ROUNDS = 200_000
@@ -72,6 +79,10 @@ def _ensure_tables(storage: StorageEngine) -> None:
             CREATE TABLE IF NOT EXISTS portal_runs (
                 assessment_id TEXT PRIMARY KEY, username TEXT NOT NULL, url TEXT NOT NULL,
                 context_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS portal_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
+                subject TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, client TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0);
             """
         )
 
@@ -392,7 +403,129 @@ def disconnect_repo(repo_id: str, user: dict[str, Any] = Depends(current_user),
     return {"ok": True}
 
 
+# --------------------------------------------------------------------------- account, dashboard, contact
+
+
+class ProfileRequest(BaseModel):
+    name: str = Field(..., min_length=1, max_length=80)
+
+
+@router.post("/profile")
+def update_profile(req: ProfileRequest, user: dict[str, Any] = Depends(current_user),
+                   storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
+    name = req.name.strip()
+    if not name:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Name cannot be empty.")
+    with storage.connection() as conn:
+        conn.execute("UPDATE portal_users SET name = ? WHERE username = ?", (name, user["username"]))
+    return {"username": user["username"], "name": name}
+
+
+class PasswordRequest(BaseModel):
+    current: str = Field(..., min_length=1, max_length=200)
+    new: str = Field(..., min_length=8, max_length=200)
+
+
+@router.post("/password")
+def change_password(req: PasswordRequest, response: Response, user: dict[str, Any] = Depends(current_user),
+                    storage: StorageEngine = Depends(get_storage)) -> dict[str, bool]:
+    with storage.connection() as conn:
+        row = conn.execute("SELECT * FROM portal_users WHERE username = ?", (user["username"],)).fetchone()
+        if not hmac.compare_digest(row["pw_hash"], _hash_password(req.current, row["salt"])):
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Your current password is wrong.")
+        salt = secrets.token_hex(16)
+        conn.execute("UPDATE portal_users SET pw_hash = ?, salt = ? WHERE username = ?",
+                     (_hash_password(req.new, salt), salt, user["username"]))
+        # Every older session ends; this browser gets a fresh one below.
+        conn.execute("DELETE FROM portal_sessions WHERE username = ?", (user["username"],))
+    _start_session(storage, user["username"], response)
+    return {"ok": True}
+
+
+@router.get("/stats")
+def stats(user: dict[str, Any] = Depends(current_user), storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
+    with storage.connection() as conn:
+        rows = [dict(r) for r in conn.execute(
+            "SELECT a.status, a.verdict, a.duration_ms, t.raw_tokens, t.retained_tokens "
+            "FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "
+            "LEFT JOIN token_metrics t ON t.assessment_id = a.id WHERE r.username = ?",
+            (user["username"],))]
+        repos = conn.execute("SELECT COUNT(*) AS n FROM portal_repos WHERE username = ?", (user["username"],)).fetchone()["n"]
+    done = [r for r in rows if r["status"] == "COMPLETED"]
+    verdicts = {v: sum(1 for r in done if r["verdict"] == v) for v in ("ACCEPT", "REJECT", "ABSTAIN")}
+    durations = [r["duration_ms"] for r in done if r["duration_ms"]]
+    raw = sum(r["raw_tokens"] or 0 for r in done if r["raw_tokens"])
+    kept = sum(r["retained_tokens"] or 0 for r in done if r["raw_tokens"])
+    return {
+        "runs": len(rows), "completed": len(done),
+        "running": sum(1 for r in rows if r["status"] in ("PENDING", "RUNNING")),
+        "failed": sum(1 for r in rows if r["status"] == "FAILED"),
+        "verdicts": verdicts, "repos": repos,
+        "avg_duration_ms": round(sum(durations) / len(durations)) if durations else None,
+        "raw_tokens": raw, "retained_tokens": kept,
+        "token_reduction_pct": round(100 * (1 - kept / raw), 1) if raw else None,
+    }
+
+
+class ContactRequest(BaseModel):
+    name: str = Field(..., min_length=1, max_length=80)
+    email: str = Field(..., min_length=5, max_length=120)
+    subject: str = Field(default="", max_length=120)
+    message: str = Field(..., min_length=10, max_length=4000)
+
+
+EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+CONTACT_LIMIT_PER_HOUR = 5
+
+
+@router.post("/contact", status_code=status.HTTP_201_CREATED)
+def contact(req: ContactRequest, request: Request, storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
+    """Stored in this installation's database only; nothing is e-mailed anywhere."""
+    _ensure_tables(storage)
+    email = req.email.strip()
+    if not EMAIL.match(email):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter a valid email address.")
+    client = request.client.host if request.client else ""
+    since = (_now() - timedelta(hours=1)).isoformat()
+    with storage.connection() as conn:
+        recent = conn.execute("SELECT COUNT(*) AS n FROM portal_messages WHERE client = ? AND created_at > ?",
+                              (client, since)).fetchone()["n"]
+        if recent >= CONTACT_LIMIT_PER_HOUR:
+            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many messages from here. Try again in an hour.")
+        cur = conn.execute(
+            "INSERT INTO portal_messages (name, email, subject, message, client, created_at) VALUES (?,?,?,?,?,?)",
+            (req.name.strip(), email, req.subject.strip(), req.message.strip(), client, _now().isoformat()))
+    return {"id": cur.lastrowid, "ok": True}
+
+
+@router.get("/messages")
+def list_messages(user: dict[str, Any] = Depends(current_user), storage: StorageEngine = Depends(get_storage)) -> list[dict[str, Any]]:
+    # Accounts are local to one installation (the team's), so every signed-in member sees the inbox.
+    with storage.connection() as conn:
+        rows = conn.execute("SELECT id, name, email, subject, message, created_at, read FROM portal_messages "
+                            "ORDER BY id DESC LIMIT 200").fetchall()
+    return [dict(r) for r in rows]
+
+
+@router.post("/messages/{message_id}/read")
+def mark_read(message_id: int, user: dict[str, Any] = Depends(current_user),
+              storage: StorageEngine = Depends(get_storage)) -> dict[str, bool]:
+    with storage.connection() as conn:
+        n = conn.execute("UPDATE portal_messages SET read = 1 WHERE id = ?", (message_id,)).rowcount
+    if not n:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such message.")
+    return {"ok": True}
+
+
+# --------------------------------------------------------------------------- the website
+
+
+@page_router.get("/", include_in_schema=False)
+def site_page() -> FileResponse:
+    return FileResponse(str(PAGE), headers={"Cache-Control": "no-store"})
+
+
 @page_router.get("/portal", include_in_schema=False)
 @page_router.get("/portal/{_rest:path}", include_in_schema=False)
-def portal_page(_rest: str = "") -> FileResponse:
-    return FileResponse(str(PAGE), headers={"Cache-Control": "no-store"})
+def old_portal_link(_rest: str = "") -> RedirectResponse:
+    return RedirectResponse("/#/dashboard", status_code=status.HTTP_307_TEMPORARY_REDIRECT)

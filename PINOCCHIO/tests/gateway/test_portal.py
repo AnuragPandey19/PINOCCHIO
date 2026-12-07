@@ -34,9 +34,15 @@ def _signup(c: TestClient, user: str = "anurag", pw: str = "correct horse") -> N
 
 
 class TestAuth:
-    def test_page_is_served(self, client: TestClient) -> None:
-        r = client.get("/portal")
-        assert r.status_code == 200 and "Verify a pull request" in r.text
+    def test_site_is_served_at_root(self, client: TestClient) -> None:
+        r = client.get("/")
+        assert r.status_code == 200 and "PINOCCHIO" in r.text and "Verify a pull request" in r.text
+        for page in ("#/about", "#/contact", "#/dashboard", "#/settings"):  # hash routes live in the one page
+            assert page.split("/")[1] in r.text
+
+    def test_old_portal_link_redirects(self, client: TestClient) -> None:
+        r = client.get("/portal", follow_redirects=False)
+        assert r.status_code == 307 and r.headers["location"] == "/#/dashboard"
 
     def test_api_needs_sign_in(self, client: TestClient) -> None:
         assert client.get("/api/portal/me").status_code == 401
@@ -141,6 +147,9 @@ class TestVerify:
         assert d["llm"]["model"] == "own-model-v1" and d["llm"]["total_tokens"] == 1700
         assert len(d["stages"]) == 8 and d["context"]["ci_status"] == "FAIL"
         assert [x["id"] for x in client.get("/api/portal/assessments").json()] == [asm_id]
+        st = client.get("/api/portal/stats").json()
+        assert st["runs"] == 1 and st["completed"] == 1 and sum(st["verdicts"].values()) == 1
+        assert st["raw_tokens"] >= st["retained_tokens"] > 0
         client.post("/api/portal/logout")
         _signup(client, "pankaj", "yet another one")
         assert client.get(f"/api/portal/assessments/{asm_id}").status_code == 404
@@ -149,3 +158,50 @@ class TestVerify:
     def test_budget_is_capped_for_the_model_context(self, client: TestClient) -> None:
         _signup(client)
         assert client.post("/api/portal/verify", json={"url": PR, "token_budget": 4000}).status_code == 422
+
+
+class TestAccount:
+    def test_profile_and_password_change(self, client: TestClient) -> None:
+        _signup(client)
+        assert client.post("/api/portal/profile", json={"name": "Anurag P"}).json()["name"] == "Anurag P"
+        assert client.get("/api/portal/me").json()["name"] == "Anurag P"
+        bad = client.post("/api/portal/password", json={"current": "wrong one", "new": "brand new pass"})
+        assert bad.status_code == 400
+        assert client.post("/api/portal/password", json={"current": "correct horse", "new": "short"}).status_code == 422
+        old_cookie = client.cookies.get("pinocchio_session")
+        assert client.post("/api/portal/password", json={"current": "correct horse", "new": "brand new pass"}).status_code == 200
+        assert client.get("/api/portal/me").status_code == 200  # this browser got a fresh session
+        other = TestClient(client.app)
+        other.cookies.set("pinocchio_session", old_cookie)
+        assert other.get("/api/portal/me").status_code == 401  # older sessions ended
+        client.post("/api/portal/logout")
+        assert client.post("/api/portal/login", json={"username": "anurag", "password": "correct horse"}).status_code == 401
+        assert client.post("/api/portal/login", json={"username": "anurag", "password": "brand new pass"}).status_code == 200
+
+    def test_stats_for_a_new_user(self, client: TestClient) -> None:
+        assert client.get("/api/portal/stats").status_code == 401
+        _signup(client)
+        s = client.get("/api/portal/stats").json()
+        assert s["runs"] == 0 and s["repos"] == 0 and s["verdicts"] == {"ACCEPT": 0, "REJECT": 0, "ABSTAIN": 0}
+        assert s["token_reduction_pct"] is None
+
+
+class TestContact:
+    MSG = {"name": "Visitor", "email": "visitor@example.com", "subject": "Hello", "message": "Does it work on Go code?"}
+
+    def test_public_form_and_inbox(self, client: TestClient) -> None:
+        assert client.post("/api/portal/contact", json=self.MSG).status_code == 201  # no sign-in needed
+        assert client.get("/api/portal/messages").status_code == 401                 # but reading needs one
+        _signup(client)
+        inbox = client.get("/api/portal/messages").json()
+        assert len(inbox) == 1 and inbox[0]["email"] == "visitor@example.com" and inbox[0]["read"] == 0
+        assert client.post(f"/api/portal/messages/{inbox[0]['id']}/read").status_code == 200
+        assert client.get("/api/portal/messages").json()[0]["read"] == 1
+        assert client.post("/api/portal/messages/999/read").status_code == 404
+
+    def test_validation_and_rate_limit(self, client: TestClient) -> None:
+        assert client.post("/api/portal/contact", json={**self.MSG, "email": "not-an-email"}).status_code == 400
+        assert client.post("/api/portal/contact", json={**self.MSG, "message": "short"}).status_code == 422
+        for _ in range(5):
+            assert client.post("/api/portal/contact", json=self.MSG).status_code == 201
+        assert client.post("/api/portal/contact", json=self.MSG).status_code == 429

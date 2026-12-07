@@ -21,12 +21,6 @@ if [ "$PY_OK" != "1" ]; then
 fi
 echo "Detected Python: $("$PYTHON_BIN" --version)"
 
-if command -v node >/dev/null 2>&1; then
-  echo "Detected Node.js: $(node --version)"
-else
-  echo "Node.js not detected. Prebuilt frontend/dist will be used."
-fi
-
 if [ ! -x "$VENV_PYTHON" ]; then
   echo "Creating virtual environment at $VENV_DIR ..."
   "$PYTHON_BIN" -m venv "$VENV_DIR"
@@ -38,17 +32,6 @@ fi
 "$VENV_PYTHON" -m pip install -r "$RELEASE_ROOT/requirements-runtime.txt"
 "$VENV_PYTHON" -m pip install --no-deps -e "$RELEASE_ROOT/TokenOptimizer_Developer_Edition"
 "$VENV_PYTHON" -m pip install --no-deps -e "$RELEASE_ROOT/PINOCCHIO"
-
-DIST_INDEX="$RELEASE_ROOT/frontend/dist/index.html"
-if [ "${REBUILD_FRONTEND:-0}" = "1" ] || [ ! -f "$DIST_INDEX" ]; then
-  if ! command -v npm >/dev/null 2>&1; then
-    echo "ERROR: Frontend build required but npm is not installed." >&2
-    exit 1
-  fi
-  (cd "$RELEASE_ROOT/frontend" && npm ci && npm run build)
-else
-  echo "Using prebuilt frontend bundle at $RELEASE_ROOT/frontend/dist"
-fi
 
 mkdir -p "$RELEASE_ROOT/PINOCCHIO/data"
 if [ -f "$RELEASE_ROOT/PINOCCHIO/data/pinocchio_app.db" ]; then

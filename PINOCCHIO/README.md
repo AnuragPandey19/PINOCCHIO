@@ -29,12 +29,9 @@ python -m uvicorn pinocchio.api.app:app --host 0.0.0.0 --port 8000
 - Open browser at **`http://localhost:8000`** to access the complete application UI.
 - Interactive API documentation is available at **`http://localhost:8000/docs`**.
 
-### 2. Frontend Development Server (Optional)
-```powershell
-cd frontend
-npm run dev
-```
-Runs at `http://localhost:5173` with live hot-reloading.
+### 2. Website
+The website is one file, `src/pinocchio/api/static/site.html`, served by the backend at `/`.
+Edit it and reload the browser; there is no build step.
 
 ### 3. Run Automated Tests
 ```powershell

@@ -5,15 +5,16 @@
 2. Start the server: `.\scripts\run_backend.ps1` (or `bash scripts/run_backend.sh`).
 3. Open `http://127.0.0.1:8000` in your browser.
 
-## 2. Navigating the Web UI (`frontend/src/views/`)
-- **Dashboard (`DashboardView.tsx`):** Displays system summary metrics (projects, repositories, assessments, average token reduction).
-- **Projects (`ProjectsView.tsx`):** Create and manage project workspaces.
-- **Repository Explorer (`RepositoryExplorerView.tsx`):** Upload a ZIP repository (`/api/repositories/upload-zip`) and browse extracted files and language distribution.
-- **New Assessment (`NewAssessmentView.tsx`):** Submit a patch diff, issue text, token budget, and configuration (`C_semantic_knapsack_lossless` or `D_syntax_aware_compression`), then trigger execution.
-- **Pipeline Monitor (`PipelineMonitorView.tsx`):** Watch real-time Server-Sent Events (SSE) stage transitions and execution logs across Stages 1–8.
-- **Evidence Explorer (`EvidenceExplorerView.tsx`):** Inspect retained vs. pruned chunks, protected flags, and token counts.
-- **Verdict (`VerdictView.tsx`):** Review the final verdict (`ACCEPT`, `REJECT`, or `ABSTAIN`), calibrated `p_correct`, and individual Jury role opinions.
-- **Analysis History (`AnalysisHistoryView.tsx`), Evaluation Lab (`EvaluationLabView.tsx`), Research Benchmarks (`ResearchBenchmarksView.tsx`), Monitoring (`MonitoringView.tsx`), Settings (`SettingsView.tsx`):** Inspect historical runs, run cohort evaluations, and adjust runtime settings.
+## 2. Navigating the website (v3)
+- **Public pages:** Home (what it does, how it works), About (the problem, the jury, results, team) and Contact (a form; messages are stored on this server).
+- **Sign in / Create account:** local accounts; passwords are stored as salted PBKDF2 hashes.
+- **Dashboard:** your verification counts, verdict split, context tokens saved, average run time, quick verify box, recent runs, connected repositories and system status (GitHub, model, tokenizer).
+- **Verify:** paste a pull-request or commit link and choose a token budget (500-2,000). A repository link connects the repository instead.
+- **Repositories:** connect a GitHub repository, list its open / closed / all pull requests, filter them, and verify one with a click.
+- **History:** every run, with search and verdict / status filters.
+- **Verification page:** live 8-stage progress, the verdict and support, each juror's vote and reason, token budget use, model usage, the files sent to the model, the patch and the log. Copy a text summary, download the JSON, or verify again.
+- **Messages:** what visitors sent through Contact; mark read or reply by e-mail.
+- **Settings:** display name, password change (signs out other sessions), default token budget and theme.
 
 ## 3. Interpreting Token Budgets & Compression
 - **Token Budget:** Maximum tokens allowed for retained evidence (`token_budget`). Protected chunks (changed functions, guards, exceptions) are prioritized first.
