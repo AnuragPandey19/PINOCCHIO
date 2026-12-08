@@ -37,9 +37,11 @@
 ## Baselines (8 Dec 2026)
 - Tests after Phase 2.1: 957 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
-  - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers" (42,248 -> 1,469 tokens, 3 protected)
+  - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers".
+    Tokens: v3 42,248 -> 1,469 (characters/4 estimate); since 2.4a 33,363 -> 1,490 (real cl100k count), 3 protected
   - model gives ACCEPT (4 support, grounding uncertain); since 2.3 decided by Rule A, jury score +0.875
-- Details: `..\_v4_baseline\`.
+- Details: `..\_v4_baseline\`. Quick pipeline check without the website (model off, temp data folder):
+  `.venv\Scripts\python.exe scripts\check_pr.py [PR-URL] [BUDGET]`
 
 ## Decisions made
 - Wire the real retrieval stack into the one pipeline, so relevance scores are real. Keep simple priorities as the fallback,
@@ -59,11 +61,14 @@
 - If the combined model call fails, each of the 4 jurors retries the model on its own (up to 5 calls; with a 600 s timeout a
   hung server can stall a run for ~50 min). Not yet fixed.
 - Relevance is constant in the live path (`relevance_raw = c.score or 0.8`), so only chunk size drives the knapsack.
-- The token budget uses a characters/4 estimate (`estimate_tokens`), not a real tokenizer.
-- Test detection is a substring check (`"test" in fn.name`), so `get_latest` counts as a test. When no changed function matches,
-  diff_gold falls back to "first function in the file".
+- (fixed in 2.4a) Evidence was sized with characters/4 (about 27% too high on PR #1919); now real cl100k counts.
+- (fixed in 2.4b) Protected evidence was guessed from names: on PR #1919 all 3 protected chunks were wrong (first function in
+  the file; `writeStaticField` "contains" test; first function of the test file). Now labels come from the diff's line
+  numbers (src/pinocchio/retrieve/labels.py). Changes outside functions (e.g. changes.xml in PR #1918, 78k tokens in v3)
+  are a small window, never a whole file; windows are protected only in code files (a changelog edit is context).
+  At most 3 tests are protected (touched first, then smallest); PR #1918 touches 9 tests.
 - (fixed in 2.3) The site advertised Rule A's 68% but decided with 0.40/0.70. A test (research/tests/unit/
   test_product_rules_match_research.py) keeps product Rule A/B identical to the research rules behind the v3 numbers.
-- One oversized protected chunk fails the whole run (LANG-1845: 78,204 tokens against a 1,500 budget) with no suggestion.
+- A protected chunk bigger than the budget still fails the run with no suggestion (now rarer; Phase 3 'suggested budget').
 - Every verify stores a new repository copy.
 - The app reports version "v8.2". ruff and mypy have never been run, so CI runs tests only.

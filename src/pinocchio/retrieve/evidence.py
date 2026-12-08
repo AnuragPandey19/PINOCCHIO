@@ -53,6 +53,7 @@ from pinocchio.budget.dependency_engine import (
 )
 from pinocchio.budget.compressor import syntax_aware_compress
 from pinocchio.budget.tokenizer import count_tokens
+from pinocchio.retrieve import labels
 
 # Optional downstream PINOCCHIO verification imports (lazy/optional for standalone distribution)
 try:
@@ -271,102 +272,107 @@ class TokenOptimizerPipelineConnector:
         patch_diff: str,
         default_language: Optional[str] = None,
     ) -> List[EvidenceItem]:
-        """Parses repository files via AST adapters and segments into evidence chunks."""
-        chunks: List[EvidenceItem] = []
+        """Split the repository into function-sized evidence and label each piece.
 
-        # Identify files and symbols modified in diff
-        changed_symbols = self._extract_diff_changed_symbols(patch_diff)
-        diff_target_files: Set[str] = set()
-        for line in patch_diff.splitlines():
-            if line.startswith("--- a/") or line.startswith("+++ b/"):
-                raw_target = line[6:].strip()
-                diff_target_files.add(raw_target)
-                diff_target_files.add(Path(raw_target).name)
+        The labels (which piece is the change, which is its test) come from the diff's line
+        numbers; see ``retrieve/labels.py`` for the rules and why they replaced v3's guesses.
+        """
+        regions = labels.changed_regions(patch_diff)
 
+        # Pass 1: parse every file and find the functions the diff touches.
+        parsed = []
+        changed_names: Set[str] = set()
         for file_path, content in repo_files.items():
-            base_name = Path(file_path).name
-            is_target_file = (base_name in diff_target_files) or (file_path in diff_target_files)
             lang = self.parser_registry.detect_language(content, file_path)
             if default_language and lang == "unknown":
                 lang = default_language
-
-            ast_res = self.parser_registry.parse(content, file_path, lang)
             lines = content.splitlines()
+            ast_res = self.parser_registry.parse(content, file_path, lang)
+            fns = [(fn, max(1, fn.span.start_line), min(len(lines), fn.span.end_line)) for fn in ast_res.functions]
+            spans = regions.get(file_path, [])
+            if spans and not labels.is_test_path(file_path):
+                changed_names.update(fn.name for fn, s, e in fns if labels.overlaps(s, e, spans))
+            parsed.append((file_path, content, lang, lines, fns, spans))
+        if not regions:  # the diff had no usable line numbers: fall back to the names in its @@ headers
+            changed_names = labels.hunk_header_names(patch_diff)
 
-            # 1. Functions & Methods
-            if ast_res.functions:
-                for fn in ast_res.functions:
-                    s_line = max(1, fn.span.start_line)
-                    e_line = min(len(lines), fn.span.end_line)
-                    fn_code = "\n".join(lines[s_line - 1 : e_line])
-                    chunk_id = f"{file_path}::{fn.name}::L{s_line}-L{e_line}"
-
-                    # Determine category
-                    is_test = "test" in file_path.lower() or "test" in fn.name.lower()
-                    if is_test:
-                        # The primary target test (matching diff symbol or first test) is protected; others are auxiliary
-                        is_primary_test = (fn.name.lower() in [s.lower() for s in changed_symbols]) or (fn == ast_res.functions[0])
-                        if is_primary_test and not any(c.is_protected and c.category == "test_gold" for c in chunks if c.file_path == file_path):
-                            cat = "test_gold"
-                            is_prot = True
-                        else:
-                            cat = "test_aux"
-                            is_prot = False
-                    elif is_target_file:
-                        # Primary target function is protected; sibling functions in file are auxiliary
-                        is_target_fn = (fn.name in changed_symbols) or (fn.name.lower() in Path(file_path).stem.lower()) or (fn == ast_res.functions[0])
-                        if is_target_fn and not any(c.is_protected and c.category == "diff_gold" for c in chunks if c.file_path == file_path):
-                            cat = "diff_gold"
-                            is_prot = True
-                        else:
-                            cat = "hop1_core"
-                            is_prot = False
-                    else:
-                        is_hop1 = (fn.name in changed_symbols) or any(cs in fn_code for cs in changed_symbols)
-                        cat = "hop1_core" if is_hop1 else "hop2_helper"
-                        is_prot = False
-
-                    chunks.append(
-                        EvidenceItem(
-                            chunk_id=chunk_id,
-                            file_path=file_path,
-                            symbol_name=fn.name,
-                            start_line=s_line,
-                            end_line=e_line,
-                            content=fn_code,
-                            language=lang,
-                            category=cat,
-                            is_protected=is_prot,
-                        )
-                    )
-
-            # 2. If no functions extracted, treat top-level file/class as chunk
-            if not ast_res.functions:
-                chunk_id = f"{file_path}::module::L1-L{max(1, len(lines))}"
-                is_test = "test" in file_path.lower()
-                if is_test:
-                    cat = "test_gold"
-                    is_prot = True
-                elif is_target_file:
-                    cat = "diff_gold"
-                    is_prot = True
+        # Pass 2: one evidence item per function, labelled.
+        chunks: List[EvidenceItem] = []
+        test_candidates: List[Tuple[bool, EvidenceItem]] = []  # (touched by the diff, chunk)
+        for file_path, content, lang, lines, fns, spans in parsed:
+            is_test_file = labels.is_test_path(file_path)
+            covered: List[Tuple[int, int]] = []
+            for fn, s_line, e_line in fns:
+                fn_code = "\n".join(lines[s_line - 1 : e_line])
+                touched = bool(spans) and labels.overlaps(s_line, e_line, spans)
+                if touched:
+                    covered.append((s_line, e_line))
+                if is_test_file:
+                    related = touched or labels.names_a_changed_function(fn.name, changed_names)
+                    cat, is_prot = ("test_gold", True) if related else ("test_aux", False)
+                elif touched or (not regions and fn.name in changed_names):
+                    cat, is_prot = "diff_gold", True
+                elif spans or labels.mentions(fn_code, changed_names):
+                    cat, is_prot = "hop1_core", False  # same file as the change, or uses a changed function
                 else:
-                    cat = "hop2_helper"
-                    is_prot = False
+                    cat, is_prot = "hop2_helper", False
+                item = EvidenceItem(
+                    chunk_id=f"{file_path}::{fn.name}::L{s_line}-L{e_line}",
+                    file_path=file_path,
+                    symbol_name=fn.name,
+                    start_line=s_line,
+                    end_line=e_line,
+                    content=fn_code,
+                    language=lang,
+                    category=cat,
+                    is_protected=is_prot,
+                )
+                chunks.append(item)
+                if cat == "test_gold":
+                    test_candidates.append((touched, item))
+
+            # Changed lines outside every function (a field, an import, a file without functions):
+            # a small window around them, never the whole file. Protected only in code files.
+            uncovered = [sp for sp in spans if not any(s <= sp[0] and sp[1] <= e for s, e in covered)]
+            is_code = labels.is_code_path(file_path)
+            for w_start, w_end in labels.windows(uncovered, len(lines)):
+                window_cat = ("test_gold" if is_test_file else "diff_gold") if is_code else "hop1_core"
+                item = EvidenceItem(
+                    chunk_id=f"{file_path}::changed_region::L{w_start}-L{w_end}",
+                    file_path=file_path,
+                    symbol_name="changed_region",
+                    start_line=w_start,
+                    end_line=w_end,
+                    content="\n".join(lines[w_start - 1 : w_end]),
+                    language=lang,
+                    category=window_cat,
+                    is_protected=is_code,
+                )
+                chunks.append(item)
+                if window_cat == "test_gold":
+                    test_candidates.append((True, item))
+
+            # A file with no functions that the patch does not change: one unprotected piece.
+            if not fns and not spans:
                 chunks.append(
                     EvidenceItem(
-                        chunk_id=chunk_id,
+                        chunk_id=f"{file_path}::module::L1-L{max(1, len(lines))}",
                         file_path=file_path,
                         symbol_name="module",
                         start_line=1,
                         end_line=max(1, len(lines)),
                         content=content,
                         language=lang,
-                        category=cat,
-                        is_protected=is_prot,
+                        category="test_aux" if is_test_file else "hop2_helper",
+                        is_protected=False,
                     )
                 )
 
+        # At most MAX_PROTECTED_TESTS tests are guaranteed a place: the ones the diff touches
+        # first, then the smallest. The rest stay as ordinary test evidence.
+        test_candidates.sort(key=lambda t: (not t[0], t[1].tokens))
+        for _touched, item in test_candidates[labels.MAX_PROTECTED_TESTS :]:
+            item.category, item.is_protected = "test_aux", False
         return chunks
 
     def _extract_diff_changed_symbols(self, patch_diff: str) -> Set[str]:
