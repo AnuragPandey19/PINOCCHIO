@@ -57,7 +57,12 @@
   PINOCCHIO_DECISION_RULE; each run stores decision_rule + rule_score; the site shows the rule and labels v3 numbers;
   2.4a real cl100k token counts (3ce386e); 2.4b labels from the diff's line numbers (a40cc5b); 2.4c relevance (2542076);
   2.5 clean-up: /api/evaluation moved to research/pinocchio_research/t8_lab, version 4.0.0.dev0 (was "v8.2"),
-  reranker kept in memory, tests/unit/test_layout.py enforces "product never imports research". Next: step 6 measurement.
+  reranker kept in memory, tests/unit/test_layout.py enforces "product never imports research".
+  2.6 measurement (in progress): frozen manifest research/experiments/v4_step6/manifest.json (15 correct + 15 overfitting
+  Defects4J Lang/Math APR patches, rebuilt as diffs against their buggy source). Run research/scripts/step6_run.py
+  (patch_only vs full_v4, ~60 model calls, resumable), then step6_summary.py. Results are v4 numbers only.
+- Data note: Multi_Benchmarks.zip has 1,238 duplicate patch texts (of 7,791) and unreliable bug numbers for overfitting
+  patches; the v3 APR test set has 10 duplicate texts (1 with conflicting labels). v3 numbers stay frozen.
 
 ## Known bugs carried over from v3 (Phase 2 fixes)
 - (fixed in 2.2) No model -> rule-based ACCEPT labelled "model". Also fixed: missing `import re` crashed every run without a repository.

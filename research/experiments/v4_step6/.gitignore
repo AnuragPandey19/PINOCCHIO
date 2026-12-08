@@ -1,0 +1,3 @@
+# Downloaded sources and the run database are rebuilt on demand; only the manifest and results are kept.
+sources_cache/
+work/
