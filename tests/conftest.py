@@ -20,6 +20,10 @@ _TEST_DATA_DIR = tempfile.mkdtemp(prefix="pinocchio-test-data-")
 os.environ["PINOCCHIO_DATA_DIR"] = _TEST_DATA_DIR
 atexit.register(shutil.rmtree, _TEST_DATA_DIR, ignore_errors=True)
 
+# v4: relevance scoring runs keyword search only in tests, so no test downloads the embedding
+# or reranker models. Tests of the full mode set it explicitly.
+os.environ.setdefault("PINOCCHIO_RETRIEVAL", "bm25")
+
 
 @pytest.fixture(autouse=True)
 def isolate_llm_env_for_unit_tests(

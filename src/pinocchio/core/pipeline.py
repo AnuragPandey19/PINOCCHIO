@@ -41,6 +41,7 @@ from pinocchio.budget.scoring_and_knapsack import (
     solve_knapsack_with_protected_set,
 )
 from pinocchio.budget.compressor import syntax_aware_compress, syntax_aware_compress_evaluated
+from pinocchio.retrieve.relevance import build_query, changed_function_names, score_relevance
 from pinocchio.retrieve.evidence import (
     CIEvidenceStatus,
     EvidenceItem,
@@ -271,13 +272,26 @@ class AssessmentExecutionService:
                 patch_diff=patch_diff,
             )
             log_event("DependencyRetrieval", f"Extracted {len(extracted_chunks)} candidate evidence chunks")
+
+            # v4: how related each unprotected chunk is to the change (R in the budget score).
+            query = build_query(patch_diff, assessment.get("issue_text") or "", changed_function_names(extracted_chunks))
+            relevance, retrieval_status = score_relevance(extracted_chunks, query)
+            log_event(
+                "DependencyRetrieval",
+                f"Relevance ({retrieval_status['mode']}): {retrieval_status.get('scored', 0)} of "
+                f"{retrieval_status['candidates']} chunks matched; embeddings: {retrieval_status['embeddings']}; "
+                f"reranker: {retrieval_status['reranker']} ({retrieval_status['seconds']} s)",
+            )
             s3_record = {
                 "name": "Semantic Dependency Retrieval",
                 "status": "COMPLETED",
                 "duration_ms": round((time.perf_counter() - s3_start) * 1000, 2),
                 "inputs": {"files_count": len(repo_files)},
                 "outputs": {"chunks_count": len(extracted_chunks)},
-                "metrics": {"protected_count": sum(1 for c in extracted_chunks if c.is_protected)},
+                "metrics": {
+                    "protected_count": sum(1 for c in extracted_chunks if c.is_protected),
+                    "retrieval": retrieval_status,
+                },
             }
             update_stage(s3_record)
 
@@ -295,8 +309,9 @@ class AssessmentExecutionService:
                     tokens=c.tokens,
                     category=c.category,
                     is_protected=c.is_protected,
-                    relevance_raw=c.score or 0.8,
-                    score=c.score or 0.8,
+                    # v4: real relevance (0..1) for unprotected chunks; v3 gave every chunk 0.8.
+                    relevance_raw=1.0 if c.is_protected else relevance.get(c.chunk_id, 0.0),
+                    score=1.0 if c.is_protected else relevance.get(c.chunk_id, 0.0),
                     file_path=getattr(c, "file_path", None),
                     occurrence_id=getattr(c, "occurrence_id", None),
                 )

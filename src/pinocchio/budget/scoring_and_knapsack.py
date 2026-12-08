@@ -472,6 +472,14 @@ class TokenScoringEngine:
             "auxiliary_context": 0.35,
             "history_commit": 0.25,
             "documentation": 0.15,
+            # v4: the labels the evidence extractor really uses (retrieve/labels.py). In v3 none of
+            # them was in this table, so every chunk got the 0.35 default and E said nothing.
+            "diff_gold": 1.00,      # the changed function (protected, so this is for completeness)
+            "test_gold": 0.90,      # a test of the change (protected)
+            "test_related": 0.90,   # a test the diff touches that did not fit the protected limit
+            "hop1_core": 0.75,      # same file as the change, or calls a changed function
+            "test_aux": 0.35,       # another test
+            "hop2_helper": 0.35,    # other repository code
         }
 
     def compute_marginal_diversity(

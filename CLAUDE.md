@@ -35,7 +35,7 @@
 - `docs/MOVE_MAP.md` says where every v3 file went.
 
 ## Baselines (8 Dec 2026)
-- Tests after Phase 2.1: 957 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
+- Tests after Phase 2.4b: 998 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
   - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers".
     Tokens: v3 42,248 -> 1,469 (characters/4 estimate); since 2.4a 33,363 -> 1,490 (real cl100k count), 3 protected
@@ -54,13 +54,16 @@
 - Phase 2 (fix the known gaps) approved, in progress. Done: 2.1 data folder + test hygiene (commit e1aea7d);
   2.2 visible fallback: no model -> ABSTAIN with the reason, opinions store is_fallback/model_name/fallback_reason;
   2.3 decision rules in src/pinocchio/core/decision/rules.toml (rule_a default, rule_b, support_share), chosen by
-  PINOCCHIO_DECISION_RULE; each run stores decision_rule + rule_score; the site shows the rule and labels v3 numbers.
+  PINOCCHIO_DECISION_RULE; each run stores decision_rule + rule_score; the site shows the rule and labels v3 numbers;
+  2.4a real cl100k token counts (3ce386e); 2.4b labels from the diff's line numbers (a40cc5b). Next: 2.4c relevance scores.
 
 ## Known bugs carried over from v3 (Phase 2 fixes)
 - (fixed in 2.2) No model -> rule-based ACCEPT labelled "model". Also fixed: missing `import re` crashed every run without a repository.
 - If the combined model call fails, each of the 4 jurors retries the model on its own (up to 5 calls; with a 600 s timeout a
   hung server can stall a run for ~50 min). Not yet fixed.
-- Relevance is constant in the live path (`relevance_raw = c.score or 0.8`), so only chunk size drives the knapsack.
+- (fixed in 2.4c) Relevance was constant and no label had a prior, so only chunk size drove the knapsack. Now
+  R = BM25 -> embeddings (top 300) -> RRF -> cross-encoder (top 50), retrieve/relevance.py; PINOCCHIO_RETRIEVAL=
+  full|bm25|off (tests use bm25). Which models really ran is stored in the stage trace. Not yet measured (step 6).
 - (fixed in 2.4a) Evidence was sized with characters/4 (about 27% too high on PR #1919); now real cl100k counts.
 - (fixed in 2.4b) Protected evidence was guessed from names: on PR #1919 all 3 protected chunks were wrong (first function in
   the file; `writeStaticField` "contains" test; first function of the test file). Now labels come from the diff's line

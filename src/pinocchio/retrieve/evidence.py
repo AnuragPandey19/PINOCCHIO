@@ -369,10 +369,11 @@ class TokenOptimizerPipelineConnector:
                 )
 
         # At most MAX_PROTECTED_TESTS tests are guaranteed a place: the ones the diff touches
-        # first, then the smallest. The rest stay as ordinary test evidence.
+        # first, then the smallest. The rest compete for the budget as "test_related", which the
+        # budget score ranks high (its prior is 0.90).
         test_candidates.sort(key=lambda t: (not t[0], t[1].tokens))
         for _touched, item in test_candidates[labels.MAX_PROTECTED_TESTS :]:
-            item.category, item.is_protected = "test_aux", False
+            item.category, item.is_protected = "test_related", False
         return chunks
 
     def _extract_diff_changed_symbols(self, patch_diff: str) -> Set[str]:

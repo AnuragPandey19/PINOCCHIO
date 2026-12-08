@@ -125,7 +125,7 @@ def test_at_most_three_tests_are_guaranteed_a_place() -> None:
     protected = [c for c in chunks if c.is_protected]
     assert len(protected) == labels.MAX_PROTECTED_TESTS == 3
     assert all(c.category == "test_gold" for c in protected)
-    assert sum(c.category == "test_aux" for c in chunks) == 2
+    assert sum(c.category == "test_related" for c in chunks) == 2  # still ranked high by the budget score
 
 
 def test_an_untouched_file_without_functions_is_one_unprotected_piece() -> None:
