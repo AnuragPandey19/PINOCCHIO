@@ -19,6 +19,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional
 
+from pinocchio.core.paths import data_dir
+
 
 class StorageEngine:
     """Manages SQLite persistence with thread-safe connections and schema migrations."""
@@ -38,8 +40,7 @@ class StorageEngine:
 
     def __init__(self, db_path: Optional[Path | str] = None) -> None:
         if db_path is None:
-            # Default to local data directory
-            base_dir = Path(__file__).resolve().parents[3] / "data"
+            base_dir = data_dir()
             base_dir.mkdir(parents=True, exist_ok=True)
             self.db_path = base_dir / "pinocchio_app.db"
         else:

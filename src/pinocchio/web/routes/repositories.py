@@ -17,6 +17,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 
 from pinocchio.web.schemas import RepositoryFileResponse, RepositoryResponse, RepositoryTreeItem
 from pinocchio.core.storage import StorageEngine
+from pinocchio.core.paths import data_dir
 from pinocchio.ingest.ast.parser_registry import get_global_registry
 
 router = APIRouter(prefix="/repositories", tags=["Repositories"])
@@ -27,7 +28,7 @@ def get_storage() -> StorageEngine:
 
 
 def get_repos_dir() -> Path:
-    base = Path(__file__).resolve().parents[4] / "data" / "repositories"
+    base = data_dir() / "repositories"
     base.mkdir(parents=True, exist_ok=True)
     return base
 

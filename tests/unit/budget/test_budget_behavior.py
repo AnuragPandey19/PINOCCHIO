@@ -3,7 +3,7 @@
 from unittest.mock import patch
 import pytest
 
-from pinocchio_research.token_optimizer.optimizer import OptimizationOutcome, TokenOptimizer
+from pinocchio.budget.optimizer import OptimizationOutcome, TokenOptimizer
 from pinocchio.budget.scoring_and_knapsack import (
     OptimizationStatus,
     RecoveryAction,
@@ -106,7 +106,7 @@ class TestBudgetBehavior:
             recovery_action=None,
             conflict_reason="Simulated empty bundle failure",
         )
-        with patch("pinocchio_research.token_optimizer.optimizer.execute_protected_recovery_sequence", return_value=empty_rec):
+        with patch("pinocchio.budget.optimizer.execute_protected_recovery_sequence", return_value=empty_rec):
             outcome = optimizer.optimize_chunks(chunks, token_budget=100)
 
             # Invariant: Never silently drop protected chunks even if recovery returns []

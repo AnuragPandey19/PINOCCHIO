@@ -14,6 +14,7 @@ from typing import Any
 import faiss
 import numpy as np
 
+from pinocchio.core.paths import data_dir
 from pinocchio.retrieve.models import CodeChunk
 
 logger = logging.getLogger(__name__)
@@ -37,7 +38,7 @@ class DenseRetriever:
         self.chunks = chunks
         self.model_name = model_name
         self.device = device
-        self.cache_dir = cache_dir or Path("data/cache/embeddings")
+        self.cache_dir = cache_dir or data_dir() / "cache" / "embeddings"
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
         self.model: Any = None

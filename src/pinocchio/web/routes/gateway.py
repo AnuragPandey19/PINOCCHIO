@@ -37,11 +37,11 @@ from pinocchio.ingest.github.client import GitHubClient
 from pinocchio.ingest.github.fetch import Gateway
 from pinocchio.ingest.github.snapshot import list_files
 from pinocchio.ingest.github.store import save_result
+from pinocchio.core.paths import data_dir
 from pinocchio.core.storage import StorageEngine
 from pinocchio.budget.tokenizer import tokenizer_status
 
 router = APIRouter(prefix="/gateway", tags=["GitHub Gateway"])
-DATA_DIR = Path(__file__).resolve().parents[4] / "data"
 
 
 def get_storage() -> StorageEngine:
@@ -75,7 +75,7 @@ def fetch_from_github(
         gateway = Gateway(make_client())
         result = gateway.fetch(req.url)
         if req.snapshot:
-            result = gateway.attach_snapshot(result, DATA_DIR / "repos")
+            result = gateway.attach_snapshot(result, data_dir() / "repos")
     except InvalidGitHubLink as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     except GitHubNotFound as exc:
@@ -87,7 +87,7 @@ def fetch_from_github(
     except GatewayError as exc:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
 
-    saved = save_result(result, DATA_DIR / "gateway")
+    saved = save_result(result, data_dir() / "gateway")
     instance, bundle = result.instance, result.bundle
     repo_id = f"repo_{uuid.uuid4().hex[:12]}"
 
@@ -97,7 +97,7 @@ def fetch_from_github(
         manifest, reasons, truncated = selection.files, selection.reasons, selection.truncated
         context_source = "snapshot"
     else:
-        storage_path = DATA_DIR / "repositories" / repo_id
+        storage_path = data_dir() / "repositories" / repo_id
         manifest = write_bundle_files(result, storage_path)
         reasons = {p: "file from the gateway bundle (no snapshot)" for p in manifest}
         truncated, context_source = False, "bundle_only"

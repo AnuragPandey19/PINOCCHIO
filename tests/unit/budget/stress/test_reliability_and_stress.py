@@ -2,7 +2,7 @@
 
 import time
 import pytest
-from pinocchio_research.token_optimizer.optimizer import OptimizationOutcome, TokenOptimizer
+from pinocchio.budget.optimizer import OptimizationOutcome, TokenOptimizer
 from pinocchio.budget.scoring_and_knapsack import OptimizationStatus, ScoredChunk
 from pinocchio.retrieve.evidence import OptimizerConfiguration
 from pinocchio.budget.scoring_and_knapsack import (

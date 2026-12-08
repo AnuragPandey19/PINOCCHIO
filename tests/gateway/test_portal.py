@@ -22,7 +22,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     storage = StorageEngine(db_path=str(tmp_path / "portal.db"))
     storage.initialize()
     monkeypatch.setattr(StorageEngine, "_instance", storage)
-    monkeypatch.setattr(gateway_route, "DATA_DIR", tmp_path / "data")
+    monkeypatch.setenv("PINOCCHIO_DATA_DIR", str(tmp_path / "data"))
     from pinocchio.web.app import app
 
     return TestClient(app)

@@ -4,7 +4,7 @@ import pytest
 import pinocchio_research.token_optimizer as token_optimizer
 from pinocchio.budget.scoring_and_knapsack import OptimizationStatus, ScoredChunk
 from pinocchio.retrieve.evidence import OptimizerConfiguration
-from pinocchio_research.token_optimizer.optimizer import TokenOptimizer
+from pinocchio.budget.optimizer import TokenOptimizer
 
 
 def test_version_consistency():

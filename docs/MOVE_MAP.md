@@ -170,5 +170,5 @@ Checks done at the end of Phase 1 (8 Dec 2026):
 | `TokenOptimizer_Developer_Edition/src/token_optimizer/algorithms/__init__.py` | (dropped: unused re-export file, still in v3) |
 | `TokenOptimizer_Developer_Edition/src/token_optimizer/core/__init__.py` | (dropped: unused re-export file, still in v3) |
 | `TokenOptimizer_Developer_Edition/src/token_optimizer/integration/__init__.py` | (dropped: unused re-export file, still in v3) |
-| `TokenOptimizer_Developer_Edition/src/token_optimizer/optimizer.py` | `research/pinocchio_research/token_optimizer/optimizer.py` |
+| `TokenOptimizer_Developer_Edition/src/token_optimizer/optimizer.py` | `src/pinocchio/budget/optimizer.py` |
 | `TokenOptimizer_Developer_Edition/src/token_optimizer/utils/__init__.py` | (dropped: unused re-export file, still in v3) |

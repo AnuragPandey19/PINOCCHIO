@@ -1,7 +1,7 @@
 """End-to-end integration tests for multi-file bundle optimization."""
 
 import pytest
-from pinocchio_research.token_optimizer.optimizer import TokenOptimizer
+from pinocchio.budget.optimizer import TokenOptimizer
 from pinocchio.retrieve.evidence import OptimizerConfiguration
 
 def test_full_bundle_optimization():

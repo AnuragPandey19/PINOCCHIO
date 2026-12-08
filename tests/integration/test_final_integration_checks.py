@@ -18,7 +18,7 @@ from fastapi.testclient import TestClient
 from pinocchio.web.app import create_app
 from pinocchio.core.pipeline import AssessmentExecutionService
 from pinocchio.core.storage import StorageEngine
-from pinocchio_research.token_optimizer.optimizer import TokenOptimizer
+from pinocchio.budget.optimizer import TokenOptimizer
 from pinocchio.retrieve.evidence import OptimizerConfiguration
 from pinocchio.budget.scoring_and_knapsack import (
     BudgetConflictException,

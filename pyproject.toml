@@ -79,7 +79,7 @@ include = ["pinocchio*", "pinocchio_research*"]
 testpaths = ["tests", "research/tests"]
 pythonpath = ["src", "research", "."]
 # Fixture repositories contain their own pytest suites, run deliberately by the fixture harness.
-norecursedirs = ["tests/fixtures/toy_repo", "tests/fixtures/patches", "tests/fixtures/hidden"]
+norecursedirs = ["tests/fixtures/toy_repo", "tests/fixtures/patches", "tests/fixtures/hidden", "examples"]
 markers = [
     "live: test requires a live model call (excluded by default)",
     "live_llm: test calls an external live LLM API (opt-in only: pytest -m live_llm)",

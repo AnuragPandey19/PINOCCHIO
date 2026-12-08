@@ -1,7 +1,7 @@
 """Tests for syntax-aware code compression and evaluation decisions."""
 
 import pytest
-from pinocchio_research.token_optimizer.optimizer import TokenOptimizer
+from pinocchio.budget.optimizer import TokenOptimizer
 from pinocchio.budget.compressor import syntax_aware_compress_evaluated
 from pinocchio.budget.compressor import CompressionEvaluation, get_global_compressor
 from pinocchio.budget.tokenizer import count_tokens

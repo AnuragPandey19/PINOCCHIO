@@ -27,7 +27,7 @@ if str(DEV_SRC) not in sys.path:
     sys.path.insert(0, str(DEV_SRC))
 
 from pinocchio.retrieve.evidence import OptimizerConfiguration
-from pinocchio_research.token_optimizer.optimizer import TokenOptimizer
+from pinocchio.budget.optimizer import TokenOptimizer
 from pinocchio.budget.scoring_and_knapsack import (
     OptimizationPolicy,
     SCORE_QUANTIZATION_SCALE,

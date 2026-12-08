@@ -2,13 +2,23 @@
 
 from __future__ import annotations
 
+import atexit
 import os
+import shutil
+import tempfile
 from collections.abc import Generator
 
 import pytest
 
 # v3: never read PINOCCHIO/.env during tests - it holds the real model server and key.
 os.environ["PINOCCHIO_NO_DOTENV"] = "1"
+
+# v4: everything the app writes (database, downloaded or uploaded repositories, GitHub
+# fetches) goes to a throw-away folder for the whole run, never into the real data/ folder.
+# Set before any test imports the app, so even code that runs at import time obeys it.
+_TEST_DATA_DIR = tempfile.mkdtemp(prefix="pinocchio-test-data-")
+os.environ["PINOCCHIO_DATA_DIR"] = _TEST_DATA_DIR
+atexit.register(shutil.rmtree, _TEST_DATA_DIR, ignore_errors=True)
 
 
 @pytest.fixture(autouse=True)

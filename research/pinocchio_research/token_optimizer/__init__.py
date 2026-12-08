@@ -42,7 +42,7 @@ from pinocchio.retrieve.evidence import (
     TokenOptimizerPipelineConnector,
     estimate_tokens,
 )
-from pinocchio_research.token_optimizer.optimizer import OptimizationOutcome, TokenOptimizer
+from pinocchio.budget.optimizer import OptimizationOutcome, TokenOptimizer
 
 __version__ = "1.1.0"
 
