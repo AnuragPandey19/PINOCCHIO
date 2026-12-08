@@ -563,7 +563,7 @@ function viewHome(){
 
   <section class="stats-strip wrap">
     <div><b>300</b><span>labelled patches tested, rules frozen before the run</span></div>
-    <div><b>0.64</b><span>AUC on the test (95% CI 0.58–0.70), from the diff alone</span></div>
+    <div><b>0.64</b><span>v3 study: AUC on the test (95% CI 0.58–0.70), jury saw the diff alone</span></div>
     <div><b>29×</b><span>less code sent to the model in the live demo run</span></div>
     <div><b>8</b><span>pipeline stages, each logged to an audit trail</span></div>
   </section>
@@ -596,7 +596,7 @@ function viewHome(){
       <p>We tested PINOCCHIO on a benchmark we audited ourselves, and we report what it can and cannot do.</p>
       <div style="margin-top:22px"><a class="btn btn-ghost" href="#/about">Read the full story →</a></div></div>
     <div class="card card-b"><ul>
-      <li><span class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</span><div><b>Better than chance, measurably.</b> <span class="muted">AUC 0.64 on 300 test patches; when the jury commits, Rule A is right 68% of the time.</span></div></li>
+      <li><span class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</span><div><b>Better than chance, measurably.</b> <span class="muted">In the v3 study, where the jury saw only the diff: AUC 0.64 on 300 test patches, and when Rule A gave a verdict it was right 68% of the time. With repository code (how the app runs now) it has not been measured yet.</span></div></li>
       <li><span class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</span><div><b>It says “not sure”.</b> <span class="muted">When every model juror is uncertain, PINOCCHIO abstains and hands the patch to a human.</span></div></li>
       <li><span class="ic" style="background:var(--warn-soft);color:var(--warn)">!</span><div><b>Not a replacement for review.</b> <span class="muted">Scores are not calibrated probabilities. Use the verdict to decide where to look first.</span></div></li>
       <li><span class="ic" style="background:var(--warn-soft);color:var(--warn)">!</span><div><b>We fixed the benchmark first.</b> <span class="muted">The public data leaked labels through formatting; we normalised it and matched patches by origin before testing.</span></div></li>
@@ -635,9 +635,9 @@ function viewAbout(){
       </div>
       <div class="stack">
         <div class="numbers" style="grid-template-columns:1fr 1fr">
-          <div class="card num"><b>0.641</b><span>AUC on 300 test patches</span></div>
-          <div class="card num"><b>68%</b><span>accuracy when Rule A decides (150 of 300)</span></div>
-          <div class="card num"><b>653</b><span>automated tests in the codebase</span></div>
+          <div class="card num"><b>0.641</b><span>v3: AUC on 300 test patches, diff only</span></div>
+          <div class="card num"><b>68%</b><span>v3: Rule A right 102 of the 150 times it decided, diff only</span></div>
+          <div class="card num"><b>300</b><span>v3: labelled test patches, rules frozen before the run</span></div>
           <div class="card num"><b>12 pp</b><span>LNCS conference paper</span></div>
         </div>
         <div class="card card-b" style="font-size:13.5px"><b>Setup used for these numbers</b><div class="muted" style="margin-top:6px">Qwen3-14B (Q4_K_M) in LM Studio on a laptop RTX 3050, thinking off, diff-only input, rules frozen on 5 Dec 2026 as <span class="mono">rules-v1-2026-12-05</span>.</div></div>
@@ -1001,7 +1001,9 @@ async function refreshRun(id){
   catch(e){timer=setTimeout(()=>refreshRun(id),4000);}
 }
 function runSummary(d){
-  const lines=[`PINOCCHIO verdict: ${d.verdict||d.status}${d.status==="COMPLETED"&&!modelFallbacks(d).length?` (${Math.round((d.confidence||0)*100)}% support)`:""}`,
+  const dec=d.decision||{}, ok=d.status==="COMPLETED"&&!modelFallbacks(d).length;
+  const how=dec.kind==="jury_score"&&dec.score!=null?`${dec.label}, jury score ${dec.score>0?"+":""}${Number(dec.score).toFixed(2)}`:`${Math.round((d.confidence||0)*100)}% support`;
+  const lines=[`PINOCCHIO verdict: ${d.verdict||d.status}${ok?` (${how})`:""}`,
     `Pull request: ${d.url}`, `Title: ${cleanTitle(d.title)}`];
   if(d.tokens)lines.push(`Context: ${fmtN(d.tokens.raw_tokens)} -> ${fmtN(d.tokens.retained_tokens)} tokens (budget ${fmtN(d.tokens.budget)})`);
   if(d.llm&&d.llm.model)lines.push(`Model: ${d.llm.model}`);
@@ -1058,14 +1060,20 @@ function renderRun(d, refresh){
     const [h,p]=VERDICT_TEXT[d.verdict]||[d.verdict,""];const pc=Math.round((d.confidence||0)*100);
     const fb=modelFallbacks(d);
     const head=fb.length?["No verdict: the model was not used","PINOCCHIO only decides when the model has read the patch."]:[h,p];
-    const bar=fb.length?"":`<div class="conf"><span class="muted" style="font-size:12.5px">Support</span><div class="bar"><i style="width:${pc}%"></i></div><b class="mono">${pc}%</b></div>`;
+    // v4: show the number the deciding rule looked at. Rule A/B: jury score from -1 (all against)
+    // to +1 (all for). v3 thresholds: support share.
+    const dec=d.decision||{};
+    const js=dec.kind==="jury_score"&&dec.score!=null?Number(dec.score):null;
+    const bar=fb.length?"":(js!==null
+      ?`<div class="conf"><span class="muted" style="font-size:12.5px" title="Average over the four model reviewers: +confidence for SUPPORT, -confidence for OPPOSE, 0 for UNCERTAIN. From -1 (all firmly against) to +1 (all firmly for).">Jury score</span><div class="bar"><i style="width:${Math.round((js+1)/2*100)}%"></i></div><b class="mono">${js>0?"+":""}${js.toFixed(2)}</b></div>`
+      :`<div class="conf"><span class="muted" style="font-size:12.5px">Support</span><div class="bar"><i style="width:${pc}%"></i></div><b class="mono">${pc}%</b></div>`);
     const warn=fb.length?`<div style="margin:0 24px 16px;padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px">
       <b>The model did not answer for ${fb.length} of 4 reviewers.</b> Reason: ${esc([...new Set(fb.map(j=>j.fallback_reason||"unknown reason"))].join("; "))}.
       Their opinions below come from fixed rules, not from reading the patch. Check that LM Studio is running with the model loaded, then press <b>Verify again</b>.</div>`:"";
     vcard=`<div class="card"><div class="verdict"><div class="vbadge v-${esc(d.verdict)}">${esc(d.verdict)}</div>
       <div style="flex:1"><h2>${esc(head[0])}</h2><p>${esc(head[1])}</p>
       ${bar}</div></div>${warn}
-      ${fb.length?"":`<div class="note">${esc(d.explanation||"")} Verdicts are advisory and the score is not calibrated. In our 300-patch study, where the jury saw only the diff, it ranked a correct patch above an overfitting one about two times in three (AUC 0.64).</div>`}</div>`;
+      ${fb.length?"":`<div class="note">${esc(d.explanation||"")}<br><b>${esc(dec.label||"Decision rule")}</b>${dec.recorded===false?" (run saved before v4, when this was the only rule)":""}: ${esc(dec.description||"")} ${esc(dec.measured||"")} Verdicts are advisory; the score is not a calibrated probability.</div>`}</div>`;
   }
   const counts={SUPPORT:0,OPPOSE:0,UNCERTAIN:0}; d.jury.forEach(j=>{if(j.verdict_signal in counts)counts[j.verdict_signal]++;});
   const jury=d.jury.length?`<div class="jury">${d.jury.map(j=>`<div class="juror ${esc(j.verdict_signal)}"${(j.is_fallback===1||j.is_fallback===true)&&j.role!=="EVIDENCE_GROUNDING"?' style="opacity:.55;border-color:var(--line2)"':""}><div class="top"><span class="role">${esc(ROLE[j.role]||j.role)}</span><div class="spacer"></div>${signalPill(j.verdict_signal)}<span class="mono faint" style="font-size:12px">${Math.round(j.confidence*100)}%</span></div>

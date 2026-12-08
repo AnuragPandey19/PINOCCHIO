@@ -74,6 +74,7 @@ include = ["pinocchio*", "pinocchio_research*"]
 
 [tool.setuptools.package-data]
 "pinocchio.web" = ["static/*.html"]
+"pinocchio.core.decision" = ["rules.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "research/tests"]

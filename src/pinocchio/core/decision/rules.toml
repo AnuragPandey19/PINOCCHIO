@@ -1,0 +1,39 @@
+# How PINOCCHIO turns the jury's opinions into ACCEPT, REJECT or ABSTAIN.
+#
+# Pick a rule by name: set PINOCCHIO_DECISION_RULE in .env (for example rule_b), or change
+# `default` below. Every run stores which rule decided it.
+#
+# Words used below:
+#   model reviewers   the four jurors the model answers for (intent, correctness, overfitting,
+#                     edge cases). The fifth, evidence grounding, is a fixed-rule check.
+#   jury score        average over the model reviewers of: +confidence for SUPPORT,
+#                     -confidence for OPPOSE, 0 for UNCERTAIN. Runs from -1 (all firmly against)
+#                     to +1 (all firmly for). Example: SUPPORT 0.95, 0.90, 0.85, 0.80 -> +0.875.
+#   support share     how many of all five opinions say SUPPORT, divided by five.
+#
+# `measured` is what we know about each rule. The v3 numbers are frozen and come from runs
+# where the jury saw ONLY the patch, no repository code. They are not v4 numbers.
+
+default = "rule_a"
+
+[rules.rule_a]
+label = "Rule A"
+kind = "jury_score"
+abstain_when_all_uncertain = true
+description = "Jury score above 0: ACCEPT. Below 0: REJECT. Exactly 0, or every model reviewer UNCERTAIN: no verdict."
+measured = "v3 study, jury saw only the patch: when it gave a verdict it was right 102 of 150 times (68%). Not yet measured with repository code."
+
+[rules.rule_b]
+label = "Rule B"
+kind = "jury_score"
+abstain_when_all_uncertain = false
+description = "Jury score above 0: ACCEPT. Otherwise (including all UNCERTAIN): REJECT. It never abstains, so a reviewer who cannot tell counts against the patch."
+measured = "v3 study, jury saw only the patch: right 193 of 300 times (64%). Not yet measured with repository code."
+
+[rules.support_share]
+label = "v3 web thresholds"
+kind = "support_share"
+accept_at_or_above = 0.70
+reject_at_or_below = 0.40
+description = "Support share 0.70 or more: ACCEPT. 0.40 or less: REJECT. In between: no verdict. Counts the fixed-rule grounding check as a vote."
+measured = "v3 study, jury saw only the patch: right 155 of 271 times it gave a verdict (57%). Not yet measured with repository code."

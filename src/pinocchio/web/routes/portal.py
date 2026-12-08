@@ -46,6 +46,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from pinocchio.web.routes import gateway as gateway_route
+from pinocchio.core.decision.rules import load_rules
 from pinocchio.core.storage import StorageEngine
 
 router = APIRouter(prefix="/portal", tags=["Portal"])
@@ -263,6 +264,19 @@ def assessment_detail(
         if s.get("name") == "Evidence Jury Deliberation":
             llm = {k: v for k, v in (s.get("metrics", {}).get("llm") or {}).items() if k != "call_log"}
     diff = a.get("patch_diff") or ""
+    # v4: which rule gave this verdict, in words, with what is known about it (rules.toml).
+    # Runs saved before v4 have no rule stored; they were all decided by the 0.40/0.70 thresholds.
+    all_rules, _default = load_rules()
+    rule = all_rules.get(a.get("decision_rule") or "support_share")
+    decision = {
+        "rule": rule.name if rule else a.get("decision_rule"),
+        "label": rule.label if rule else a.get("decision_rule"),
+        "kind": rule.kind if rule else None,
+        "description": rule.description if rule else "",
+        "measured": rule.measured if rule else "",
+        "score": a.get("rule_score"),
+        "recorded": a.get("decision_rule") is not None,
+    }
     return {
         "id": a["id"], "title": a["title"], "url": run["url"], "repository": repo["name"] if repo else "",
         "status": a["status"], "verdict": a["verdict"], "confidence": a["confidence"],
@@ -276,6 +290,7 @@ def assessment_detail(
         "tokens": dict(tm) if tm else None,
         "evidence_files": files,
         "llm": llm,
+        "decision": decision,
         "context": json.loads(run["context_json"] or "{}"),
     }
 

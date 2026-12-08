@@ -22,6 +22,7 @@ from pinocchio.web.broker import global_event_broker
 from pinocchio.core.calibration_models import CalibratedPrediction, CalibrationMethod
 from pinocchio.core.decision.models import DecisionThresholds, PatchVerdict, SelectiveDecision
 from pinocchio.core.decision.policy import DecisionPolicy
+from pinocchio.core.decision.rules import decide as decide_verdict
 from pinocchio.jury.engine import EvidenceJuryEngine
 from pinocchio.jury.models import JuryRole, VerdictSignal
 from pinocchio.core.storage import StorageEngine
@@ -505,7 +506,8 @@ class AssessmentExecutionService:
             # Stage 7: Selective Policy Decision
             # -----------------------------------------------------------------
             s7_start = time.perf_counter()
-            log_event("SelectiveDecision", "Applying DecisionPolicy thresholds and checking structural overrides")
+            rule_decision = decide_verdict(jury_report.opinions)
+            log_event("SelectiveDecision", f"Applying decision rule: {rule_decision.rule.label} ({rule_decision.rule.name})")
 
             # Map jury signal and confidence into calibrated prediction
             support_count = sum(1 for o in jury_report.opinions if o.verdict_signal == VerdictSignal.SUPPORT)
@@ -517,16 +519,11 @@ class AssessmentExecutionService:
                 calibration_method=CalibrationMethod.UNCALIBRATED,
             )
 
-            policy = DecisionPolicy(thresholds=DecisionThresholds(tau_low=0.40, tau_high=0.70))
-            decision = policy.decide(calibrated_prediction=calibrated, fused_report=None)
-
-            final_verdict = decision.verdict.value  # "ACCEPT", "REJECT", "ABSTAIN"
-            confidence = round(float(decision.p_correct), 3)
-
-            explanation = (
-                f"Policy Decision: {final_verdict}. Evidence support ratio: {p_signal:.2f}. "
-                f"Jury consensus: {consensus_signal} (mean confidence: {mean_conf:.2f})."
-            )
+            # v4: the verdict comes from one named rule (core/decision/rules.toml; Rule A by
+            # default). "confidence" stays the support share it always was, for the history pages.
+            final_verdict = rule_decision.verdict
+            confidence = round(min(1.0, max(0.0, p_signal)), 3)
+            explanation = rule_decision.reason
 
             # v4: a verdict needs the model. The four reviewers are model jurors; if any of them
             # fell back to fixed rules (no model configured, or the call failed), their "opinion"
@@ -553,10 +550,11 @@ class AssessmentExecutionService:
                 "name": "Selective Policy Decision",
                 "status": "COMPLETED",
                 "duration_ms": round((time.perf_counter() - s7_start) * 1000, 2),
-                "inputs": {"p_correct": calibrated.p_correct, "thresholds": {"tau_low": 0.40, "tau_high": 0.70}},
+                "inputs": {"p_correct": calibrated.p_correct, "decision_rule": rule_decision.rule.name},
                 "outputs": {"verdict": final_verdict, "confidence": confidence, "explanation": explanation},
                 "metrics": {
-                    "structural_override": decision.structural_trigger_fired,
+                    "decision_rule": rule_decision.rule.name,
+                    "rule_score": rule_decision.score,
                     "p_correct_source": "jury_support_vote_share (UNCALIBRATED)",
                     "model_jurors_fell_back": len(fell_back),
                     "verdict_before_fallback_rule": policy_verdict,
@@ -590,6 +588,8 @@ class AssessmentExecutionService:
                 explanation=explanation,
                 duration_ms=total_duration_ms,
                 cost_usd=0.000,
+                decision_rule=rule_decision.rule.name,
+                rule_score=rule_decision.score,
             )
 
             # Broadcast completion event

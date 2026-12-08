@@ -183,6 +183,13 @@ class StorageEngine:
                 if name not in jcols:
                     conn.execute(f"ALTER TABLE jury_opinions ADD COLUMN {name} {sql_type}")
 
+            # v4 migration: which decision rule gave the verdict, and the number it looked at.
+            # NULL for runs saved before v4 (they all used the 0.40/0.70 support-share thresholds).
+            acols = {row[1] for row in conn.execute("PRAGMA table_info(assessments)")}
+            for name, sql_type in (("decision_rule", "TEXT"), ("rule_score", "REAL")):
+                if name not in acols:
+                    conn.execute(f"ALTER TABLE assessments ADD COLUMN {name} {sql_type}")
+
     # -------------------------------------------------------------------------
     # Project Operations
     # -------------------------------------------------------------------------
@@ -360,6 +367,8 @@ class StorageEngine:
         duration_ms: Optional[float] = None,
         cost_usd: Optional[float] = None,
         error_message: Optional[str] = None,
+        decision_rule: Optional[str] = None,
+        rule_score: Optional[float] = None,
     ) -> None:
         now = datetime.now(UTC).isoformat()
         with self.connection() as conn:
@@ -385,6 +394,12 @@ class StorageEngine:
             if explanation is not None:
                 updates.append("explanation = ?")
                 params.append(explanation)
+            if decision_rule is not None:
+                updates.append("decision_rule = ?")
+                params.append(decision_rule)
+            if rule_score is not None:
+                updates.append("rule_score = ?")
+                params.append(rule_score)
             if duration_ms is not None:
                 updates.append("duration_ms = ?")
                 params.append(duration_ms)

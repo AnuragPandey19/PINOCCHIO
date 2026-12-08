@@ -38,7 +38,7 @@
 - Tests after Phase 2.1: 957 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
   - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers" (42,248 -> 1,469 tokens, 3 protected)
-  - model gives ACCEPT 0.80 (4 support, grounding uncertain)
+  - model gives ACCEPT (4 support, grounding uncertain); since 2.3 decided by Rule A, jury score +0.875
 - Details: `..\_v4_baseline\`.
 
 ## Decisions made
@@ -50,7 +50,9 @@
 ## Status
 - Phase 0 (audit) is done. Phase 1 (restructure, zero behaviour change) is done and verified.
 - Phase 2 (fix the known gaps) approved, in progress. Done: 2.1 data folder + test hygiene (commit e1aea7d);
-  2.2 visible fallback: no model -> ABSTAIN with the reason, opinions store is_fallback/model_name/fallback_reason.
+  2.2 visible fallback: no model -> ABSTAIN with the reason, opinions store is_fallback/model_name/fallback_reason;
+  2.3 decision rules in src/pinocchio/core/decision/rules.toml (rule_a default, rule_b, support_share), chosen by
+  PINOCCHIO_DECISION_RULE; each run stores decision_rule + rule_score; the site shows the rule and labels v3 numbers.
 
 ## Known bugs carried over from v3 (Phase 2 fixes)
 - (fixed in 2.2) No model -> rule-based ACCEPT labelled "model". Also fixed: missing `import re` crashed every run without a repository.
@@ -60,7 +62,8 @@
 - The token budget uses a characters/4 estimate (`estimate_tokens`), not a real tokenizer.
 - Test detection is a substring check (`"test" in fn.name`), so `get_latest` counts as a test. When no changed function matches,
   diff_gold falls back to "first function in the file".
-- The site advertises Rule A's 68% but decides with the 0.40/0.70 support-share rule. The "confidence" shown is a vote share.
+- (fixed in 2.3) The site advertised Rule A's 68% but decided with 0.40/0.70. A test (research/tests/unit/
+  test_product_rules_match_research.py) keeps product Rule A/B identical to the research rules behind the v3 numbers.
 - One oversized protected chunk fails the whole run (LANG-1845: 78,204 tokens against a 1,500 budget) with no suggestion.
 - Every verify stores a new repository copy.
 - The app reports version "v8.2". ruff and mypy have never been run, so CI runs tests only.
