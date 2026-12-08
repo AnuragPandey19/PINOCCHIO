@@ -23,14 +23,14 @@ from pathlib import Path
 import pytest
 import tiktoken
 
-from pinocchio.web.t8_manifest_loader import (
+from pinocchio_research.t8_lab.manifest_loader import (
     ANCHOR_PILOT_MANIFEST_SHA256,
     EXPECTED_MANIFEST_ID,
     EXPECTED_SCHEMA_VERSION,
     PilotManifestLoader,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 MANIFESTS_DIR = REPO_ROOT / "research" / "T8" / "manifests"
 PILOT_MANIFEST_PATH = MANIFESTS_DIR / "t8_pilot_execution_manifest.json"
 EXCLUDED_MANIFEST_PATH = MANIFESTS_DIR / "t8_excluded_instances.json"

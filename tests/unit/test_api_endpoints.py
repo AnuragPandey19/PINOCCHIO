@@ -229,14 +229,6 @@ public class Calculator {
     dash_data = dash_res.json()
     assert dash_data["total_assessments"] >= 1
 
-def test_evaluation_cohort_inspection(client: TestClient):
-    """Test T8 Pilot Cohort inspection endpoint."""
-    cohort_res = client.get("/api/evaluation/cohort")
-    assert cohort_res.status_code == 200
-    cohort = cohort_res.json()
-    assert "manifest_id" in cohort
-    assert cohort["total_instances"] > 0
-    assert len(cohort["instances"]) > 0
-    first_instance = cohort["instances"][0]
-    assert "instance_id" in first_instance
-    assert "dataset" in first_instance
+def test_evaluation_page_is_not_part_of_the_product(client: TestClient):
+    """v4: the T8 evaluation lab is research code (pinocchio_research.t8_lab), not a product page."""
+    assert client.get("/api/evaluation/cohort").status_code == 404

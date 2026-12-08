@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from pinocchio.web.t8_manifest_loader import PilotManifestLoader
+from pinocchio_research.t8_lab.manifest_loader import PilotManifestLoader
 from pinocchio_research.legacy.t8_security import (
     AuditorToken,
     SecurityFirewall,

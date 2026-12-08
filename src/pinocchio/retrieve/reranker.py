@@ -20,6 +20,10 @@ from pinocchio.retrieve.models import RetrievedChunk
 
 logger = logging.getLogger(__name__)
 
+# v4: loaded models stay in memory for the life of the server (the embedding model already did);
+# loading the cross-encoder from disk on every verify cost seconds each time.
+_MODEL_CACHE: dict[str, Any] = {}
+
 
 class CrossEncoderReranker:
     """Reranker that scores (query, chunk_content) pairs jointly.
@@ -44,11 +48,15 @@ class CrossEncoderReranker:
             return None
         if not self._attempted_load:
             self._attempted_load = True
+            if self.model_name in _MODEL_CACHE:
+                self._model = _MODEL_CACHE[self.model_name]
+                return self._model
             try:
                 from sentence_transformers import CrossEncoder
 
                 logger.info(f"Loading neural CrossEncoder model: {self.model_name}")
                 self._model = CrossEncoder(self.model_name)
+                _MODEL_CACHE[self.model_name] = self._model
             except Exception as exc:
                 logger.info(
                     f"Neural CrossEncoder not loaded ({exc}). "

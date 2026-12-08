@@ -230,11 +230,4 @@ public class MatrixUtilsTest {
     assert dash["avg_tokens"] > 0
     assert len(dash["recent_assessments"]) >= 1
 
-    print("\n[E2E] 13. Verifying Evaluation Lab T8 Pilot Cohort...")
-    cohort_res = e2e_client.get("/api/evaluation/cohort")
-    assert cohort_res.status_code == 200
-    cohort = cohort_res.json()
-    assert cohort["total_instances"] > 0
-    assert "T8" in cohort["manifest_id"]
-
     print("\n[E2E] === Full Stack End-to-End Test PASSED Successfully! ===")

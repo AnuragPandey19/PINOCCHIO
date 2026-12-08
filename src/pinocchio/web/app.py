@@ -13,7 +13,6 @@ from pinocchio.web.routes import (
     repositories,
     assessments,
     execution,
-    evaluation,
     monitoring,
     gateway,
     portal,
@@ -54,7 +53,6 @@ def create_app() -> FastAPI:
     app.include_router(assessments.router, prefix="/api")
     app.include_router(execution.router, prefix="/api")
     app.include_router(execution.execution_router, prefix="/api")
-    app.include_router(evaluation.router, prefix="/api")
     app.include_router(monitoring.router, prefix="/api")
     app.include_router(gateway.router, prefix="/api")
     app.include_router(portal.router, prefix="/api")

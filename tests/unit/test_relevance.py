@@ -138,3 +138,22 @@ def test_knapsack_keeps_the_caller_not_an_unrelated_helper(tmp_path: Path, monke
     assert "apply_discount" in kept and "checkout" in kept
     retrieval = next(st for st in stages if st["name"] == "Semantic Dependency Retrieval")["metrics"]["retrieval"]
     assert retrieval["mode"] == "bm25" and retrieval["keyword"] is True
+
+
+def test_reranker_model_is_loaded_once_per_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    import sys
+    import types
+
+    import pinocchio.retrieve.reranker as rr
+
+    loads = []
+
+    class FakeCrossEncoder:
+        def __init__(self, name: str) -> None:
+            loads.append(name)
+
+    monkeypatch.setitem(sys.modules, "sentence_transformers", types.SimpleNamespace(CrossEncoder=FakeCrossEncoder))
+    monkeypatch.setattr(rr, "_MODEL_CACHE", {})
+    first, second = rr.CrossEncoderReranker(), rr.CrossEncoderReranker()
+    assert first._get_model() is second._get_model()
+    assert loads == ["cross-encoder/ms-marco-MiniLM-L-6-v2"]

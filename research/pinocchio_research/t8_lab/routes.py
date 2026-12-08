@@ -18,7 +18,7 @@ from pinocchio.web.schemas import (
     EvaluationResultResponse,
     EvaluationRunRequest,
 )
-from pinocchio.web.t8_manifest_loader import PilotManifestLoader
+from pinocchio_research.t8_lab.manifest_loader import PilotManifestLoader
 from pinocchio.core.storage import StorageEngine
 from pinocchio.retrieve.evidence import (
     JuryExecutionMode,

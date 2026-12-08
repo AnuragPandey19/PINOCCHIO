@@ -17,7 +17,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from pinocchio.web.app import create_app
-from pinocchio.web.t8_manifest_loader import ANCHOR_PILOT_MANIFEST_SHA256
 from pinocchio.version import (
     APPLICATION_VERSION,
     DATABASE_SCHEMA_VERSION,
@@ -44,10 +43,10 @@ def test_release_identity_fields():
         "manifest_anchor_identifier",
     }
     assert required_keys.issubset(ident.keys())
-    assert ident["application_version"] == "v8.2"
-    assert ident["semver"] == "8.2.0"
+    assert ident["application_version"] == APPLICATION_VERSION == "v4.0.0.dev0"
+    assert ident["semver"] == SEMVER_VERSION
     assert len(ident["git_commit_sha"]) == 40
-    assert ident["manifest_anchor_identifier"] == ANCHOR_PILOT_MANIFEST_SHA256
+    assert ident["manifest_anchor_identifier"] == MANIFEST_ANCHOR_IDENTIFIER
 
 
 def test_website_ships_with_the_backend():
@@ -79,7 +78,7 @@ def test_api_health_endpoint_release_identity():
     assert rel["application_version"] == APPLICATION_VERSION
     assert rel["semver"] == SEMVER_VERSION
     assert rel["database_schema_version"] == DATABASE_SCHEMA_VERSION
-    assert rel["manifest_anchor_identifier"] == ANCHOR_PILOT_MANIFEST_SHA256
+    assert rel["manifest_anchor_identifier"] == MANIFEST_ANCHOR_IDENTIFIER
 
 
 def test_version_incompatibility_detector():
@@ -92,3 +91,11 @@ def test_version_incompatibility_detector():
                 f"RELEASE INCOMPATIBILITY DETECTED: Frontend semver '{divergent_frontend_semver}' "
                 f"does not match backend semver '{backend_semver}'"
             )
+
+
+def test_app_version_matches_pyproject():
+    """One version number: the app reports what pyproject.toml says (v3 said "v8.2" in one place, 0.1.0 in another)."""
+    import tomllib
+
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["version"] == SEMVER_VERSION

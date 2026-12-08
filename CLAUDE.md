@@ -55,7 +55,9 @@
   2.2 visible fallback: no model -> ABSTAIN with the reason, opinions store is_fallback/model_name/fallback_reason;
   2.3 decision rules in src/pinocchio/core/decision/rules.toml (rule_a default, rule_b, support_share), chosen by
   PINOCCHIO_DECISION_RULE; each run stores decision_rule + rule_score; the site shows the rule and labels v3 numbers;
-  2.4a real cl100k token counts (3ce386e); 2.4b labels from the diff's line numbers (a40cc5b). Next: 2.4c relevance scores.
+  2.4a real cl100k token counts (3ce386e); 2.4b labels from the diff's line numbers (a40cc5b); 2.4c relevance (2542076);
+  2.5 clean-up: /api/evaluation moved to research/pinocchio_research/t8_lab, version 4.0.0.dev0 (was "v8.2"),
+  reranker kept in memory, tests/unit/test_layout.py enforces "product never imports research". Next: step 6 measurement.
 
 ## Known bugs carried over from v3 (Phase 2 fixes)
 - (fixed in 2.2) No model -> rule-based ACCEPT labelled "model". Also fixed: missing `import re` crashed every run without a repository.
@@ -74,4 +76,6 @@
   test_product_rules_match_research.py) keeps product Rule A/B identical to the research rules behind the v3 numbers.
 - A protected chunk bigger than the budget still fails the run with no suggestion (now rarer; Phase 3 'suggested budget').
 - Every verify stores a new repository copy.
-- The app reports version "v8.2". ruff and mypy have never been run, so CI runs tests only.
+- ruff and mypy have never been run, so CI runs tests only.
+- Retrieval contacts Hugging Face on every run even when the models are cached (offline may be slow or fail).
+- Escalation (Tier 1->2->3): the product never claimed it (only v3 slides/paper); the code is research-only.

@@ -9,10 +9,12 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict
 
-APPLICATION_VERSION = "v8.2"
-SEMVER_VERSION = "8.2.0"
+# v4: the real version. v3 called itself "v8.2", which matched no PINOCCHIO release. Keep
+# SEMVER_VERSION equal to the version in pyproject.toml (a test checks it).
+APPLICATION_VERSION = "v4.0.0.dev0"
+SEMVER_VERSION = "4.0.0.dev0"
 API_VERSION = "v1"
-DATABASE_SCHEMA_VERSION = "8.2.0"
+DATABASE_SCHEMA_VERSION = "4.0.0"  # v4 added jury_opinions.is_fallback/model_name/fallback_reason, assessments.decision_rule/rule_score
 MANIFEST_ANCHOR_IDENTIFIER = "814fe35d50d0268c147b05c247495b15540ba8bf91f92abad45028cba13ec263"
 BUILD_TIMESTAMP_UTC = "2026-11-27T21:00:00Z"
 FALLBACK_GIT_COMMIT = "9a01e0eac6f829ff126382a58209169552d758c0"
