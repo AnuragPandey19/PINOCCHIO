@@ -802,7 +802,7 @@ async function loadHealth(){
     const gh=s.github&&s.github.token, llm=s.llm&&s.llm.mode==="llm", tk=s.tokenizer&&s.tokenizer.exact;
     const h=$("health"); if(h)h.innerHTML=`<span title="GitHub access"><i class="dot ${gh?"ok":"warn"}"></i>GitHub</span>
       <span title="${esc(llm?s.llm.model:"No model configured")}"><i class="dot ${llm?"ok":"bad"}"></i>${esc(llm?s.llm.model:"No model")}</span>
-      <span title="Token counting"><i class="dot ${tk?"ok":"warn"}"></i>${tk?"Exact tokens":"Approx. tokens"}</span>`;
+      <span title="${tk?"Tokens are counted with tiktoken cl100k_base (GPT-4's tokenizer). The jury model's own tokenizer counts the same text somewhat differently.":"The tokenizer vocabulary is missing, so tokens are estimated from text length. Run scripts/fetch_tokenizer.py once with internet."}"><i class="dot ${tk?"ok":"warn"}"></i>${tk?"Tokens: cl100k":"Approx. tokens"}</span>`;
     const sl=$("statusList"); if(sl)sl.innerHTML=statusItems(s);
   }catch(e){}
 }

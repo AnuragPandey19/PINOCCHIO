@@ -49,7 +49,7 @@ from pinocchio.retrieve.evidence import (
     TokenOptimizerPipelineConnector,
     estimate_tokens,
 )
-from pinocchio.budget.tokenizer import tokenizer_status
+from pinocchio.budget.tokenizer import count_tokens, tokenizer_status
 
 from pinocchio.core.errors import LLMError
 from pinocchio.jury.llm.factory import build_model, resolve_provider
@@ -207,7 +207,7 @@ class AssessmentExecutionService:
             patch_diff = assessment["patch_diff"]
             patch_bytes = patch_diff.encode("utf-8")
             calc_hash = hashlib.sha256(patch_bytes).hexdigest()
-            raw_tokens = estimate_tokens(patch_diff)
+            raw_tokens = count_tokens(patch_diff)
 
             s1_record = {
                 "name": "Input Validation & Patch Normalization",
@@ -397,7 +397,7 @@ class AssessmentExecutionService:
                         "category": s_chunk.category,
                         "score": s_chunk.score,
                         "is_protected": s_chunk.is_protected,
-                        "tokens": estimate_tokens(content),
+                        "tokens": count_tokens(content),
                     }
                 )
 

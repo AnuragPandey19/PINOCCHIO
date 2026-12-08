@@ -52,6 +52,7 @@ from pinocchio.budget.dependency_engine import (
     SemanticSymbolResolver,
 )
 from pinocchio.budget.compressor import syntax_aware_compress
+from pinocchio.budget.tokenizer import count_tokens
 
 # Optional downstream PINOCCHIO verification imports (lazy/optional for standalone distribution)
 try:
@@ -130,7 +131,10 @@ class EvidenceItem:
 
     def __post_init__(self) -> None:
         if self.tokens <= 0:
-            self.tokens = max(1, estimate_tokens(self.content))
+            # v4: the real tokenizer (tiktoken cl100k_base) whenever it is available, so the
+            # budget is met in real tokens. It falls back to the estimate only without the
+            # vocabulary file, and the site then shows "Approx. tokens".
+            self.tokens = max(1, count_tokens(self.content))
 
 
 @dataclass
