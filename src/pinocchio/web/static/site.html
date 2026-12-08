@@ -1060,15 +1060,15 @@ function renderRun(d, refresh){
     const head=fb.length?["No verdict: the model was not used","PINOCCHIO only decides when the model has read the patch."]:[h,p];
     const bar=fb.length?"":`<div class="conf"><span class="muted" style="font-size:12.5px">Support</span><div class="bar"><i style="width:${pc}%"></i></div><b class="mono">${pc}%</b></div>`;
     const warn=fb.length?`<div style="margin:0 24px 16px;padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px">
-      <b>The model did not answer for ${fb.length} of 4 reviewers.</b> ${esc([...new Set(fb.map(j=>j.fallback_reason||"unknown reason"))].join("; "))}.
+      <b>The model did not answer for ${fb.length} of 4 reviewers.</b> Reason: ${esc([...new Set(fb.map(j=>j.fallback_reason||"unknown reason"))].join("; "))}.
       Their opinions below come from fixed rules, not from reading the patch. Check that LM Studio is running with the model loaded, then press <b>Verify again</b>.</div>`:"";
     vcard=`<div class="card"><div class="verdict"><div class="vbadge v-${esc(d.verdict)}">${esc(d.verdict)}</div>
       <div style="flex:1"><h2>${esc(head[0])}</h2><p>${esc(head[1])}</p>
       ${bar}</div></div>${warn}
-      <div class="note">${esc(d.explanation||"")} Verdicts are advisory and the score is not calibrated. In our 300-patch study, where the jury saw only the diff, it ranked a correct patch above an overfitting one about two times in three (AUC 0.64).</div></div>`;
+      ${fb.length?"":`<div class="note">${esc(d.explanation||"")} Verdicts are advisory and the score is not calibrated. In our 300-patch study, where the jury saw only the diff, it ranked a correct patch above an overfitting one about two times in three (AUC 0.64).</div>`}</div>`;
   }
   const counts={SUPPORT:0,OPPOSE:0,UNCERTAIN:0}; d.jury.forEach(j=>{if(j.verdict_signal in counts)counts[j.verdict_signal]++;});
-  const jury=d.jury.length?`<div class="jury">${d.jury.map(j=>`<div class="juror ${esc(j.verdict_signal)}"><div class="top"><span class="role">${esc(ROLE[j.role]||j.role)}</span><div class="spacer"></div>${signalPill(j.verdict_signal)}<span class="mono faint" style="font-size:12px">${Math.round(j.confidence*100)}%</span></div>
+  const jury=d.jury.length?`<div class="jury">${d.jury.map(j=>`<div class="juror ${esc(j.verdict_signal)}"${(j.is_fallback===1||j.is_fallback===true)&&j.role!=="EVIDENCE_GROUNDING"?' style="opacity:.55;border-color:var(--line2)"':""}><div class="top"><span class="role">${esc(ROLE[j.role]||j.role)}</span><div class="spacer"></div>${signalPill(j.verdict_signal)}<span class="mono faint" style="font-size:12px">${Math.round(j.confidence*100)}%</span></div>
       <div class="why">${esc(j.reasoning_summary)}</div><div class="src">${esc(ROLE_Q[j.role]||"")}${jurorSource(j,d)}</div></div>`).join("")}</div>`
     : `<div class="muted">${running?"Opinions appear here when the jury finishes.":"No opinions recorded."}</div>`;
 
@@ -1093,8 +1093,8 @@ function renderRun(d, refresh){
   <div class="cols">
     <div class="stack">
       ${vcard}
-      <div class="card"><div class="card-h"><h3>Jury</h3><span class="faint" style="font-size:12.5px">four model reviewers and one evidence check</span>
-        ${d.jury.length?`<div class="tally"><span class="pill p-ok">${counts.SUPPORT} support</span><span class="pill p-bad">${counts.OPPOSE} oppose</span><span class="pill p-warn">${counts.UNCERTAIN} unsure</span></div>`:""}</div><div class="card-b">${jury}</div></div>
+      <div class="card"><div class="card-h"><h3>Jury</h3><span class="faint" style="font-size:12.5px">${modelFallbacks(d).length?"answers from fixed rules (the model was not used), shown for reference":"four model reviewers and one evidence check"}</span>
+        ${d.jury.length&&!modelFallbacks(d).length?`<div class="tally"><span class="pill p-ok">${counts.SUPPORT} support</span><span class="pill p-bad">${counts.OPPOSE} oppose</span><span class="pill p-warn">${counts.UNCERTAIN} unsure</span></div>`:""}</div><div class="card-b">${jury}</div></div>
       ${d.issue_text?`<div class="card"><div class="card-h"><h3>Issue</h3></div><div class="card-b issue">${esc(d.issue_text)}</div></div>`:""}
       <details class="card" id="diffBox" ${openDiff?"open":""}><summary class="card-h"><h3>Patch</h3><span class="mono" style="font-size:12px"><span style="color:var(--ok)">+${added}</span> <span style="color:var(--bad)">−${removed}</span></span><span class="chev">▸</span></summary><div class="diff">${diffHtml}</div>${d.patch_truncated?'<div class="note">Patch truncated for display.</div>':""}</details>
     </div>
