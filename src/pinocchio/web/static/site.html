@@ -1001,10 +1001,11 @@ async function refreshRun(id){
   catch(e){timer=setTimeout(()=>refreshRun(id),4000);}
 }
 function runSummary(d){
-  const lines=[`PINOCCHIO verdict: ${d.verdict||d.status}${d.status==="COMPLETED"?` (${Math.round((d.confidence||0)*100)}% support)`:""}`,
+  const lines=[`PINOCCHIO verdict: ${d.verdict||d.status}${d.status==="COMPLETED"&&!modelFallbacks(d).length?` (${Math.round((d.confidence||0)*100)}% support)`:""}`,
     `Pull request: ${d.url}`, `Title: ${cleanTitle(d.title)}`];
   if(d.tokens)lines.push(`Context: ${fmtN(d.tokens.raw_tokens)} -> ${fmtN(d.tokens.retained_tokens)} tokens (budget ${fmtN(d.tokens.budget)})`);
   if(d.llm&&d.llm.model)lines.push(`Model: ${d.llm.model}`);
+  const fb=modelFallbacks(d); if(fb.length)lines.push(`Warning: the model was not used for ${fb.length} of 4 reviewers; no verdict was made.`);
   if(d.jury.length){lines.push("Jury:");d.jury.forEach(j=>lines.push(`  - ${ROLE[j.role]||j.role}: ${j.verdict_signal} ${Math.round(j.confidence*100)}% - ${j.reasoning_summary}`));}
   lines.push("Verdicts are advisory; the score is not calibrated.");
   return lines.join("\n");
@@ -1021,6 +1022,14 @@ function explainFailure(msg){
     return [{badge:"FAILED",title:"GitHub rate limit reached"},"Wait a few minutes, or set a GitHub token for the server, then try again."];
   return [{badge:"FAILED",title:"The run did not finish"},"Check System status on the dashboard, then press <b>Verify again</b>."];
 }
+// v4: say truthfully who produced each opinion. Never print "model" for a rule-based answer.
+function jurorSource(j,d){
+  if(j.role==="EVIDENCE_GROUNDING") return " · rule-based check";
+  if(j.is_fallback===1||j.is_fallback===true) return ` · <span style="color:var(--warn)">fixed rules, model not used</span>`;
+  if(j.is_fallback===0||j.is_fallback===false) return " · "+esc(j.model_name||(d.llm&&d.llm.model)||"model");
+  return " · source not recorded";  // runs saved before v4
+}
+function modelFallbacks(d){ return d.jury.filter(j=>j.role!=="EVIDENCE_GROUNDING"&&(j.is_fallback===1||j.is_fallback===true)); }
 function renderRun(d, refresh){
   lastRun=d;
   const running=d.status==="RUNNING"||d.status==="PENDING";
@@ -1047,14 +1056,20 @@ function renderRun(d, refresh){
       <div class="note"><b>Technical detail:</b> <span class="mono" style="font-size:12px">${esc(d.error_message||"Unknown error")}</span></div></div>`;
   }else{
     const [h,p]=VERDICT_TEXT[d.verdict]||[d.verdict,""];const pc=Math.round((d.confidence||0)*100);
+    const fb=modelFallbacks(d);
+    const head=fb.length?["No verdict: the model was not used","PINOCCHIO only decides when the model has read the patch."]:[h,p];
+    const bar=fb.length?"":`<div class="conf"><span class="muted" style="font-size:12.5px">Support</span><div class="bar"><i style="width:${pc}%"></i></div><b class="mono">${pc}%</b></div>`;
+    const warn=fb.length?`<div style="margin:0 24px 16px;padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px">
+      <b>The model did not answer for ${fb.length} of 4 reviewers.</b> ${esc([...new Set(fb.map(j=>j.fallback_reason||"unknown reason"))].join("; "))}.
+      Their opinions below come from fixed rules, not from reading the patch. Check that LM Studio is running with the model loaded, then press <b>Verify again</b>.</div>`:"";
     vcard=`<div class="card"><div class="verdict"><div class="vbadge v-${esc(d.verdict)}">${esc(d.verdict)}</div>
-      <div style="flex:1"><h2>${esc(h)}</h2><p>${esc(p)}</p>
-      <div class="conf"><span class="muted" style="font-size:12.5px">Support</span><div class="bar"><i style="width:${pc}%"></i></div><b class="mono">${pc}%</b></div></div></div>
+      <div style="flex:1"><h2>${esc(head[0])}</h2><p>${esc(head[1])}</p>
+      ${bar}</div></div>${warn}
       <div class="note">${esc(d.explanation||"")} Verdicts are advisory and the score is not calibrated. In our 300-patch study, where the jury saw only the diff, it ranked a correct patch above an overfitting one about two times in three (AUC 0.64).</div></div>`;
   }
   const counts={SUPPORT:0,OPPOSE:0,UNCERTAIN:0}; d.jury.forEach(j=>{if(j.verdict_signal in counts)counts[j.verdict_signal]++;});
   const jury=d.jury.length?`<div class="jury">${d.jury.map(j=>`<div class="juror ${esc(j.verdict_signal)}"><div class="top"><span class="role">${esc(ROLE[j.role]||j.role)}</span><div class="spacer"></div>${signalPill(j.verdict_signal)}<span class="mono faint" style="font-size:12px">${Math.round(j.confidence*100)}%</span></div>
-      <div class="why">${esc(j.reasoning_summary)}</div><div class="src">${esc(ROLE_Q[j.role]||"")}${j.role==="EVIDENCE_GROUNDING"?" · rule-based check":" · "+esc((d.llm&&d.llm.model)||"model")}</div></div>`).join("")}</div>`
+      <div class="why">${esc(j.reasoning_summary)}</div><div class="src">${esc(ROLE_Q[j.role]||"")}${jurorSource(j,d)}</div></div>`).join("")}</div>`
     : `<div class="muted">${running?"Opinions appear here when the jury finishes.":"No opinions recorded."}</div>`;
 
   const t=d.tokens; const tb=t?`<div class="card-b"><div style="display:flex;align-items:baseline;gap:8px"><span class="big">${fmtN(t.retained_tokens)}</span><span class="muted">/ ${fmtN(t.budget)} tokens used</span></div>

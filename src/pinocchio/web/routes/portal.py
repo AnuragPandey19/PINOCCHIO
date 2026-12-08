@@ -246,7 +246,8 @@ def assessment_detail(
         a = dict(conn.execute("SELECT * FROM assessments WHERE id = ?", (assessment_id,)).fetchone())
         trace = conn.execute("SELECT * FROM execution_traces WHERE assessment_id = ?", (assessment_id,)).fetchone()
         jury = [dict(r) for r in conn.execute(
-            "SELECT role, verdict_signal, confidence, reasoning_summary FROM jury_opinions WHERE assessment_id = ? ORDER BY id",
+            "SELECT role, verdict_signal, confidence, reasoning_summary, is_fallback, model_name, fallback_reason "
+            "FROM jury_opinions WHERE assessment_id = ? ORDER BY id",
             (assessment_id,))]
         tm = conn.execute("SELECT * FROM token_metrics WHERE assessment_id = ?", (assessment_id,)).fetchone()
         files = [dict(r) for r in conn.execute(

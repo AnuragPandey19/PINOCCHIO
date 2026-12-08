@@ -154,8 +154,12 @@ public class MatrixUtilsTest {
     assert exec_res.status_code == 200
     completed_asm = exec_res.json()
     assert completed_asm["status"].lower() == "completed"
-    assert completed_asm["verdict"] in ["ACCEPT", "REJECT", "ABSTAIN"]
-    assert completed_asm["confidence"] > 0.0
+    # v4: this test runs with no model configured. The four reviewers then fall back to fixed
+    # rules, and a verdict built on rules is not a judgement of the patch: ABSTAIN, no score.
+    assert completed_asm["verdict"] == "ABSTAIN"
+    assert completed_asm["confidence"] == 0.0
+    assert "model was not used for 4 of 4 reviewers" in completed_asm["explanation"]
+    assert "no model configured" in completed_asm["explanation"]
 
     print("\n[E2E] 7. Inspecting 8-Stage Execution Trace...")
     trace_res = e2e_client.get(f"/api/execution/{assessment_id}/trace")

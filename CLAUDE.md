@@ -25,7 +25,7 @@
 - **Clear `PYTHONPATH` first** (`$env:PYTHONPATH = ''`). Some terminals still point it at v3, and then v3's code
   gets loaded instead of v4's. Check with: `.venv\Scripts\python.exe -c "import pinocchio; print(pinocchio.__file__)"`
 - App: double-click `start_pinocchio.bat` (LM Studio first). Rules-only mode: `set PINOCCHIO_LLM_PROVIDER=off` before starting.
-- Known: tests write temporary folders into `data\repositories`. Leave them (to be fixed in Phase 2).
+- Tests never write into the real `data\` folder: `tests/conftest.py` points `PINOCCHIO_DATA_DIR` at a temp folder.
 
 ## Layout
 - `src/pinocchio/` is the product: `web/` (FastAPI + site.html), `core/` (pipeline, storage, decision), `ingest/` (GitHub, AST,
@@ -35,9 +35,9 @@
 - `docs/MOVE_MAP.md` says where every v3 file went.
 
 ## Baselines (8 Dec 2026)
-- Tests: 950 passed, 3 skipped, 1 deselected (the extra skip is the T8 key file, deliberately absent).
+- Tests after Phase 2.1: 957 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
-  - rules-only gives ACCEPT 1.00 (42,248 -> 1,469 tokens, 3 protected)
+  - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers" (42,248 -> 1,469 tokens, 3 protected)
   - model gives ACCEPT 0.80 (4 support, grounding uncertain)
 - Details: `..\_v4_baseline\`.
 
@@ -49,16 +49,18 @@
 
 ## Status
 - Phase 0 (audit) is done. Phase 1 (restructure, zero behaviour change) is done and verified.
-- Phase 2 (fix the known gaps) is next, pending approval.
+- Phase 2 (fix the known gaps) approved, in progress. Done: 2.1 data folder + test hygiene (commit e1aea7d);
+  2.2 visible fallback: no model -> ABSTAIN with the reason, opinions store is_fallback/model_name/fallback_reason.
 
 ## Known bugs carried over from v3 (Phase 2 fixes)
-- No model reachable -> rule-based jurors give a confident ACCEPT and the site labels them "model". The fallback flag is
-  not even stored (the jury_opinions table has no column for it).
+- (fixed in 2.2) No model -> rule-based ACCEPT labelled "model". Also fixed: missing `import re` crashed every run without a repository.
+- If the combined model call fails, each of the 4 jurors retries the model on its own (up to 5 calls; with a 600 s timeout a
+  hung server can stall a run for ~50 min). Not yet fixed.
 - Relevance is constant in the live path (`relevance_raw = c.score or 0.8`), so only chunk size drives the knapsack.
 - The token budget uses a characters/4 estimate (`estimate_tokens`), not a real tokenizer.
 - Test detection is a substring check (`"test" in fn.name`), so `get_latest` counts as a test. When no changed function matches,
   diff_gold falls back to "first function in the file".
 - The site advertises Rule A's 68% but decides with the 0.40/0.70 support-share rule. The "confidence" shown is a vote share.
 - One oversized protected chunk fails the whole run (LANG-1845: 78,204 tokens against a 1,500 budget) with no suggestion.
-- Every verify stores a new repository copy. Tests write into the real data folder.
+- Every verify stores a new repository copy.
 - The app reports version "v8.2". ruff and mypy have never been run, so CI runs tests only.

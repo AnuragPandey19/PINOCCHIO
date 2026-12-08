@@ -59,6 +59,7 @@ class BaseJuryAgent:
         """Evaluate the patch from this agent's specialized perspective."""
         pool = evidence_pool or {}
         start_time = time.perf_counter()
+        fallback_reason = "no model configured"
 
         if self.llm_callable is not None:
             try:
@@ -97,6 +98,7 @@ class BaseJuryAgent:
                     raise RuntimeError(
                         f"LIVE_LLM evaluation failed in {self.role.value}: {exc}"
                     ) from exc
+                fallback_reason = f"model call failed: {type(exc).__name__}: {str(exc)[:200]}"
 
         # Deterministic fallback execution
         latency = (time.perf_counter() - start_time) * 1000.0
@@ -116,6 +118,7 @@ class BaseJuryAgent:
             assumptions=fallback_opinion.assumptions,
             reasoning_summary=fallback_opinion.reason_summary,
             is_fallback=True,
+            fallback_reason=fallback_reason,
             tokens_used=0,
             latency_ms=round(latency, 2),
             model_name="deterministic_rule_engine",
@@ -842,6 +845,7 @@ class EvidenceGroundingAgent(BaseJuryAgent):
                     assumptions=op.assumptions,
                     reasoning_summary=op.reasoning_summary,
                     is_fallback=op.is_fallback,
+                    fallback_reason=op.fallback_reason,
                     tokens_used=op.tokens_used,
                     latency_ms=op.latency_ms,
                     model_name=op.model_name,

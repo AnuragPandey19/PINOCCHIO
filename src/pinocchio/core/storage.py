@@ -176,6 +176,13 @@ class StorageEngine:
             if "ci_status" not in cols:
                 conn.execute("ALTER TABLE assessments ADD COLUMN ci_status TEXT NOT NULL DEFAULT 'UNKNOWN'")
 
+            # v4 migration: who answered for each juror. Runs saved before v4 keep NULL in these
+            # columns, which means "not recorded" - never guessed.
+            jcols = {row[1] for row in conn.execute("PRAGMA table_info(jury_opinions)")}
+            for name, sql_type in (("is_fallback", "INTEGER"), ("model_name", "TEXT"), ("fallback_reason", "TEXT")):
+                if name not in jcols:
+                    conn.execute(f"ALTER TABLE jury_opinions ADD COLUMN {name} {sql_type}")
+
     # -------------------------------------------------------------------------
     # Project Operations
     # -------------------------------------------------------------------------
@@ -539,9 +546,10 @@ class StorageEngine:
                     """
                     INSERT INTO jury_opinions (
                         assessment_id, role, verdict_signal, confidence,
-                        reasoning_summary, claims_json, evidence_refs_json
+                        reasoning_summary, claims_json, evidence_refs_json,
+                        is_fallback, model_name, fallback_reason
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         assessment_id,
@@ -551,6 +559,9 @@ class StorageEngine:
                         op.get("reasoning_summary", ""),
                         json.dumps(op.get("claims", [])),
                         json.dumps(op.get("evidence_refs", [])),
+                        int(bool(op.get("is_fallback", False))),
+                        op.get("model_name", ""),
+                        op.get("fallback_reason", ""),
                     ),
                 )
 

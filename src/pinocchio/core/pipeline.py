@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import logging
+import re
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -472,6 +473,7 @@ class AssessmentExecutionService:
                         "evidence_refs": list(opinion.evidence_refs),
                         "is_fallback": bool(getattr(opinion, "is_fallback", False)),
                         "model_name": str(getattr(opinion, "model_name", "")),
+                        "fallback_reason": str(getattr(opinion, "fallback_reason", "")),
                         "tokens_used": int(getattr(opinion, "tokens_used", 0) or 0),
                     }
                 )
@@ -526,6 +528,25 @@ class AssessmentExecutionService:
                 f"Jury consensus: {consensus_signal} (mean confidence: {mean_conf:.2f})."
             )
 
+            # v4: a verdict needs the model. The four reviewers are model jurors; if any of them
+            # fell back to fixed rules (no model configured, or the call failed), their "opinion"
+            # is not a judgement of this patch, so PINOCCHIO does not decide. The rule-based
+            # opinions stay stored and visible, labelled as such. (Evidence grounding is a
+            # rule-based check by design and is not counted here.)
+            model_jurors = [o for o in jury_report.opinions if o.role != JuryRole.EVIDENCE_GROUNDING]
+            fell_back = [o for o in model_jurors if getattr(o, "is_fallback", False)]
+            policy_verdict = final_verdict
+            if fell_back:
+                reasons = sorted({getattr(o, "fallback_reason", "") or "unknown reason" for o in fell_back})
+                final_verdict = PatchVerdict.ABSTAIN.value
+                confidence = 0.0
+                explanation = (
+                    f"No verdict: the model was not used for {len(fell_back)} of {len(model_jurors)} "
+                    f"reviewers ({'; '.join(reasons)}). Their opinions below come from fixed rules, "
+                    f"not from reading the patch, so they were not used to decide."
+                )
+                log_event("SelectiveDecision", f"Model not used for {len(fell_back)} reviewer(s): ABSTAIN. {'; '.join(reasons)}")
+
             log_event("SelectiveDecision", f"Final Policy Verdict: {final_verdict} (Confidence: {confidence})")
 
             s7_record = {
@@ -537,6 +558,8 @@ class AssessmentExecutionService:
                 "metrics": {
                     "structural_override": decision.structural_trigger_fired,
                     "p_correct_source": "jury_support_vote_share (UNCALIBRATED)",
+                    "model_jurors_fell_back": len(fell_back),
+                    "verdict_before_fallback_rule": policy_verdict,
                 },
             }
             update_stage(s7_record)

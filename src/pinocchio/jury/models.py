@@ -109,6 +109,8 @@ class JuryOpinion:
     assumptions: list[str] = field(default_factory=list)
     reasoning_summary: str = ""
     is_fallback: bool = False
+    # v4: why the model was not used for this opinion ("no model configured", the error). Empty when it was.
+    fallback_reason: str = ""
     tokens_used: int = 0
     latency_ms: float = 0.0
     model_name: str = ""
@@ -133,6 +135,7 @@ class JuryOpinion:
             "assumptions": list(self.assumptions),
             "reasoning_summary": self.reasoning_summary,
             "is_fallback": self.is_fallback,
+            "fallback_reason": self.fallback_reason,
             "tokens_used": self.tokens_used,
             "latency_ms": self.latency_ms,
             "model_name": self.model_name,
