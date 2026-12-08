@@ -17,8 +17,8 @@ if not exist "%PY%" (
   exit /b 1
 )
 
-rem --- settings for the local model (these override PINOCCHIO\.env) ---
-set "PYTHONPATH=%~dp0PINOCCHIO\src;%~dp0TokenOptimizer_Developer_Edition\src"
+rem --- settings for the local model (these override .env) ---
+set "PYTHONPATH=%~dp0src"
 set "PINOCCHIO_LLM_BASE_URL=http://127.0.0.1:1234/v1"
 set "PINOCCHIO_LLM_MAX_TOKENS=1024"
 
@@ -39,7 +39,7 @@ if not %errorlevel%==0 (
 )
 
 echo Starting the PINOCCHIO backend in a new window...
-start "PINOCCHIO backend - close this window to stop" cmd /k ""%PY%" -m uvicorn pinocchio.api.app:app --host 127.0.0.1 --port 8000"
+start "PINOCCHIO backend - close this window to stop" cmd /k ""%PY%" -m uvicorn pinocchio.web.app:app --host 127.0.0.1 --port 8000"
 
 rem --- wait up to 60 seconds for the server to come up ---
 set /a tries=0

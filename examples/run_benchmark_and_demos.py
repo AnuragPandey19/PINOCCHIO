@@ -22,12 +22,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
-DEV_SRC = ROOT / "TokenOptimizer_Developer_Edition" / "src"
+DEV_SRC = ROOT / "src"
 if str(DEV_SRC) not in sys.path:
     sys.path.insert(0, str(DEV_SRC))
 
-from token_optimizer import OptimizerConfiguration, TokenOptimizer
-from token_optimizer.algorithms.scoring_and_knapsack import (
+from pinocchio.retrieve.evidence import OptimizerConfiguration
+from pinocchio_research.token_optimizer.optimizer import TokenOptimizer
+from pinocchio.budget.scoring_and_knapsack import (
     OptimizationPolicy,
     SCORE_QUANTIZATION_SCALE,
     ScoredChunk,
@@ -36,11 +37,8 @@ from token_optimizer.algorithms.scoring_and_knapsack import (
     solve_greedy_density_knapsack,
     solve_knapsack_with_protected_set,
 )
-from token_optimizer.algorithms.syntax_aware_compressor import (
-    SyntaxAwareCompressor,
-    syntax_aware_compress_evaluated,
-)
-from token_optimizer.utils.tokenizer import count_tokens
+from pinocchio.budget.compressor import SyntaxAwareCompressor, syntax_aware_compress_evaluated
+from pinocchio.budget.tokenizer import count_tokens
 
 
 class _PassthroughScoringEngine(TokenScoringEngine):

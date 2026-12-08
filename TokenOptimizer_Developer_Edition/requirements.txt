@@ -1,7 +1,0 @@
-# Minimal standalone installation requires NO mandatory dependencies.
-# Core operates on Python standard library (ast, math, dataclasses, enum, re).
-#
-# Optional extras can be installed via:
-#   pip install -e ".[treesitter]"  # Non-Python AST parsing
-#   pip install -e ".[tokenizer]"   # Fast BPE tokenizer
-#   pip install -e ".[full]"        # All optional capabilities

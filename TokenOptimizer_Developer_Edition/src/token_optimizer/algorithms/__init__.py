@@ -1,2 +1,0 @@
-"""PINOCCHIO Token Optimizer algorithms."""
-

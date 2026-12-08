@@ -1,113 +1,60 @@
-﻿# PINOCCHIO v2.4 — Windows Setup Script (PowerShell 5.1+ compatible)
+# PINOCCHIO v4 - one-time setup on Windows (PowerShell 5.1+).
+#   .\scripts\setup_windows.ps1          app only
+#   .\scripts\setup_windows.ps1 -Dev     app + tests + research tools
 param(
-    [switch]$RebuildFrontend,
+    [switch]$Dev,
     [string]$PythonExe = ""
 )
-
 $ErrorActionPreference = "Stop"
 
-function Invoke-CheckedCommand {
-    param(
-        [Parameter(Mandatory = $true)][string]$Label,
-        [Parameter(Mandatory = $true)][scriptblock]$Command
-    )
+function Invoke-Checked([string]$Label, [scriptblock]$Command) {
     $global:LASTEXITCODE = 0
     & $Command
-    $code = $LASTEXITCODE
-    if ($null -ne $code -and $code -ne 0) {
-        Write-Host "ERROR: '$Label' failed with exit code $code." -ForegroundColor Red
-        exit $code
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "ERROR: '$Label' failed with exit code $LASTEXITCODE." -ForegroundColor Red
+        exit $LASTEXITCODE
     }
 }
 
-$ReleaseRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$VenvDir = Join-Path $ReleaseRoot ".venv"
-$VenvPython = Join-Path $VenvDir "Scripts\python.exe"
+$Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$VenvPython = Join-Path $Root ".venv\Scripts\python.exe"
+Write-Host "=== PINOCCHIO v4 setup ===" -ForegroundColor Cyan
 
-Write-Host "=== PINOCCHIO v2.4 Windows Setup ===" -ForegroundColor Cyan
-Write-Host "Release root: $ReleaseRoot"
-
-# 1. Detect Python (prefer explicit -PythonExe, then py -3.11, then python)
-$PyLauncherArgs = @()
-if ($PythonExe -ne "") {
-    $PyBase = $PythonExe
-} elseif (Get-Command py -ErrorAction SilentlyContinue) {
-    $prevEap = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    $global:LASTEXITCODE = 0
-    $Py311Check = & py -3.11 -c "import sys; print(sys.executable)" 2>$null
-    $py311Exit = $LASTEXITCODE
-    $ErrorActionPreference = $prevEap
-    if ($py311Exit -eq 0 -and $Py311Check) {
-        $PyBase = "py"
-        $PyLauncherArgs = @("-3.11")
-    } else {
-        $PyBase = "python"
+# 1. Find Python 3.12 or 3.11
+if ($PythonExe -ne "") { $Py = @($PythonExe) }
+elseif (Get-Command py -ErrorAction SilentlyContinue) {
+    $Py = $null
+    $ErrorActionPreference = "Continue"     # probing: a missing version is not an error
+    foreach ($v in "-3.12", "-3.11") {
+        $global:LASTEXITCODE = 0
+        & py $v -c "import sys" 2>$null
+        if ($LASTEXITCODE -eq 0) { $Py = @("py", $v); break }
     }
-} else {
-    $PyBase = "python"
-}
+    $ErrorActionPreference = "Stop"
+    if (-not $Py) { $Py = @("python") }
+} else { $Py = @("python") }
+$PyArgs = @(); if ($Py.Count -gt 1) { $PyArgs = $Py[1..($Py.Count - 1)] }
+$ok = & $Py[0] @PyArgs -c "import sys; print(int(sys.version_info >= (3, 11)))"
+if ($ok -ne "1") { Write-Host "ERROR: Python 3.11 or newer is required." -ForegroundColor Red; exit 1 }
 
-if (-not (Get-Command $PyBase -ErrorAction SilentlyContinue)) {
-    Write-Host "ERROR: Python 3.11+ was not found in PATH." -ForegroundColor Red
-    exit 1
-}
-
-$PyVer = ""
-Invoke-CheckedCommand -Label "$PyBase version check" -Command {
-    $script:PyVer = & $PyBase @PyLauncherArgs -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}')"
-}
-Write-Host "Detected Python: $PyVer"
-
-$PyOk = "0"
-Invoke-CheckedCommand -Label "$PyBase >= 3.11 check" -Command {
-    $script:PyOk = & $PyBase @PyLauncherArgs -c "import sys; print(int(sys.version_info >= (3, 11)))"
-}
-if ($PyOk.Trim() -ne "1") {
-    Write-Host "ERROR: Python 3.11 or newer is required (detected $PyVer)." -ForegroundColor Red
-    exit 1
-}
-
-# 2. (No Node.js needed: the website is one HTML file served by the backend.)
-
-# 3. Create virtual environment if missing (never overwrites existing .venv)
+# 2. Virtual environment (an existing one is kept)
 if (-not (Test-Path $VenvPython)) {
-    Write-Host "Creating virtual environment at $VenvDir ..."
-    Invoke-CheckedCommand -Label "python -m venv" -Command { & $PyBase @PyLauncherArgs -m venv $VenvDir }
-} else {
-    Write-Host "Using existing virtual environment at $VenvDir"
+    Write-Host "Creating .venv ..."
+    Invoke-Checked "python -m venv" { & $Py[0] @PyArgs -m venv (Join-Path $Root ".venv") }
 }
 
-# 4. Install Python dependencies and local editable packages
-Write-Host "Installing verified Python runtime dependencies..."
-Invoke-CheckedCommand -Label "pip install --upgrade pip" -Command {
-    & $VenvPython -m pip install --upgrade pip
-}
-Invoke-CheckedCommand -Label "pip install -r requirements-runtime.txt" -Command {
-    & $VenvPython -m pip install -r (Join-Path $ReleaseRoot "requirements-runtime.txt")
-}
-Invoke-CheckedCommand -Label "pip install -e TokenOptimizer_Developer_Edition" -Command {
-    & $VenvPython -m pip install --no-deps -e (Join-Path $ReleaseRoot "TokenOptimizer_Developer_Edition")
-}
-Invoke-CheckedCommand -Label "pip install -e PINOCCHIO" -Command {
-    & $VenvPython -m pip install --no-deps -e (Join-Path $ReleaseRoot "PINOCCHIO")
-}
+# 3. Install PINOCCHIO (editable, so code changes apply without reinstalling)
+Invoke-Checked "pip upgrade" { & $VenvPython -m pip install --upgrade pip }
+$target = if ($Dev) { "$Root[dev,research]" } else { "$Root" }
+Write-Host "Installing $target ..."
+Invoke-Checked "pip install" { & $VenvPython -m pip install -e $target }
 
-# 6. Ensure runtime data directory & initialize SQLite database safely
-$DataDir = Join-Path $ReleaseRoot "PINOCCHIO\data"
-if (-not (Test-Path $DataDir)) {
-    New-Item -ItemType Directory -Path $DataDir | Out-Null
-}
-$DbPath = Join-Path $DataDir "pinocchio_app.db"
-if (Test-Path $DbPath) {
-    Write-Host "Existing SQLite database found at $DbPath (preserving existing user data)." -ForegroundColor Yellow
-}
-Write-Host "Initializing SQLite schema..."
-$PinocchioSrc = Join-Path $ReleaseRoot "PINOCCHIO\src"
-Invoke-CheckedCommand -Label "SQLite StorageEngine.initialize()" -Command {
-    & $VenvPython -c "import sys; sys.path.insert(0, r'$PinocchioSrc'); from pinocchio.storage.database import StorageEngine; StorageEngine.get_instance().initialize(); print('SQLite initialized at:', StorageEngine.get_instance().db_path)"
+# 4. Create the app database if it does not exist (existing data is kept)
+Invoke-Checked "database init" {
+    & $VenvPython -c "from pinocchio.core.storage import StorageEngine; s = StorageEngine.get_instance(); s.initialize(); print('Database:', s.db_path)"
 }
 
 Write-Host ""
-Write-Host "Setup complete! Start the offline-ready server with:" -ForegroundColor Green
-Write-Host "  .\scripts\run_backend.ps1"
+Write-Host "Setup complete." -ForegroundColor Green
+Write-Host "  Start the app:   double-click start_pinocchio.bat"
+if ($Dev) { Write-Host "  Run the tests:   .\scripts\run_tests.ps1" }

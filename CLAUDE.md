@@ -1,0 +1,64 @@
+# PINOCCHIO v4: notes for Claude Code
+
+## Who and how
+- Owner: Anurag Pandey, final-year B.Tech CSE (AI/ML), UPES. This is his major project, rebuilt as a real product.
+- Explain in plain language with small examples. Be direct, push back when something is wrong or not worth it. English.
+- Watch for scope creep: build only what was agreed.
+- Planning and code review happen in a separate claude.ai chat. You (Claude Code) mostly **run things on Windows**:
+  setup, tests, git, scripts. Do exactly what the prompt asks. If something unexpected happens, stop and report.
+- After each finished piece of work, report in four parts: **What you did / Why / Problems found / What I need to do next.**
+
+## Hard rules
+- **Never read, print, copy or log `.env`.** It holds keys. Use `.env.example` for variable names.
+- **Never commit secrets:** `.env`, `data/` (the app database holds password hashes), `*.db`, `keys/`. Run `git status` before every commit.
+- **No `Co-Authored-By` or any Claude attribution lines in commits or PRs.**
+- **Ask before deleting anything.** Prefer moving old files to `..\_old_versions\`.
+- **Never invent results.** v3 paper numbers are frozen (AUC 0.641 CI 0.581-0.699; Rule A 102/150; Rule B 193/300;
+  pipeline 155/271; 7,791 patches; median 72 s; 867 prompt + 322 output tokens). Any v4 number must be newly measured,
+  labelled "v4", and kept separate.
+- **Only one model request at a time** (LM Studio, Qwen3-14B at http://127.0.0.1:1234/v1, RTX 3050 6 GB). Never in parallel.
+- `..\PINOCCHIO_v3` is **frozen** (git tag `v3.0-final`). Never modify it.
+
+## Running things
+- Setup: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1 -Dev`
+- Tests: `powershell -ExecutionPolicy Bypass -File .\scripts\run_tests.ps1`
+- **Clear `PYTHONPATH` first** (`$env:PYTHONPATH = ''`). Some terminals still point it at v3, and then v3's code
+  gets loaded instead of v4's. Check with: `.venv\Scripts\python.exe -c "import pinocchio; print(pinocchio.__file__)"`
+- App: double-click `start_pinocchio.bat` (LM Studio first). Rules-only mode: `set PINOCCHIO_LLM_PROVIDER=off` before starting.
+- Known: tests write temporary folders into `data\repositories`. Leave them (to be fixed in Phase 2).
+
+## Layout
+- `src/pinocchio/` is the product: `web/` (FastAPI + site.html), `core/` (pipeline, storage, decision), `ingest/` (GitHub, AST,
+  widening), `retrieve/` (BM25, embeddings, FAISS, RRF, rerank), `budget/` (tokens, scoring, knapsack, compression),
+  `jury/` (LLM jury + model clients).
+- `research/` holds the experiments, benchmark, calibration, paper scripts, and research tests. **Product code never imports it.**
+- `docs/MOVE_MAP.md` says where every v3 file went.
+
+## Baselines (8 Dec 2026)
+- Tests: 950 passed, 3 skipped, 1 deselected (the extra skip is the T8 key file, deliberately absent).
+- PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
+  - rules-only gives ACCEPT 1.00 (42,248 -> 1,469 tokens, 3 protected)
+  - model gives ACCEPT 0.80 (4 support, grounding uncertain)
+- Details: `..\_v4_baseline\`.
+
+## Decisions made
+- Wire the real retrieval stack into the one pipeline, so relevance scores are real. Keep simple priorities as the fallback,
+  and **measure** with versus without retrieval (v4 numbers) before keeping it.
+- Remove the escalation (Tier 1->2->3) claim from the product. Tier 1 AUC 0.494 is chance level.
+- Default decision rule: Rule A, with Rule B and the live thresholds (0.40/0.70) selectable by name in one config file.
+
+## Status
+- Phase 0 (audit) is done. Phase 1 (restructure, zero behaviour change) is done and verified.
+- Phase 2 (fix the known gaps) is next, pending approval.
+
+## Known bugs carried over from v3 (Phase 2 fixes)
+- No model reachable -> rule-based jurors give a confident ACCEPT and the site labels them "model". The fallback flag is
+  not even stored (the jury_opinions table has no column for it).
+- Relevance is constant in the live path (`relevance_raw = c.score or 0.8`), so only chunk size drives the knapsack.
+- The token budget uses a characters/4 estimate (`estimate_tokens`), not a real tokenizer.
+- Test detection is a substring check (`"test" in fn.name`), so `get_latest` counts as a test. When no changed function matches,
+  diff_gold falls back to "first function in the file".
+- The site advertises Rule A's 68% but decides with the 0.40/0.70 support-share rule. The "confidence" shown is a vote share.
+- One oversized protected chunk fails the whole run (LANG-1845: 78,204 tokens against a 1,500 budget) with no suggestion.
+- Every verify stores a new repository copy. Tests write into the real data folder.
+- The app reports version "v8.2". ruff and mypy have never been run, so CI runs tests only.

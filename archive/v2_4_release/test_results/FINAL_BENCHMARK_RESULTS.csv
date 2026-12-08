@@ -1,4 +1,0 @@
-scenario,language,original_candidate_chunks,selected_chunks,raw_repo_file_tokens,token_budget,config_c_serialized_retained_tokens,config_d_serialized_retained_tokens,compression_serialized_tokens_saved,serialized_vs_raw_repo_token_delta,config_c_time_ms,config_d_time_ms,solver_algorithm,protected_evidence_retained,fallback_cases
-python_billing_service,python,3,3,129,140,118,66,52,-63,2.12,36.68,unavailable,1,unavailable
-java_account_service,java,2,2,88,120,75,75,0,-13,4.55,1.04,unavailable,1,unavailable
-javascript_order_validator,javascript,2,2,78,110,71,58,13,-20,3.91,0.97,unavailable,1,unavailable

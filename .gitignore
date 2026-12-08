@@ -1,33 +1,34 @@
 # --- secrets: never commit ---
 .env
-**/.env
+.env.*
+!.env.example
 *.pem
 *.key
 credentials*.json
+**/manifests/keys/
 
 # --- local environment and caches ---
 .venv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-node_modules/
+.coverage
+htmlcov/
 *.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
 
-# --- runtime data made by the app on this machine ---
-# app database: holds portal accounts (password hashes) and sessions
+# --- data made by the app on this machine ---
+# data/ holds the app database (password hashes, sessions) and downloaded repositories.
+data/
 *.db
 *.db-wal
 *.db-shm
 *.sqlite3
-# downloaded copies of other people's repositories and raw GitHub fetches
-PINOCCHIO/data/repos/
-PINOCCHIO/data/gateway/
-PINOCCHIO/data/repositories/
-data/cache/
-PINOCCHIO/data/cache/
 *.log
 
 # --- OS / editor clutter ---
@@ -36,5 +37,3 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
-# research key: keep out of git
-docs/research/T8/manifests/keys/
