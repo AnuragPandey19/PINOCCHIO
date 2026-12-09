@@ -479,7 +479,7 @@ const ROLE = {PATCH_INTENT:"Intent",CORRECTNESS:"Correctness",OVERFITTING:"Overf
 const ROLE_Q = {PATCH_INTENT:"Does the change do what the issue asks?",CORRECTNESS:"Is the change consistent and sound?",
   OVERFITTING:"Is it a general fix or tailored to the tests?",EDGE_CASE:"Are nulls, empties and boundaries handled?",
   EVIDENCE_GROUNDING:"Are the jurors' claims backed by the retrieved code?"};
-const VERDICT_TEXT = {ACCEPT:["Looks like a real fix","The jury found the change credible given the code it saw."],
+const VERDICT_TEXT = {ACCEPT:["Looks like a real fix","The jury found the change credible."],
   REJECT:["Likely not a real fix","The jury found signs that the change is wrong or tailored to the tests."],
   ABSTAIN:["Needs a human reviewer","The evidence was not strong enough either way, so PINOCCHIO does not decide."]};
 const BUDGETS = [500,1000,1500,2000];
@@ -573,7 +573,7 @@ function pubShell(active, body){
 function footer(){
   return `<footer class="footer"><div class="wrap">
     <div><a class="logo" href="#/">${LOGO}PINOCCHIO</a>
-      <p class="muted" style="max-width:320px;font-size:13.5px;margin:14px 0 0">Budget-aware verification of AI-generated code patches. A major project of the School of Computer Science, UPES Dehradun.</p></div>
+      <p class="muted" style="max-width:320px;font-size:13.5px;margin:14px 0 0">Budget-aware verification of AI-generated code patches: an advisory research prototype. A major project of the School of Computer Science, UPES Dehradun.</p></div>
     <div><h4>Product</h4><a href="#/how">How it works</a><a href="#/signup">Create an account</a><a href="#/signin">Sign in</a></div>
     <div><h4>Project</h4><a href="#/about">About</a><a href="#/about#team">Team</a><a href="${GITHUB_URL}" target="_blank" rel="noopener">Source code</a><a href="${GITHUB_URL}/tree/main/paper" target="_blank" rel="noopener">Research paper</a></div>
     <div><h4>Contact</h4><a href="#/contact">Send a message</a><a href="mailto:${TEAM_EMAIL}">${TEAM_EMAIL}</a></div>
@@ -589,7 +589,7 @@ function viewHome(){
     <div>
       <span class="kicker"><i></i>Patch verification for AI-written code</span>
       <h1>Catch patches that only <em>pretend</em> to work.</h1>
-      <p class="lead">Some fixes pass every test and still leave the bug in place. PINOCCHIO reads the pull request, gathers the code around it within a token budget, and asks a jury of reviewers whether the fix is real.</p>
+      <p class="lead">Some fixes pass every test and still leave the bug in place. PINOCCHIO asks a jury of narrow model reviewers whether the fix is real, and shows you the related code it found within a token budget. It is advisory: it points you where to look, and a person decides.</p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="${me?"#/verify":"#/signup"}">${me?"Verify a pull request":"Get started free"} →</a>
         <a class="btn btn-ghost btn-lg" href="#/how">See how it works</a>
@@ -613,9 +613,9 @@ function viewHome(){
   </div></section>
 
   <section class="stats-strip wrap">
-    <div><b>300</b><span>labelled patches tested, rules frozen before the run</span></div>
+    <div><b>300</b><span>v3 study: labelled test patches, rules frozen before the run</span></div>
     <div><b>0.64</b><span>v3 study: AUC on the test (95% CI 0.58–0.70), jury saw the diff alone</span></div>
-    <div><b>29×</b><span>less code sent to the model in the live demo run</span></div>
+    <div><b>0.70</b><span>v4 check: AUC on 30 Defects4J patches, jury reads the patch alone (small sample)</span></div>
     <div><b>8</b><span>pipeline stages, each logged to an audit trail</span></div>
   </section>
 
@@ -624,8 +624,8 @@ function viewHome(){
       <p>Paste a link. PINOCCHIO does the fetching, the budgeting and the reviewing, and shows its work at every step.</p></div>
     <div class="steps">
       <div class="card step"><div class="n">01</div><h3>Connect & pick a PR</h3><p>Connect a GitHub repository or paste a pull-request link. The gateway fetches the diff, the linked issue, CI checks and a snapshot of the code at the base commit.</p></div>
-      <div class="card step"><div class="n">02</div><h3>Budget the context</h3><p>The code is split into chunks and scored. A knapsack optimiser keeps the most useful chunks inside the token budget you choose, so a small local model can read it.</p></div>
-      <div class="card step"><div class="n">03</div><h3>The jury decides</h3><p>Four reviewers check intent, correctness, overfitting and edge cases. A fifth, rule-based check tests their claims against the retrieved code. Then a policy decides.</p></div>
+      <div class="card step"><div class="n">02</div><h3>Find the related code</h3><p>The code around the change is split into pieces and ranked. A knapsack optimiser keeps the most useful pieces inside the token budget you choose, for you to read next to the verdict. The change and its tests are always kept.</p></div>
+      <div class="card step"><div class="n">03</div><h3>The jury decides</h3><p>Four model reviewers read the patch and the issue and check intent, correctness, overfitting and edge cases. A rule-based patch check flags claims that name code they never read. Then a fixed rule decides, or declines to.</p></div>
     </div>
     <div class="pipeline">${STAGES.map((s,i)=>`<div class="${i===3||i===5?"hl":""}"><b>${String(i+1).padStart(2,"0")}</b>${esc(STAGE_SHORT[s])}</div>`).join("")}</div>
   </div></section>
@@ -636,7 +636,7 @@ function viewHome(){
       <div class="card feat"><div class="ic">${IC.git}</div><h3>GitHub repositories</h3><p>Connect a repository once, browse its open, closed and merged pull requests, and verify any of them with one click.</p></div>
       <div class="card feat"><div class="ic">${IC.layers}</div><h3>Token-budgeted context</h3><p>Pick 500 to 2,000 tokens. Changed files are always kept; related tests and nearby code fill the rest. Every token is counted.</p></div>
       <div class="card feat"><div class="ic">${IC.scale}</div><h3>A jury that explains itself</h3><p>Each reviewer gives a vote, a confidence and a one-line reason. Disagreement is shown, not hidden.</p></div>
-      <div class="card feat"><div class="ic">${IC.eye}</div><h3>Live progress</h3><p>Watch all eight stages run, with timings, the files sent to the model, the patch diff and a live log.</p></div>
+      <div class="card feat"><div class="ic">${IC.eye}</div><h3>Live progress</h3><p>Watch all eight stages run, with timings, the code found for you, the patch diff and a live log.</p></div>
       <div class="card feat"><div class="ic">${IC.cpu}</div><h3>Your own model</h3><p>Point PINOCCHIO at any OpenAI-compatible server, such as LM Studio on a laptop. No code goes to a third party unless you choose one.</p></div>
       <div class="card feat"><div class="ic">${IC.shield}</div><h3>Private accounts</h3><p>Each user sees only their own runs and repositories. Passwords are stored as salted PBKDF2 hashes; sessions are HttpOnly cookies.</p></div>
     </div>
@@ -680,7 +680,7 @@ function viewAbout(){
         <h2 style="margin-top:0">The problem: overfitting patches</h2>
         <p>Automated program repair and AI coding assistants judge a fix by whether the tests pass. But tests are incomplete. A patch can special-case the exact input a test uses, or silence an error instead of fixing it, and the suite still goes green. These are called <b>overfitting patches</b>, and they are common among machine-generated fixes that pass the tests.</p>
         <h2>Our approach</h2>
-        <p>PINOCCHIO treats verification as a review under a budget. It fetches the pull request and the repository around it, keeps only the code that fits a token budget, and asks several narrow reviewers to judge the patch. A small local model can then do work that would otherwise need a large paid one.</p>
+        <p>PINOCCHIO began as review under a budget: fetch the pull request and the repository around it, keep the code that fits a token budget, and let a small local model judge the patch through several narrow reviewers. The v4 check found that giving the reviewers that code did not make their verdicts better (AUC 0.61 with it, 0.70 with the patch alone, on 30 patches), so the jury now reads the patch and the issue, and the budgeted code is shown to the person reviewing. It is an advisory research prototype: its verdicts help decide where to look; they do not replace review.</p>
         <h2>What we found</h2>
         <p>Before testing, we audited the benchmark and found that a simple formatting lookup could guess labels 96.9% of the time, because correct patches and overfitting patches were stored differently. We normalised the data, matched patches by origin, froze our decision rules, and only then ran the test on 300 patches.</p>
       </div>
@@ -716,7 +716,7 @@ function viewAbout(){
       <div class="card person" style="border-color:var(--accent)"><div class="av" style="background:#312e81">SS</div><b>Sonam Saluja</b><span>Project mentor</span></div>
     </div>
     <div class="two" style="margin-top:28px">
-      <div class="card card-b"><div class="eyebrow">Built with</div><p class="muted" style="margin:8px 0 0">Python, FastAPI and SQLite on the backend; BM25 and dense retrieval, tree-sitter parsing and a knapsack optimiser for context; any OpenAI-compatible model server for the jury; this website is plain HTML, CSS and JavaScript.</p></div>
+      <div class="card card-b"><div class="eyebrow">Built with</div><p class="muted" style="margin:8px 0 0">Python, FastAPI and SQLite on the backend; BM25 keyword ranking (dense retrieval optional), tree-sitter parsing and a knapsack optimiser for the related code; any OpenAI-compatible model server for the jury; this website is plain HTML, CSS and JavaScript.</p></div>
       <div class="card card-b"><div class="eyebrow">Open source</div><p class="muted" style="margin:8px 0 14px">The code, the frozen rules, the test results and the paper are all in one repository.</p>
         <a class="btn btn-ghost btn-sm" href="${GITHUB_URL}" target="_blank" rel="noopener">${IC.git} View on GitHub</a></div>
     </div>
@@ -972,15 +972,15 @@ function bindVerifyForm(p){
 async function viewVerify(){
   main().innerHTML=`
   <div class="page-title"><div><div class="eyebrow">New verification</div><h1>Verify a pull request</h1>
-    <p>Paste a link to a GitHub pull request or commit. PINOCCHIO fetches it, picks the relevant code within your token budget, and runs the jury.</p></div></div>
+    <p>Paste a link to a GitHub pull request or commit. PINOCCHIO fetches it, asks the jury about the patch, and shows you the related code that fits your token budget.</p></div></div>
   <div class="card quick">${verifyForm("v")}</div>
   <div class="steps" style="margin-top:20px">
     <div class="card step"><div class="n">01 · Fetch</div><p style="margin-top:8px">Diff, issue text, CI checks and a snapshot of the repository at the base commit.</p></div>
     <div class="card step"><div class="n">02 · Budget</div><p style="margin-top:8px">Code is split into chunks, scored and packed into the budget. Changed files are always kept.</p></div>
-    <div class="card step"><div class="n">03 · Deliberate</div><p style="margin-top:8px">Four model reviewers plus one evidence check. Expect 1–4 minutes on a laptop GPU.</p></div>
+    <div class="card step"><div class="n">03 · Deliberate</div><p style="margin-top:8px">Four model reviewers plus a rule-based patch check. Expect 1–4 minutes on a laptop GPU.</p></div>
   </div>
   <div class="card" style="margin-top:20px"><div class="card-h"><h3>Choosing a budget</h3></div><div class="card-b muted" style="font-size:13.5px">
-    <b style="color:var(--ink)">1,500 tokens</b> is a good default. Use <b style="color:var(--ink)">500–1,000</b> for a quick check of a one-file change, and <b style="color:var(--ink)">2,000</b> when the fix touches code spread across several files. The cap is 2,000 because the model's context is 8,192 tokens and the patch and instructions need room too. Change the default in <a href="#/settings">Settings</a>.</div></div>`;
+    The budget sets how much related code is gathered for you to read next to the verdict; the jury itself reads the patch and the issue. <b style="color:var(--ink)">1,500 tokens</b> is a good default. Use <b style="color:var(--ink)">500–1,000</b> for a one-file change, and <b style="color:var(--ink)">2,000</b> when the fix touches code spread across several files. The cap of 2,000 comes from the experimental mode in which the jury also reads this code (the model's context is 8,192 tokens). Change the default in <a href="#/settings">Settings</a>.</div></div>`;
   bindVerifyForm("v"); $("vUrl").focus();
 }
 
@@ -1097,7 +1097,7 @@ function evidenceCard(d,running,openEv){
   const ev=d.evidence||[], prot=ev.filter(e=>e.is_protected), picked=ev.filter(e=>!e.is_protected);
   const used=ev.reduce((a,e)=>a+(+e.tokens||0),0);
   const who=d.jury_context==="patch"
-    ?"Found for you to read. The jury read the patch alone, not these pieces."
+    ?"Found for you to read. The jury read the patch and the issue, not these pieces."
     :"The jury read these pieces together with the patch.";
   let body;
   if(!ev.length) body=`<div class="card-b muted">${running?"Evidence appears after the budget step.":"No evidence was kept for this run."}</div>`;
@@ -1266,7 +1266,7 @@ function renderRun(d, refresh){
     vcard=`<div class="card"><div class="verdict"><div class="vbadge v-${esc(d.verdict)}">${esc(d.verdict)}</div>
       <div style="flex:1"><h2>${esc(head[0])}</h2><p>${esc(head[1])}</p>
       ${bar}</div></div>${warn}
-      ${fb.length?"":`<div class="note">${esc(d.explanation||"")}<br><b>${esc(dec.label||"Decision rule")}</b>${dec.recorded===false?" (run saved before v4, when this was the only rule)":""}: ${esc(dec.description||"")} ${esc(dec.measured||"")} Verdicts are advisory; the score is not a calibrated probability.<br>${d.jury_context==="patch"?"The jury read the patch alone. The code listed on this page was found for you, not sent to the jury.":"Experimental: the jury also read the code listed on this page. In the v4 check this did not make verdicts better (AUC 0.61 vs 0.70 with the patch alone)."}</div>`}</div>`;
+      ${fb.length?"":`<div class="note">${esc(d.explanation||"")}<br><b>${esc(dec.label||"Decision rule")}</b>${dec.recorded===false?" (run saved before v4, when this was the only rule)":""}: ${esc(dec.description||"")} ${esc(dec.measured||"")} Verdicts are advisory; the score is not a calibrated probability.<br>${d.jury_context==="patch"?"The jury read the patch and the issue. The code listed on this page was found for you, not sent to the jury.":"Experimental: the jury also read the code listed on this page. In the v4 check this did not make verdicts better (AUC 0.61 vs 0.70 with the patch alone)."}</div>`}</div>`;
   }
   const countsGrounding=(d.decision&&d.decision.kind)==="support_share"; // only the v3 support-share rule counts the rule-based vote
   const counts={SUPPORT:0,OPPOSE:0,UNCERTAIN:0}; d.jury.forEach(j=>{if(j.role==="EVIDENCE_GROUNDING"&&!countsGrounding)return;if(j.verdict_signal in counts)counts[j.verdict_signal]++;});
@@ -1293,7 +1293,7 @@ function renderRun(d, refresh){
   <div class="cols">
     <div class="stack">
       ${vcard}
-      <div class="card"><div class="card-h"><h3>Jury</h3><span class="faint" style="font-size:12.5px">${modelFallbacks(d).length?"answers from fixed rules (the model was not used), shown for reference":"four model reviewers and one evidence check"}</span>
+      <div class="card"><div class="card-h"><h3>Jury</h3><span class="faint" style="font-size:12.5px">${modelFallbacks(d).length?"answers from fixed rules (the model was not used), shown for reference":"four model reviewers and a rule-based patch check"}</span>
         ${d.jury.length&&!modelFallbacks(d).length?`<div class="tally"><span class="pill p-ok">${counts.SUPPORT} support</span><span class="pill p-bad">${counts.OPPOSE} oppose</span><span class="pill p-warn">${counts.UNCERTAIN} unsure</span></div>`:""}</div><div class="card-b">${jury}</div></div>
       ${d.issue_text?`<div class="card"><div class="card-h"><h3>Issue</h3></div><div class="card-b issue">${esc(d.issue_text)}</div></div>`:""}
       <details class="card" id="diffBox" ${openDiff?"open":""}><summary class="card-h"><h3>Patch</h3><span class="mono" style="font-size:12px"><span style="color:var(--ok)">+${added}</span> <span style="color:var(--bad)">−${removed}</span></span><span class="chev">▸</span></summary><div class="diff">${diffHtml}</div>${d.patch_truncated?'<div class="note">Patch truncated for display.</div>':""}</details>
