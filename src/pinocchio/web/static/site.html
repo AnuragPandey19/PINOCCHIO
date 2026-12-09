@@ -333,6 +333,20 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--hover)}
 .files .p{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;direction:rtl;text-align:left}
 .files .n{color:var(--faint);font-family:var(--mono);flex:none}
 details.card>summary{list-style:none;cursor:pointer}
+.ev-group{padding:10px 20px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.ev{border-top:1px solid var(--line2)}
+.ev>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 20px;font-size:12.5px}
+.ev>summary::-webkit-details-marker{display:none}
+.ev>summary:hover{background:var(--hover)}
+.ev .loc{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.ev .sym{color:var(--muted)}
+.ev .n{color:var(--faint);font-family:var(--mono);flex:none;font-size:12px}
+.ev .rel{flex:none;width:54px;height:5px;border-radius:3px;background:var(--line2);overflow:hidden}
+.ev .rel i{display:block;height:100%;background:var(--accent,#6366f1)}
+.ev .cat{flex:none;font-size:10.5px;padding:1px 7px}
+.ev-code{margin:0;padding:12px 20px;font-family:var(--mono);font-size:12px;line-height:1.5;max-height:380px;overflow:auto;background:var(--diff-bg);white-space:pre}
+.ev-cut li{display:flex;gap:10px;align-items:center;padding:7px 20px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--muted)}
+.ev-cut{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
 details.card>summary::-webkit-details-marker{display:none}
 details.card>summary .chev{margin-left:auto;color:var(--faint);transition:.2s}
 details[open].card>summary .chev{transform:rotate(90deg)}
@@ -1025,6 +1039,46 @@ async function viewRepo(id, state){
 
 /* ============================================================ run */
 let lastRun=null;
+/* ============================================================ evidence viewer */
+const EV_CAT={diff_gold:["Changed code","p-run"],test_gold:["Test for the change","p-run"],test_related:["Related test","p-gray"],
+  hop1_core:["Same file or uses the change","p-gray"],hop2_helper:["Other code","p-gray"],test_aux:["Other test","p-gray"]};
+function evLabel(c){const x=EV_CAT[c]||[c,"p-gray"];return `<span class="pill ${x[1]} cat">${esc(x[0])}</span>`;}
+function evLoc(e){return `${esc(e.file_path)}${e.start_line?`:${e.start_line}–${e.end_line}`:""}`;}
+function evRow(e,open){
+  const rel=e.is_protected?"":`<span class="rel" title="Relevance ${(+e.score).toFixed(2)} (0 = unrelated, 1 = most related)"><i style="width:${Math.round(Math.max(0,Math.min(1,+e.score))*100)}%"></i></span>`;
+  return `<details class="ev" data-id="${esc(e.chunk_id)}" ${open?"open":""}><summary>${evLabel(e.category)}<span class="loc" title="${esc(e.file_path)}">${evLoc(e)} ${e.symbol_name&&e.symbol_name!=="unknown"?`<span class="sym">· ${esc(e.symbol_name)}</span>`:""}</span>${rel}<span class="n">${fmtN(e.tokens)} tok</span></summary>
+    <pre class="ev-code">${esc(e.content)}</pre>${e.content_truncated?'<div class="note">Long piece; the first 20,000 characters are shown.</div>':""}</details>`;
+}
+function retrievalLine(r){
+  if(!r)return "";
+  const t=r.seconds!=null?` (${(+r.seconds).toFixed(1)} s)`:"";
+  if(r.mode==="off")return "Related code was not ranked (PINOCCHIO_RETRIEVAL=off).";
+  if(r.mode==="bm25")return `Related code ranked by keyword match${t}.`;
+  const emb=String(r.embeddings||""), rr=String(r.reranker||"");
+  const extra=[emb&&emb!=="not used"?"embeddings":"",rr&&rr!=="not used"?"a re-ranking model":""].filter(Boolean).join(" and ");
+  return `Related code ranked by keyword match${extra?", then "+extra:""}${t}.`+(/fallback/.test(emb+rr)?" A ranking model did not load, so a simpler scorer stood in.":"");
+}
+function evidenceCard(d,running,openEv){
+  const ev=d.evidence||[], prot=ev.filter(e=>e.is_protected), picked=ev.filter(e=>!e.is_protected);
+  const used=ev.reduce((a,e)=>a+(+e.tokens||0),0);
+  const who=d.jury_context==="patch"
+    ?"Found for you to read. The jury read the patch alone, not these pieces."
+    :"The jury read these pieces together with the patch.";
+  let body;
+  if(!ev.length) body=`<div class="card-b muted">${running?"Evidence appears after the budget step.":"No evidence was kept for this run."}</div>`;
+  else body=`${prot.length?`<div class="ev-group">Always kept · the change and its tests</div>${prot.map(e=>evRow(e,openEv.has(e.chunk_id))).join("")}`:""}
+    ${picked.length?`<div class="ev-group">Picked to fill the budget · most related first</div>${picked.map(e=>evRow(e,openEv.has(e.chunk_id))).join("")}`:""}`;
+  const c=d.evidence_cut;
+  const cut=running?"":c===null||c===undefined
+    ?`<div class="note">What the budget left out was not recorded for runs made before v4.</div>`
+    :!c.count?`<div class="note">Nothing was left out: every candidate fit the budget.</div>`
+    :`<div class="ev-group">Left out to fit the budget · ${fmtN(c.count)} pieces, ${fmtN(c.tokens)} tokens</div>
+      <ul class="ev-cut">${c.shown.map(e=>`<li>${evLabel(e.category)}<span class="loc" style="flex:1;min-width:0;font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(e.file_path)}">${evLoc(e)}${e.symbol_name?` · ${esc(e.symbol_name)}`:""}</span><span class="n" title="Relevance">${(+e.score).toFixed(2)}</span><span class="n">${fmtN(e.tokens)} tok</span></li>`).join("")}
+      ${c.count>c.shown.length?`<li class="faint">…and ${fmtN(c.count-c.shown.length)} less related pieces</li>`:""}</ul>`;
+  const notes=[who, d.budget_note?"Budget: "+d.budget_note:"", retrievalLine(d.retrieval)].filter(Boolean);
+  return `<div class="card" id="evCard"><div class="card-h"><h3>Evidence</h3><div class="spacer"></div><span class="faint" style="font-size:12px">${ev.length} pieces · ${fmtN(used)} of ${fmtN(d.token_budget)} tokens</span></div>
+    ${body}${cut}<div class="note">${notes.map(esc).join("<br>")}</div></div>`;
+}
 async function viewRun(id){
   main().innerHTML=`<div class="crumbs"><a href="#/history">History</a> / …</div><div class="card"><div class="card-b"><div class="skel" style="width:50%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div></div>`;
   let d; try{d=await api("/assessments/"+encodeURIComponent(id));}
@@ -1074,6 +1128,7 @@ function modelFallbacks(d){ return d.jury.filter(j=>j.role!=="EVIDENCE_GROUNDING
 function renderRun(d, refresh){
   lastRun=d;
   const running=d.status==="RUNNING"||d.status==="PENDING";
+  const openEv=new Set(refresh?[...document.querySelectorAll("details.ev[open]")].map(x=>x.dataset.id):[]);
   const openDiff=refresh&&document.querySelector("#diffBox")?.open, openLog=refresh&&document.querySelector("#logBox")?.open;
   const done=new Map(d.stages.map(s=>[s.name,s]));
   const order=STAGES.concat(d.stages.map(s=>s.name).filter(n=>!STAGES.includes(n)));
@@ -1125,8 +1180,6 @@ function renderRun(d, refresh){
     : `<div class="card-b muted">${running?"Computed after the knapsack step.":"Not available."}</div>`;
   const L=d.llm||{}; const llm=L.model?`<div class="card-b"><dl class="kv"><dt>Model</dt><dd>${esc(L.model)}</dd><dt>Prompt</dt><dd>${fmtN(L.prompt_tokens)} tok</dd><dt>Output</dt><dd>${fmtN(L.output_tokens)} tok</dd><dt>Thinking</dt><dd>${fmtN(L.thinking_tokens)} tok</dd><dt>Model time</dt><dd>${L.seconds!=null?Number(L.seconds).toFixed(1)+" s":"—"}</dd><dt>Calls</dt><dd>${fmtN(L.calls)}${L.failed_calls?" ("+L.failed_calls+" failed)":""}</dd></dl></div>`
     : `<div class="card-b muted">${running?"Filled in when the jury finishes.":"No model call recorded."}</div>`;
-  const files=d.evidence_files.length?`<ul class="files">${d.evidence_files.map(f=>`<li><span class="p" title="${esc(f.file_path)}">${esc(f.file_path)}</span>${f.protected?'<span class="pill p-run" style="font-size:10.5px;padding:1px 6px">changed</span>':""}<span class="n">${f.chunks}× · ${fmtN(f.tokens)}</span></li>`).join("")}</ul>`
-    : `<div class="card-b muted">${running?"Selected files appear after budgeting.":"No context files."}</div>`;
   const diffLines=(d.patch_diff||"").split("\n");
   const diffHtml=diffLines.map(l=>{const c=l.startsWith("+++")||l.startsWith("---")||l.startsWith("diff ")||l.startsWith("index ")?"f":l.startsWith("@@")?"h":l.startsWith("+")?"a":l.startsWith("-")?"d":"";return `<div class="${c}">${esc(l)||" "}</div>`;}).join("");
   const added=diffLines.filter(l=>l.startsWith("+")&&!l.startsWith("+++")).length, removed=diffLines.filter(l=>l.startsWith("-")&&!l.startsWith("---")).length;
@@ -1144,12 +1197,12 @@ function renderRun(d, refresh){
         ${d.jury.length&&!modelFallbacks(d).length?`<div class="tally"><span class="pill p-ok">${counts.SUPPORT} support</span><span class="pill p-bad">${counts.OPPOSE} oppose</span><span class="pill p-warn">${counts.UNCERTAIN} unsure</span></div>`:""}</div><div class="card-b">${jury}</div></div>
       ${d.issue_text?`<div class="card"><div class="card-h"><h3>Issue</h3></div><div class="card-b issue">${esc(d.issue_text)}</div></div>`:""}
       <details class="card" id="diffBox" ${openDiff?"open":""}><summary class="card-h"><h3>Patch</h3><span class="mono" style="font-size:12px"><span style="color:var(--ok)">+${added}</span> <span style="color:var(--bad)">−${removed}</span></span><span class="chev">▸</span></summary><div class="diff">${diffHtml}</div>${d.patch_truncated?'<div class="note">Patch truncated for display.</div>':""}</details>
+      ${evidenceCard(d,running,openEv)}
     </div>
     <div class="stack">
       <div class="card"><div class="card-h"><h3>Pipeline</h3><div class="spacer"></div><span class="faint mono" style="font-size:12px">${d.stages.filter(s=>s.status==="COMPLETED").length}/${order.length}</span></div><ul class="stepper">${stepper}</ul></div>
       <div class="card"><div class="card-h"><h3>Token budget</h3></div>${tb}</div>
       <div class="card"><div class="card-h"><h3>Model usage</h3></div>${llm}</div>
-      <div class="card"><div class="card-h"><h3>Context sent to the jury</h3><div class="spacer"></div><span class="faint" style="font-size:12px">${d.evidence_files.length} files</span></div>${files}</div>
       <details class="card" id="logBox" ${openLog?"open":""}><summary class="card-h"><h3>Live log</h3><span class="chev">▸</span></summary><pre class="logs">${esc((d.logs||[]).join("\n"))||"Waiting for the first event…"}</pre></details>
     </div>
   </div>`;

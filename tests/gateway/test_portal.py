@@ -155,6 +155,31 @@ class TestVerify:
         assert client.get(f"/api/portal/assessments/{asm_id}").status_code == 404
         assert client.get("/api/portal/assessments").json() == []
 
+    def test_run_page_shows_the_evidence(self, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+        """v4 evidence viewer: each kept piece with its code, what the budget left out, how it was ranked."""
+        fake = shop_pull_request()
+        add_tarball(fake, MERGE_BASE, {"toy/billing.py": BILLING_BEFORE.encode(), "README.md": b"shop\n"})
+        monkeypatch.setattr(gateway_route, "make_client", fake.client)
+        monkeypatch.setattr(services, "build_model", lambda provider=None: _fake_model())
+        monkeypatch.setattr(services, "resolve_provider", lambda explicit=None: "custom")
+        _signup(client)
+        asm_id = client.post("/api/portal/verify", json={"url": PR, "token_budget": 1000}).json()["id"]
+        d = client.get(f"/api/portal/assessments/{asm_id}").json()
+        assert d["status"] == "COMPLETED", d.get("error_message")
+        ev = d["evidence"]
+        assert ev, "the kept evidence is listed"
+        assert {"chunk_id", "file_path", "start_line", "end_line", "category", "score", "tokens",
+                "content", "is_protected"} <= set(ev[0])
+        protected = [e["is_protected"] for e in ev]
+        assert protected == sorted(protected, reverse=True), "the change and its tests come first"
+        assert any(e["file_path"].endswith("billing.py") and e["is_protected"] and e["content"] for e in ev)
+        cut = d["evidence_cut"]
+        assert set(cut) == {"count", "tokens", "shown"} and len(cut["shown"]) <= min(cut["count"], 30)
+        kept = {(e["file_path"], e["start_line"]) for e in ev}
+        assert not kept & {(x["file_path"], x["start_line"]) for x in cut["shown"]}, "nothing is both kept and cut"
+        assert d["retrieval"]["mode"] == "bm25"  # set for the whole test suite in conftest
+        assert isinstance(d["budget_note"], str)
+
     def test_budget_is_capped_for_the_model_context(self, client: TestClient) -> None:
         _signup(client)
         assert client.post("/api/portal/verify", json={"url": PR, "token_budget": 4000}).status_code == 422

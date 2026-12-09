@@ -118,6 +118,34 @@ def build_jury_llm() -> tuple[JuryLLM | None, dict[str, Any]]:
     }
 
 
+CUT_SHOWN = 30
+"""How many left-out pieces a run records by name (highest relevance first); the rest are counted."""
+
+
+def describe_cut(scored: List[ScoredChunk], retained: List[ScoredChunk], chunks: List[Any]) -> dict[str, Any]:
+    """What the budget left out, so the run page can say it: counts, tokens, the top pieces by name.
+
+    Example: 288 candidates, 12 kept -> {"count": 276, "tokens": 41_230, "shown": [...30 items...]}.
+    No code is stored for these, only where they are and how they scored.
+    """
+    kept = {c.chunk_id for c in retained}
+    left = sorted((c for c in scored if c.chunk_id not in kept), key=lambda c: (-c.score, c.tokens))
+    by_id = {c.chunk_id: c for c in chunks}
+    shown = []
+    for c in left[:CUT_SHOWN]:
+        src = by_id.get(c.chunk_id)
+        shown.append({
+            "file_path": getattr(src, "file_path", None) or getattr(c, "file_path", None) or "unknown",
+            "symbol_name": getattr(src, "symbol_name", "") or "",
+            "start_line": getattr(src, "start_line", 0),
+            "end_line": getattr(src, "end_line", 0),
+            "category": c.category,
+            "score": round(float(c.score), 4),
+            "tokens": c.tokens,
+        })
+    return {"count": len(left), "tokens": sum(c.tokens for c in left), "shown": shown}
+
+
 class AssessmentExecutionService:
     """Executes PINOCCHIO assessments in background worker tasks."""
 
@@ -356,6 +384,7 @@ class AssessmentExecutionService:
                 log_event("TokenOptimization", budget_note)
 
             retained_tokens = sum(c.tokens for c in retained_scored)
+            cut = describe_cut(scored, retained_scored, extracted_chunks)
             total_candidate_tokens = sum(c.tokens for c in scored) or 1
             reduction_pct = round(max(0.0, (1.0 - (retained_tokens / total_candidate_tokens))) * 100, 1)
 
@@ -381,6 +410,7 @@ class AssessmentExecutionService:
                     "search_space_nc": opt_meta.search_space_nc if opt_meta else None,
                     "tokenizer": tokenizer_status()["mode"],
                     "budget_note": budget_note,
+                    "cut": cut,
                 },
             }
             update_stage(s4_record)

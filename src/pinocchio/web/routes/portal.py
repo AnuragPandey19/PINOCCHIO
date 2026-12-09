@@ -232,6 +232,18 @@ def my_assessments(user: dict[str, Any] = Depends(current_user), storage: Storag
     return [dict(r) for r in rows]
 
 
+EVIDENCE_CHARS = 20_000
+"""Code shown per evidence piece; longer pieces are cut for display (the full text stays stored)."""
+
+
+def _evidence_row(row: dict[str, Any]) -> dict[str, Any]:
+    content = row.get("content") or ""
+    row["is_protected"] = bool(row.get("is_protected"))
+    row["content"] = content[:EVIDENCE_CHARS]
+    row["content_truncated"] = len(content) > EVIDENCE_CHARS
+    return row
+
+
 @router.get("/assessments/{assessment_id}")
 def assessment_detail(
     assessment_id: str,
@@ -255,13 +267,27 @@ def assessment_detail(
             "SELECT file_path, COUNT(*) AS chunks, SUM(tokens) AS tokens, MAX(is_protected) AS protected "
             "FROM evidence_items WHERE assessment_id = ? GROUP BY file_path ORDER BY tokens DESC",
             (assessment_id,))]
+        evidence = [_evidence_row(dict(r)) for r in conn.execute(
+            "SELECT chunk_id, file_path, symbol_name, start_line, end_line, category, score, is_protected, "
+            "tokens, content FROM evidence_items WHERE assessment_id = ? "
+            "ORDER BY is_protected DESC, score DESC, file_path, start_line",
+            (assessment_id,))]
         repo = conn.execute("SELECT name FROM repositories WHERE id = ?", (a.get("repository_id"),)).fetchone()
 
     stages = json.loads(trace["stages_json"]) if trace else []
     logs = json.loads(trace["logs_json"]) if trace else []
     llm: dict[str, Any] = {}
     jury_context = "evidence"  # runs saved before v4's default changed always sent the evidence
+    retrieval: dict[str, Any] | None = None
+    cut: dict[str, Any] | None = None  # None: run saved before v4 recorded what was left out
+    budget_note = ""
     for s in stages:
+        m = s.get("metrics") or {}
+        if s.get("name") == "Semantic Dependency Retrieval" and m.get("retrieval"):
+            retrieval = dict(m["retrieval"], stage_ms=s.get("duration_ms", 0))
+        if s.get("name") == "Token Budget Optimization & Knapsack":
+            cut = m.get("cut")
+            budget_note = m.get("budget_note") or ""
         if s.get("name") == "Evidence Jury Deliberation":
             llm = {k: v for k, v in (s.get("metrics", {}).get("llm") or {}).items() if k != "call_log"}
             jury_context = s.get("metrics", {}).get("jury_context") or jury_context
@@ -291,6 +317,10 @@ def assessment_detail(
         "jury": jury,
         "tokens": dict(tm) if tm else None,
         "evidence_files": files,
+        "evidence": evidence,
+        "evidence_cut": cut,
+        "retrieval": retrieval,
+        "budget_note": budget_note,
         "llm": llm,
         "decision": decision,
         "jury_context": jury_context,
