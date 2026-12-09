@@ -102,3 +102,6 @@
   (jury/patch_check.py). Fixing the prompt needs a new measurement.
 - Budget step fills the budget with many tiny pieces (score per token favours them; median 15-22 tokens). Display only,
   since the jury reads the patch alone. Possible display fix: group picked pieces by file.
+- Protected evidence can overlap: on commons-lang #1919 the test window 756-777 and the test function 767-785 share lines
+  767-777, so ~11 lines are shown twice and counted twice in the budget (765 tokens for ~550 of distinct code). Fix in
+  retrieve/evidence.py by merging or trimming overlapping protected pieces; changes token numbers, so re-check the baselines.

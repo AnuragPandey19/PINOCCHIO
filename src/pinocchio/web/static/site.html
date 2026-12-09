@@ -333,6 +333,8 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--hover)}
 .files .p{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;direction:rtl;text-align:left}
 .files .n{color:var(--faint);font-family:var(--mono);flex:none}
 details.card>summary{list-style:none;cursor:pointer}
+/* code is shown exactly as written: no font ligatures ("->" drawn as an arrow, "//" or "--" merged) */
+.mono,pre,code,.diff,.ev-code,.logs,.report pre,.report .n{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 /* printable report: a white page on screen and on paper */
 .rep-bar{display:flex;gap:10px;align-items:center;margin-bottom:16px}
 .report{background:#fff;color:#14161c;max-width:860px;margin:0 auto;padding:44px 52px;border-radius:8px;font-size:13px;line-height:1.55;box-shadow:0 2px 24px rgba(0,0,0,.25)}
@@ -352,10 +354,11 @@ details.card>summary{list-style:none;cursor:pointer}
 .report .d-a{color:#15803d} .report .d-d{color:#b91c1c} .report .d-h{color:#5b6170}
 .report .warnbox{border:1px solid #f0c36d;background:#fff8e6;color:#7a4b00;border-radius:6px;padding:10px 12px;margin-top:12px;break-inside:avoid}
 .report .small{font-size:11px;color:#5b6170}
-.report .piece{break-inside:avoid}
+.report .piece-h{break-after:avoid;margin-top:10px}
 @media print{
   @page{margin:14mm}
-  body,html{background:#fff!important}
+  html,body,.app,.app>div,.content,#root,#appMain{background:#fff!important;color:#14161c}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .side,.topbar,#setupBanner,.rep-bar,.toast,#toasts{display:none!important}
   .app{display:block!important}
   .content{padding:0!important;max-width:none!important}
@@ -1112,6 +1115,7 @@ function evidenceCard(d,running,openEv){
     ${body}${cut}<div class="note">${notes.map(esc).join("<br>")}</div></div>`;
 }
 /* ============================================================ printable report */
+const EV_SHORT={diff_gold:"Changed",test_gold:"Test",test_related:"Related test",hop1_core:"Same file",hop2_helper:"Other code",test_aux:"Other test"};
 async function viewReport(id){
   main().innerHTML=`<div class="card"><div class="card-b"><div class="skel" style="width:60%"></div></div></div>`;
   let d; try{d=await api("/assessments/"+encodeURIComponent(id));}
@@ -1123,7 +1127,7 @@ async function viewReport(id){
   const diff=(d.patch_diff||"").split("\n").map(l=>{const c=l.startsWith("+++")||l.startsWith("---")?"d-h":l.startsWith("@@")?"d-h":l.startsWith("+")?"d-a":l.startsWith("-")?"d-d":"";return c?`<span class="${c}">${esc(l)}</span>`:esc(l);}).join("\n");
   const jurors=d.jury.map(j=>{
     if(j.role==="EVIDENCE_GROUNDING"&&d.patch_check){const pc=d.patch_check;
-      return `<tr><td>Patch check</td><td>${pc.not_found?"LOOK CLOSER":"OK"}</td><td class="n">—</td><td>${esc(pc.claims?`${pc.found} of ${pc.claims} claims name code that is in the patch or issue; ${pc.not_found} name code that is not${pc.not_found?": "+pc.items.filter(x=>x.status==="not_found").map(x=>x.missing.join(", ")).join("; "):""}; ${pc.general} name no code.`:"No claims to check.")}</td><td class="small">rule-based, not counted</td></tr>`;}
+      return `<tr><td>Patch check</td><td>${pc.not_found?"LOOK CLOSER":pc.found?"OK":"—"}</td><td class="n">—</td><td>${esc(!pc.claims?"No claims to check.":pc.not_found?`${pc.not_found} of ${pc.claims} claims name code that is not in the patch or the issue: `+pc.items.filter(x=>x.status==="not_found").map(x=>x.missing.join(", ")).join("; ")+".":pc.found?`Every claim that names code (${pc.found} of ${pc.claims}) names code that is in the patch or the issue.`:`None of the ${pc.claims} claims name specific code, so there was nothing to check.`)}</td><td class="small">rule-based, not counted</td></tr>`;}
     return `<tr><td>${esc(ROLE[j.role]||j.role)}</td><td>${esc(j.verdict_signal)}</td><td class="n">${Math.round(j.confidence*100)}%</td><td>${esc(j.reasoning_summary)}</td><td class="small">${j.role==="EVIDENCE_GROUNDING"?"rule-based check":(j.is_fallback===1||j.is_fallback===true)?"fixed rules, model not used":esc(j.model_name||llm.model||"model")}</td></tr>`;}).join("");
   const prot=ev.filter(e=>e.is_protected), picked=ev.filter(e=>!e.is_protected);
   main().innerHTML=`
@@ -1150,8 +1154,8 @@ async function viewReport(id){
     <h2>Patch</h2>
     <pre>${diff}</pre>${d.patch_truncated?`<p class="small">The patch is longer than shown here (first 60,000 characters).</p>`:""}
     <h2>Evidence found for the reader</h2>
-    ${prot.length?`<p class="small">Always kept: the change and its tests.</p>${prot.map(e=>`<div class="piece"><b>${esc(e.file_path)}:${e.start_line}–${e.end_line}</b> · ${esc((EV_CAT[e.category]||[e.category])[0])}${e.symbol_name&&e.symbol_name!=="unknown"?" · "+esc(e.symbol_name):""} · ${fmtN(e.tokens)} tokens<pre>${esc(e.content)}</pre></div>`).join("")}`:`<p class="small">No protected evidence.</p>`}
-    ${picked.length?`<p class="small">Picked to fill the budget (code not printed; see the run page):</p><table><tr><th>Where</th><th>Kind</th><th>Relevance</th><th>Tokens</th></tr>${picked.map(e=>`<tr><td>${esc(e.file_path)}:${e.start_line}–${e.end_line}${e.symbol_name&&e.symbol_name!=="unknown"?" · "+esc(e.symbol_name):""}</td><td>${esc((EV_CAT[e.category]||[e.category])[0])}</td><td class="n">${(+e.score).toFixed(2)}</td><td class="n">${fmtN(e.tokens)}</td></tr>`).join("")}</table>`:""}
+    ${prot.length?`<p class="small">Always kept: the change and its tests.</p>${prot.map(e=>`<div class="piece"><div class="piece-h"><b>${esc(e.file_path)}:${e.start_line}–${e.end_line}</b> · ${esc((EV_CAT[e.category]||[e.category])[0])}${e.symbol_name&&e.symbol_name!=="unknown"?" · "+esc(e.symbol_name):""} · ${fmtN(e.tokens)} tokens</div><pre>${esc(e.content)}</pre></div>`).join("")}`:`<p class="small">No protected evidence.</p>`}
+    ${picked.length?`<p class="small">Picked to fill the budget (code not printed; see the run page):</p><table><tr><th>Where</th><th>Kind</th><th>Relevance</th><th>Tokens</th></tr>${picked.map(e=>`<tr><td>${esc(e.file_path)}:${e.start_line}–${e.end_line}${e.symbol_name&&e.symbol_name!=="unknown"?" · "+esc(e.symbol_name):""}</td><td class="n">${esc(EV_SHORT[e.category]||e.category)}</td><td class="n">${(+e.score).toFixed(2)}</td><td class="n">${fmtN(e.tokens)}</td></tr>`).join("")}</table>`:""}
     <p class="small">${cut?`Left out to fit the budget: ${fmtN(cut.count)} pieces, ${fmtN(cut.tokens)} tokens.`:"What the budget left out was not recorded for this run."} ${esc(retrievalLine(d.retrieval))}${d.budget_note?" "+esc(d.budget_note):""}</p>
     <h2>Numbers</h2>
     <table>
@@ -1209,13 +1213,13 @@ function jurorSource(j,d){
   return " · source not recorded";  // runs saved before v4
 }
 function patchCheckCard(pc,j,counted){
-  const tone=pc.not_found?"UNCERTAIN":"SUPPORT";
+  const tone=pc.not_found?"UNCERTAIN":pc.found?"SUPPORT":"";
   const head=!pc.claims?"No claims to check."
     :pc.not_found?`${pc.not_found} of ${pc.claims} claims name code that is not in the patch or the issue.`
     :pc.found?`Every claim that names code (${pc.found} of ${pc.claims}) names code that is in the patch or the issue.`
-    :`None of the ${pc.claims} claims name specific code.`;
+    :`None of the ${pc.claims} claims name specific code, so there was nothing to check.`;
   const bad=pc.items.filter(x=>x.status==="not_found").slice(0,4);
-  return `<div class="juror ${tone}"><div class="top"><span class="role">Patch check</span><div class="spacer"></div><span class="pill ${pc.not_found?"p-warn":"p-gray"}">${pc.not_found?"LOOK CLOSER":"OK"}</span></div>
+  return `<div class="juror ${tone}"><div class="top"><span class="role">Patch check</span><div class="spacer"></div><span class="pill ${pc.not_found?"p-warn":"p-gray"}">${pc.not_found?"LOOK CLOSER":pc.found?"OK":"NOTHING TO CHECK"}</span></div>
     <div class="why">${esc(head)}${bad.length?`<br>${bad.map(x=>`<span class="faint">${esc(ROLE[x.role]||x.role)}:</span> <span class="mono">${esc(x.missing.join(", "))}</span>`).join("<br>")}`:""}</div>
     <div class="src">Do the reviewers name code they actually read? · rule-based, ${counted?`its stored vote (${esc(j.verdict_signal)}) is counted by the selected v3 rule`:"not counted in the verdict"}</div></div>`;
 }
