@@ -95,7 +95,7 @@ class ToolExecutionError(PinocchioError):
 
 
 # ---------------------------------------------------------------------------
-# GitHub gateway errors (mid-sem).
+# GitHub gateway errors (v3).
 #
 # The gateway is the only part of the system that talks to GitHub, so it is the
 # only part that can fail in GitHub-shaped ways. Each failure gets its own type
@@ -187,7 +187,7 @@ class PatchDoesNotApply(GatewayError):
 
 
 # ---------------------------------------------------------------------------
-# LLM errors (mid-sem). Same idea as the gateway errors: every way a model call
+# LLM errors (v3). Same idea as the gateway errors: every way a model call
 # can fail gets a name, so the CLI can say exactly what to do about it.
 # ---------------------------------------------------------------------------
 

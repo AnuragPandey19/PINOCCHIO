@@ -3,7 +3,7 @@
 Owner: Anurag (`llm/`).
 
 The checks talk to `JSONModel` only, so a provider can be swapped without touching
-them. Two exist for mid-sem:
+them. Two exist since v3:
 
     gemini.py   Google Gemini (generateContent, schema enforced by Google)
     nvidia.py   NVIDIA's hosted models (OpenAI-style chat API, schema checked by us)

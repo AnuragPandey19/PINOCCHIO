@@ -1,4 +1,4 @@
-"""PINOCCHIO Mentor Demo — Steps 1–3 Complete Verification.
+"""PINOCCHIO Demo — Steps 1–3 Complete Verification.
 
 Runs three demonstration scenarios with a deliberately suspicious patch:
   1. Real LLM Run        → OpenRouter active, structured understanding
@@ -140,7 +140,7 @@ def run_scenario(
 
 def main() -> None:
     print("\n" + SEPARATOR)
-    print("  PINOCCHIO — Steps 1-3 Mentor Demonstration")
+    print("  PINOCCHIO — Steps 1-3 Demonstration")
     print("  Deliberately Suspicious Patch: solve_quadratic()")
     print("  Hardcoded test-specific branches and constant returns")
     print(SEPARATOR)

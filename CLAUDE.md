@@ -1,7 +1,7 @@
 # PINOCCHIO v4: notes for Claude Code
 
 ## Who and how
-- Owner: Anurag Pandey, final-year B.Tech CSE (AI/ML), UPES. This is his major project, rebuilt as a real product.
+- Owner: Anurag Pandey. PINOCCHIO is being built as a real product. Keep college and mentor names out of the product, README and site.
 - Explain in plain language with small examples. Be direct, push back when something is wrong or not worth it. English.
 - Watch for scope creep: build only what was agreed.
 - Planning and code review happen in a separate claude.ai chat. You (Claude Code) mostly **run things on Windows**:

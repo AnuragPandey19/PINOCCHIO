@@ -8,7 +8,7 @@ Two entry points, one output:
     fetch_patch("https://github.com/OWNER/REPO", patch_text, base_ref="main")
         -> GatewayResult(instance, bundle)
 
-What is fetched, and nothing more (the "fixed list" agreed for mid-sem):
+What is fetched, and nothing more (the "fixed list" agreed for v3):
 
     | what                          | why the verifier needs it                       |
     |-------------------------------|-------------------------------------------------|

@@ -573,11 +573,11 @@ function pubShell(active, body){
 function footer(){
   return `<footer class="footer"><div class="wrap">
     <div><a class="logo" href="#/">${LOGO}PINOCCHIO</a>
-      <p class="muted" style="max-width:320px;font-size:13.5px;margin:14px 0 0">Budget-aware verification of AI-generated code patches: an advisory research prototype. A major project of the School of Computer Science, UPES Dehradun.</p></div>
+      <p class="muted" style="max-width:320px;font-size:13.5px;margin:14px 0 0">Budget-aware verification of AI-generated code patches. Early-stage and advisory: always review code before merging.</p></div>
     <div><h4>Product</h4><a href="#/how">How it works</a><a href="#/signup">Create an account</a><a href="#/signin">Sign in</a></div>
     <div><h4>Project</h4><a href="#/about">About</a><a href="#/about#team">Team</a><a href="${GITHUB_URL}" target="_blank" rel="noopener">Source code</a><a href="${GITHUB_URL}/tree/main/paper" target="_blank" rel="noopener">Research paper</a></div>
     <div><h4>Contact</h4><a href="#/contact">Send a message</a><a href="mailto:${TEAM_EMAIL}">${TEAM_EMAIL}</a></div>
-    <div class="legal"><span>© 2026 PINOCCHIO team · UPES School of Computer Science</span><span>Verdicts are advisory. Always review code before merging.</span></div>
+    <div class="legal"><span>© 2026 PINOCCHIO team</span><span>Verdicts are advisory. Always review code before merging.</span></div>
   </div></footer>`;
 }
 
@@ -667,8 +667,8 @@ function viewHome(){
 /* ============================================================ about */
 function viewAbout(){
   document.title="About · PINOCCHIO";
-  const team=[["Anurag Pandey","Developer & research","#6366f1"],["Harshita Bhatnagar","Team member","#0ea5e9"],
-    ["Pankaj Singh","Team member","#10b981"],["Manasvi Saxena","Team member","#f59e0b"]];
+  const team=[["Anurag Pandey","Lead developer · Researcher","#6366f1"],["Harshita Bhatnagar","Researcher · Tester","#0ea5e9"],
+    ["Pankaj Singh","Developer · Researcher","#10b981"],["Manasvi Saxena","Researcher · Data curation","#f59e0b"]];
   pubShell("about",`
   <section class="page-head"><div class="wrap"><div class="eyebrow" style="color:var(--accent)">About the project</div>
     <h1>Why we built PINOCCHIO</h1>
@@ -680,7 +680,7 @@ function viewAbout(){
         <h2 style="margin-top:0">The problem: overfitting patches</h2>
         <p>Automated program repair and AI coding assistants judge a fix by whether the tests pass. But tests are incomplete. A patch can special-case the exact input a test uses, or silence an error instead of fixing it, and the suite still goes green. These are called <b>overfitting patches</b>, and they are common among machine-generated fixes that pass the tests.</p>
         <h2>Our approach</h2>
-        <p>PINOCCHIO began as review under a budget: fetch the pull request and the repository around it, keep the code that fits a token budget, and let a small local model judge the patch through several narrow reviewers. The v4 check found that giving the reviewers that code did not make their verdicts better (AUC 0.61 with it, 0.70 with the patch alone, on 30 patches), so the jury now reads the patch and the issue, and the budgeted code is shown to the person reviewing. It is an advisory research prototype: its verdicts help decide where to look; they do not replace review.</p>
+        <p>PINOCCHIO began as review under a budget: fetch the pull request and the repository around it, keep the code that fits a token budget, and let a small local model judge the patch through several narrow reviewers. The v4 check found that giving the reviewers that code did not make their verdicts better (AUC 0.61 with it, 0.70 with the patch alone, on 30 patches), so the jury now reads the patch and the issue, and the budgeted code is shown to the person reviewing. It is early-stage and advisory: its verdicts help decide where to look; they do not replace review.</p>
         <h2>What we found</h2>
         <p>Before testing, we audited the benchmark and found that a simple formatting lookup could guess labels 96.9% of the time, because correct patches and overfitting patches were stored differently. We normalised the data, matched patches by origin, froze our decision rules, and only then ran the test on 300 patches.</p>
       </div>
@@ -710,10 +710,9 @@ function viewAbout(){
 
   <section class="section" id="team"><div class="wrap">
     <div class="sec-head"><div class="eyebrow">Team</div><h2>The people behind it</h2>
-      <p>Final-year B.Tech CSE (AI/ML) students at the School of Computer Science, UPES Dehradun.</p></div>
+      <p>A small team building tools that help people review AI-written code.</p></div>
     <div class="team">
       ${team.map(([n,r,c])=>`<div class="card person"><div class="av" style="background:${c}">${initials(n)}</div><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join("")}
-      <div class="card person" style="border-color:var(--accent)"><div class="av" style="background:#312e81">SS</div><b>Sonam Saluja</b><span>Project mentor</span></div>
     </div>
     <div class="two" style="margin-top:28px">
       <div class="card card-b"><div class="eyebrow">Built with</div><p class="muted" style="margin:8px 0 0">Python, FastAPI and SQLite on the backend; BM25 keyword ranking (dense retrieval optional), tree-sitter parsing and a knapsack optimiser for the related code; any OpenAI-compatible model server for the jury; this website is plain HTML, CSS and JavaScript.</p></div>
@@ -748,7 +747,7 @@ function viewContact(){
       <div class="card card-b"><ul class="info-list">
         <li><span class="ic">${IC.mail}</span><div><b>Email</b><a href="mailto:${TEAM_EMAIL}">${TEAM_EMAIL}</a></div></li>
         <li><span class="ic">${IC.git}</span><div><b>GitHub</b><a href="${GITHUB_URL}" target="_blank" rel="noopener">AnuragPandey19/PINOCCHIO</a></div></li>
-        <li><span class="ic">${IC.map}</span><div><b>Where</b><span class="muted">School of Computer Science, UPES, Dehradun, India</span></div></li>
+        <li><span class="ic">${IC.map}</span><div><b>Where</b><span class="muted">India</span></div></li>
       </ul></div>
       <div class="card card-b muted" style="font-size:13px">Messages are saved on this PINOCCHIO server, and the team reads them on its Messages page. Nothing is sent to a third party.</div>
     </div>

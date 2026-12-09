@@ -12,9 +12,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [
     { name = "Anurag Pandey" },
-    { name = "Harshita" },
-    { name = "Pankaj" },
-    { name = "Manasvi" },
+    { name = "Harshita Bhatnagar" },
+    { name = "Pankaj Singh" },
+    { name = "Manasvi Saxena" },
 ]
 
 # What the product (src/pinocchio) imports. Versions are the ones the v3 release ran on.

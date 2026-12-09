@@ -34,7 +34,7 @@ LayerResolved = Literal["filter", "agent", "escalation", "budget_exhausted", "ba
 # What kind of source construct a chunk came from.
 ChunkKind = Literal["function", "class", "module"]
 
-# The three-way answer (mid-sem V1). `verdict: bool` alone could not say
+# The three-way answer (v3). `verdict: bool` alone could not say
 # "I don't know", so a confident wrong answer and an honest abstain looked the same.
 Decision = Literal["correct", "overfitted", "abstain"]
 

@@ -15,7 +15,7 @@ recorded with its reason (`ContextBundle.test_reasons`) and must be defendable:
 
 This misses tests that exercise the code under an unrelated name. That is a
 known limit, stated here and in the report, not hidden. Smarter selection
-(reading imports, retrieval) is Harshita's indexing/retrieval work, after mid-sem.
+(reading imports, retrieval) is Harshita's indexing/retrieval work, planned for later.
 """
 
 from __future__ import annotations

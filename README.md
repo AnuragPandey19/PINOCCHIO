@@ -1,6 +1,6 @@
 # PINOCCHIO
 
-PINOCCHIO looks at a GitHub pull request and gives an **advisory** verdict on whether the fix is real: **ACCEPT**, **REJECT**, or **no verdict**. It is a research prototype (a B.Tech major project at UPES Dehradun): it helps a reviewer decide where to look first. It does not replace review.
+PINOCCHIO looks at a GitHub pull request and gives an **advisory** verdict on whether the fix is real: **ACCEPT**, **REJECT**, or **no verdict**. It is early-stage and advisory: it helps a reviewer decide where to look first. It does not replace review.
 
 For each pull request you get:
 
@@ -9,7 +9,7 @@ For each pull request you get:
 - the related code found in the repository, within a token budget you choose, with what was left out;
 - a printable report (save it as PDF from the browser) and a JSON download.
 
-Everything runs on your machine with your own model (we use Qwen3-14B in LM Studio on a 6 GB laptop GPU). A run takes about 1–2 minutes.
+Everything runs on your own machine with your own model (we use Qwen3-14B in LM Studio on a 6 GB laptop GPU). A run takes about 1–2 minutes.
 
 ## How it works
 
@@ -42,6 +42,7 @@ You need **Python 3.11 or 3.12**, **[LM Studio](https://lmstudio.ai/)** with a m
    ```powershell
    .\scripts\setup_windows.ps1
    ```
+   If Windows says running scripts is disabled, use `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1` instead (it changes nothing permanently). Setup creates the app's database in `data\`.
 2. **Settings.** Copy `.env.example` to `.env` and set at least:
    ```
    PINOCCHIO_LLM_MODEL=qwen/qwen3-14b        # the exact name LM Studio shows
