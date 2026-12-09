@@ -26,6 +26,8 @@ rem --- is the backend already running? then just open the site ---
 curl -s -o nul "%URL%" >nul 2>&1
 if %errorlevel%==0 (
   echo PINOCCHIO is already running. Opening %URL%
+  echo It keeps the code it started with. After an update, close the window titled
+  echo "PINOCCHIO backend" and run this file again to load the new code.
   start "" "%URL%"
   exit /b 0
 )

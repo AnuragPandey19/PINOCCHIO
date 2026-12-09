@@ -53,6 +53,13 @@ def test_model_server_up_but_model_missing(monkeypatch: pytest.MonkeyPatch) -> N
     assert "qwen3-14b" in check.message and "llama-3-8b" in check.message
 
 
+def test_tunnel_up_but_model_server_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    _model_env(monkeypatch)
+    check = sc.check_model(lambda u, h, t: (502, None))
+    assert check.status == "fail"
+    assert "tunnel" in check.message and "/v1" not in check.fix
+
+
 def test_model_ready(monkeypatch: pytest.MonkeyPatch) -> None:
     _model_env(monkeypatch)
     check = sc.check_model(lambda u, h, t: (200, {"data": [{"id": "qwen3-14b"}]}))

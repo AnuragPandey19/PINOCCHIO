@@ -81,6 +81,11 @@ def check_model(get: GetFn = http_get) -> Check:
         return Check("model", title, "fail",
                      f"The model server at {base} refused the API key (HTTP {code}).",
                      "Fix PINOCCHIO_LLM_API_KEY in .env and restart the server.")
+    if code in (502, 503, 504, 530):
+        return Check("model", title, "fail",
+                     f"{base} answered HTTP {code}: something (often a tunnel or proxy) is there, "
+                     "but the model server behind it is not answering.",
+                     "Start LM Studio's server on the machine the URL points to, then press Check again.")
     if code != 200:
         return Check("model", title, "fail",
                      f"The model server at {base} answered HTTP {code}.",

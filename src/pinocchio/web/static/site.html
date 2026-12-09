@@ -821,7 +821,11 @@ function statusItems(s){
 }
 /* setup check: /api/setup/check says ok / warn / fail for each piece, with a fix */
 async function loadSetup(){
-  try{lastSetup=await api("/setup/check");}catch(e){return;}
+  try{lastSetup=await api("/setup/check");}
+  catch(e){ // say so; never keep showing an older, shorter list as if it were the check
+    const sl=$("statusList");
+    if(sl)sl.innerHTML=`<li class="full"><i class="dot warn"></i><b>Setup check unavailable</b><div class="msg">${esc(e.message||"no answer")}. If you just updated PINOCCHIO, restart the server (close the launcher window and run start_pinocchio.bat again).</div></li>`;
+    return;}
   renderSetup();
 }
 function setupItems(r,full){
