@@ -234,7 +234,8 @@ textarea.input{resize:vertical;min-height:140px;line-height:1.5}
 .proj-hero{padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .proj-hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .proj-hero .desc{color:var(--muted);margin-top:4px}
-.tabbar{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:4px 0 20px;overflow-x:auto}
+.tabbar{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:4px 0 20px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
 .tabbar a{padding:10px 16px;color:var(--muted);font-weight:600;font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabbar a:hover{color:var(--ink);text-decoration:none}
 .tabbar a.on{color:var(--ink);border-bottom-color:var(--accent)}
