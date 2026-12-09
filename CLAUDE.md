@@ -61,6 +61,17 @@
   2.6 measurement (in progress): frozen manifest research/experiments/v4_step6/manifest.json (15 correct + 15 overfitting
   Defects4J Lang/Math APR patches, rebuilt as diffs against their buggy source). Run research/scripts/step6_run.py
   (patch_only vs full_v4, ~60 model calls, resumable), then step6_summary.py. Results are v4 numbers only.
+  RESULT (run 8 Dec 2026, research/experiments/v4_step6/runs.jsonl + summary.json):
+    patch_only: AUC 0.698, Rule A decides 15/30, right 10/15, median 51 s, 0 failures
+    full_v4:    AUC 0.605, Rule A decides 26/28, right 16/26, median 161 s, 2 failures (protected > 1500 budget)
+    AUC difference full - patch_only: 95% CI [-0.232, +0.087] -> no evidence that code to the jury helps.
+    Cause seen in the jurors' reasons: evidence is the BUGGY version's code and tests, which the jury treats as the
+    contract, so behaviour-changing fixes look like violations (e.g. Math 5 testReciprocalZero expects old NaN).
+    Also: the evidence-grounding check votes SUPPORT when claims are grounded, even claims against the patch.
+  DECIDED 9 Dec 2026 (owner chose option 1): PINOCCHIO_JURY_CONTEXT=patch by default (jury reads the patch alone);
+  evidence is still extracted, budgeted, stored and shown; =evidence is opt-in, labelled experimental. In patch mode
+  evidence over budget no longer fails the run. Do NOT tune the prompt on these 30 patches (now a test set).
+  Open question for Phase 3: retrieval 'full' costs ~24 s per run but now only ranks code for display; maybe default bm25.
 - Data note: Multi_Benchmarks.zip has 1,238 duplicate patch texts (of 7,791) and unreliable bug numbers for overfitting
   patches; the v3 APR test set has 10 duplicate texts (1 with conflicting labels). v3 numbers stay frozen.
 

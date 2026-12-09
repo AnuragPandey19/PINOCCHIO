@@ -11,8 +11,9 @@
 #                     to +1 (all firmly for). Example: SUPPORT 0.95, 0.90, 0.85, 0.80 -> +0.875.
 #   support share     how many of all five opinions say SUPPORT, divided by five.
 #
-# `measured` is what we know about each rule. The v3 numbers are frozen and come from runs
-# where the jury saw ONLY the patch, no repository code. They are not v4 numbers.
+# `measured` is what we know about each rule. The v3 numbers are frozen; the v4 numbers come from
+# research/experiments/v4_step6. Both are from runs where the jury saw ONLY the patch, which is
+# also how the app runs by default (PINOCCHIO_JURY_CONTEXT=patch).
 
 default = "rule_a"
 
@@ -21,14 +22,14 @@ label = "Rule A"
 kind = "jury_score"
 abstain_when_all_uncertain = true
 description = "Jury score above 0: ACCEPT. Below 0: REJECT. Exactly 0, or every model reviewer UNCERTAIN: no verdict."
-measured = "v3 study, jury saw only the patch: when it gave a verdict it was right 102 of 150 times (68%). Not yet measured with repository code."
+measured = "v3 study, jury saw only the patch: when it gave a verdict it was right 102 of 150 times (68%). v4 check (30 Defects4J tool patches, patch only, 8 Dec 2026): right 10 of the 15 times it decided; it decided on 15 of 30."
 
 [rules.rule_b]
 label = "Rule B"
 kind = "jury_score"
 abstain_when_all_uncertain = false
 description = "Jury score above 0: ACCEPT. Otherwise (including all UNCERTAIN): REJECT. It never abstains, so a reviewer who cannot tell counts against the patch."
-measured = "v3 study, jury saw only the patch: right 193 of 300 times (64%). Not yet measured with repository code."
+measured = "v3 study, jury saw only the patch: right 193 of 300 times (64%). v4 check (30 Defects4J tool patches, patch only, 8 Dec 2026): right 19 of 30 times."
 
 [rules.support_share]
 label = "v3 web thresholds"
@@ -36,4 +37,4 @@ kind = "support_share"
 accept_at_or_above = 0.70
 reject_at_or_below = 0.40
 description = "Support share 0.70 or more: ACCEPT. 0.40 or less: REJECT. In between: no verdict. Counts the fixed-rule grounding check as a vote."
-measured = "v3 study, jury saw only the patch: right 155 of 271 times it gave a verdict (57%). Not yet measured with repository code."
+measured = "v3 study, jury saw only the patch: right 155 of 271 times it gave a verdict (57%). Not measured in v4."

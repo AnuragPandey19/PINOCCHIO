@@ -77,6 +77,26 @@ def _load_env_file() -> None:
         load_dotenv(_ENV_FILE, override=False)
 
 
+JURY_CONTEXT_ENV = "PINOCCHIO_JURY_CONTEXT"
+JURY_CONTEXTS = ("patch", "evidence")
+
+
+def jury_context_mode() -> str:
+    """What the jury reads: "patch" (default) or "evidence" (experimental).
+
+    Measured in v4 (research/experiments/v4_step6, 30 Defects4J patches): giving the jury the
+    retrieved code did not make its verdicts better (AUC 0.605 vs 0.698 with the patch alone)
+    and took about 3x longer. The code it was given is from BEFORE the fix, and the jury read
+    the old behaviour (and old tests) as the rule, so real fixes looked like violations.
+    So by default the jury judges the patch alone; the evidence is still found, budgeted and
+    stored, and shown to the person on the run page.
+    """
+    mode = (os.environ.get(JURY_CONTEXT_ENV, "") or "patch").strip().lower()
+    if mode not in JURY_CONTEXTS:
+        raise ValueError(f"unknown {JURY_CONTEXT_ENV} {mode!r}; choose one of: {', '.join(JURY_CONTEXTS)}")
+    return mode
+
+
 def build_jury_llm() -> tuple[JuryLLM | None, dict[str, Any]]:
     """The configured model wrapped for the jury, plus a status record saying what happened.
 
@@ -318,20 +338,32 @@ class AssessmentExecutionService:
                 for c in extracted_chunks
             ]
 
-            retained_scored, opt_meta = self.run_stage4_governed_knapsack(
-                scored,
-                budget=budget,
-                allow_dynamic_escalation=True,
-            )
+            jury_context = jury_context_mode()
+            budget_note = ""
+            try:
+                retained_scored, opt_meta = self.run_stage4_governed_knapsack(
+                    scored,
+                    budget=budget,
+                    allow_dynamic_escalation=True,
+                )
+            except BudgetConflictException as exc:
+                if jury_context == "evidence":
+                    raise  # the jury needs the evidence to fit; stopping is the honest result
+                # The jury reads the patch alone, so evidence bigger than the budget is only
+                # shown to the person: keep the protected pieces, note it, and carry on.
+                retained_scored, opt_meta = [c for c in scored if c.is_protected], None
+                budget_note = f"Protected evidence is larger than the budget; shown, not sent to the jury. ({exc})"
+                log_event("TokenOptimization", budget_note)
 
             retained_tokens = sum(c.tokens for c in retained_scored)
             total_candidate_tokens = sum(c.tokens for c in scored) or 1
             reduction_pct = round(max(0.0, (1.0 - (retained_tokens / total_candidate_tokens))) * 100, 1)
 
-            log_event(
-                "TokenOptimization",
-                f"Knapsack ({opt_meta.algorithm_used.value}) selected {len(retained_scored)} chunks ({retained_tokens}/{budget} tokens, saved {reduction_pct}%)",
-            )
+            if opt_meta is not None:
+                log_event(
+                    "TokenOptimization",
+                    f"Knapsack ({opt_meta.algorithm_used.value}) selected {len(retained_scored)} chunks ({retained_tokens}/{budget} tokens, saved {reduction_pct}%)",
+                )
 
             s4_record = {
                 "name": "Token Budget Optimization & Knapsack",
@@ -342,12 +374,13 @@ class AssessmentExecutionService:
                 "metrics": {
                     "budget_exceeded": retained_tokens > budget,
                     "protected_retained": len([c for c in retained_scored if c.is_protected]),
-                    "algorithm_used": opt_meta.algorithm_used.value,
-                    "optimality_guarantee": opt_meta.optimality_guarantee.value,
-                    "is_approximated": opt_meta.is_approximated,
-                    "resource_limit_status": opt_meta.resource_limit_status.value,
-                    "search_space_nc": opt_meta.search_space_nc,
+                    "algorithm_used": opt_meta.algorithm_used.value if opt_meta else "none (protected evidence over budget)",
+                    "optimality_guarantee": opt_meta.optimality_guarantee.value if opt_meta else None,
+                    "is_approximated": opt_meta.is_approximated if opt_meta else None,
+                    "resource_limit_status": opt_meta.resource_limit_status.value if opt_meta else None,
+                    "search_space_nc": opt_meta.search_space_nc if opt_meta else None,
                     "tokenizer": tokenizer_status()["mode"],
+                    "budget_note": budget_note,
                 },
             }
             update_stage(s4_record)
@@ -438,7 +471,13 @@ class AssessmentExecutionService:
             s6_start = time.perf_counter()
             log_event("EvidenceJury", "Convening role-specialized evidence jury across 5 perspectives")
 
-            evidence_pool = {item["chunk_id"]: item["content"] for item in final_evidence_items}
+            # v4: by default the jury reads the patch alone (see jury_context_mode); the evidence
+            # stays stored and is shown to the person.
+            evidence_pool = (
+                {item["chunk_id"]: item["content"] for item in final_evidence_items}
+                if jury_context == "evidence" else {}
+            )
+            log_event("EvidenceJury", f"Jury reads: {'the patch and the selected evidence (experimental)' if evidence_pool else 'the patch alone'}")
             # v3: a real model when one is configured (PINOCCHIO/.env), else rules - and
             # which one ran is recorded in the stage trace, never assumed.
             jury_llm, llm_status = build_jury_llm()
@@ -513,6 +552,8 @@ class AssessmentExecutionService:
                     "claims_count": sum(len(o.claims) for o in jury_report.opinions),
                     "llm": {**llm_status, **(jury_llm.summary() if jury_llm is not None else {})},
                     "rule_based_opinions": sum(1 for o in jury_report.opinions if getattr(o, "is_fallback", False)),
+                    "jury_context": jury_context,
+                    "evidence_sent_to_jury": len(evidence_pool),
                 },
             }
             update_stage(s6_record)

@@ -1,0 +1,29 @@
+{
+ "label": "v4 step 6 measurement - not comparable to the frozen v3 numbers (different patches, rebuilt diffs)",
+ "patch_only": {
+  "runs": 30,
+  "ok": 30,
+  "failed": 0,
+  "rule_a_coverage": "15/30",
+  "rule_a_right_when_deciding": "10/15",
+  "rule_b_right": "19/30",
+  "auc_jury_score": 0.698,
+  "median_seconds": 50.6
+ },
+ "full_v4": {
+  "runs": 30,
+  "ok": 28,
+  "failed": 2,
+  "rule_a_coverage": "26/28",
+  "rule_a_right_when_deciding": "16/26",
+  "rule_b_right": "18/28",
+  "auc_jury_score": 0.605,
+  "median_seconds": 160.6
+ },
+ "score_moved_the_right_way_with_code": "12/28 (unchanged: 2)",
+ "auc_difference_full_minus_patch_only_95ci": [
+  -0.232,
+  0.087
+ ],
+ "reading": "interval includes 0: no clear difference at this sample size"
+}

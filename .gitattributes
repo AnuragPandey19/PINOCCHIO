@@ -8,3 +8,5 @@
 *.docx binary
 *.pptx binary
 *.zip binary
+# Frozen experiment manifests: never convert line endings, so their SHA-256 stays stable on every machine.
+research/experiments/**/manifest.json -text

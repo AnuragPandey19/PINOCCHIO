@@ -260,9 +260,11 @@ def assessment_detail(
     stages = json.loads(trace["stages_json"]) if trace else []
     logs = json.loads(trace["logs_json"]) if trace else []
     llm: dict[str, Any] = {}
+    jury_context = "evidence"  # runs saved before v4's default changed always sent the evidence
     for s in stages:
         if s.get("name") == "Evidence Jury Deliberation":
             llm = {k: v for k, v in (s.get("metrics", {}).get("llm") or {}).items() if k != "call_log"}
+            jury_context = s.get("metrics", {}).get("jury_context") or jury_context
     diff = a.get("patch_diff") or ""
     # v4: which rule gave this verdict, in words, with what is known about it (rules.toml).
     # Runs saved before v4 have no rule stored; they were all decided by the 0.40/0.70 thresholds.
@@ -291,6 +293,7 @@ def assessment_detail(
         "evidence_files": files,
         "llm": llm,
         "decision": decision,
+        "jury_context": jury_context,
         "context": json.loads(run["context_json"] or "{}"),
     }
 
