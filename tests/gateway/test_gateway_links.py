@@ -23,6 +23,8 @@ SHOP = RepoRef("acme", "shop")
         "https://github.com/acme/shop/pull/7?diff=split#discussion",
         "http://www.github.com/acme/shop/pull/7/",
         "github.com/acme/shop/pull/7",
+        "acme/shop/pull/7",  # copied without the host (found 10 Dec 2026: this was refused)
+        "acme/shop/pull/7/files",
         "  acme/shop#7  ",
     ],
 )
@@ -34,7 +36,8 @@ def test_pull_request_link_forms(link: str) -> None:
 
 @pytest.mark.parametrize(
     "link",
-    ["", "https://gitlab.com/acme/shop/pull/7", "https://github.com/acme/shop", "acme/shop#x"],
+    ["", "https://gitlab.com/acme/shop/pull/7", "gitlab.com/acme/shop/pull/7", "https://github.com/acme/shop",
+     "acme/shop#x", "acme/shop/issues/7"],
 )
 def test_bad_pull_request_link_is_rejected_with_an_example(link: str) -> None:
     with pytest.raises(InvalidGitHubLink, match="OWNER/REPO"):
@@ -77,3 +80,11 @@ def test_pr_link_is_not_a_repo_link() -> None:
 )
 def test_linked_issue_numbers(body: str, expected: list[int]) -> None:
     assert linked_issue_numbers(body, SHOP) == expected
+
+
+@pytest.mark.parametrize("link", ["https://github.com/acme/shop/commit/abc1234", "acme/shop/commit/abc1234", "acme/shop@abc1234"])
+def test_commit_link_forms(link: str) -> None:
+    from pinocchio.ingest.github.links import parse_commit_link
+
+    ref = parse_commit_link(link)
+    assert (ref.repo.slug, ref.sha) == ("acme/shop", "abc1234")

@@ -21,14 +21,15 @@ from pinocchio.core.errors import InvalidGitHubLink
 # GitHub owner and repository names: letters, digits, '-', '_' and '.'.
 _NAME = r"[A-Za-z0-9_.-]+"
 
+# The host is optional: "apache/commons-lang/pull/1919" (copied from the middle of a link) works too.
 _PR_URL = re.compile(
-    rf"^(?:https?://)?(?:www\.)?github\.com/(?P<owner>{_NAME})/(?P<repo>{_NAME})"
+    rf"^(?:(?:https?://)?(?:www\.)?github\.com/)?(?P<owner>{_NAME})/(?P<repo>{_NAME})"
     r"/pulls?/(?P<number>\d+)(?:[/?#].*)?$"
 )
 _PR_SHORT = re.compile(rf"^(?P<owner>{_NAME})/(?P<repo>{_NAME})#(?P<number>\d+)$")
 
 _COMMIT_URL = re.compile(
-    rf"^(?:https?://)?(?:www\.)?github\.com/(?P<owner>{_NAME})/(?P<repo>{_NAME})"
+    rf"^(?:(?:https?://)?(?:www\.)?github\.com/)?(?P<owner>{_NAME})/(?P<repo>{_NAME})"
     r"/commit/(?P<sha>[0-9a-fA-F]{7,40})(?:[/?#].*)?$"
 )
 _COMMIT_SHORT = re.compile(rf"^(?P<owner>{_NAME})/(?P<repo>{_NAME})@(?P<sha>[0-9a-fA-F]{{7,40}})$")
@@ -119,7 +120,8 @@ def parse_commit_link(text: str) -> CommitRef:
 
 
 def parse_pull_request_link(text: str) -> PullRequestRef:
-    """Accepts a full PR URL (any tab: /files, /commits, ...) or OWNER/REPO#NUMBER."""
+    """Accepts a full PR URL (any tab: /files, /commits, ...), the same without the host
+    (OWNER/REPO/pull/NUMBER), or OWNER/REPO#NUMBER."""
     cleaned = text.strip()
     match = _PR_URL.match(cleaned) or _PR_SHORT.match(cleaned)
     if match is None:
