@@ -39,6 +39,7 @@ import re
 import secrets
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Query, Request, Response, status
@@ -47,7 +48,7 @@ from pydantic import BaseModel, Field
 
 from pinocchio.version import APPLICATION_VERSION
 from pinocchio.web.routes import gateway as gateway_route
-from pinocchio.core.decision.rules import load_rules
+from pinocchio.core.decision.rules import GROUNDING_ROLE, compare_rules, load_rules
 from pinocchio.core.storage import StorageEngine
 
 router = APIRouter(prefix="/portal", tags=["Portal"])
@@ -302,6 +303,17 @@ def search_assessments(
             "repos": sorted({_repo_of(u) for u in urls})}
 
 
+def _rules_compared(jury: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every rule's verdict from this run's stored opinions. Runs before v4 did not store which
+    opinions were rule-based: the grounding check always was, the four reviewers are taken as
+    model answers (the pipeline then had no model-failure guard either)."""
+    ops = [SimpleNamespace(
+        role=j["role"], verdict_signal=j["verdict_signal"], confidence=float(j["confidence"] or 0.0),
+        is_fallback=bool(j["is_fallback"]) if j.get("is_fallback") is not None else j["role"] == GROUNDING_ROLE)
+        for j in jury]
+    return compare_rules(ops) if ops else []
+
+
 EVIDENCE_CHARS = 20_000
 """Code shown per evidence piece; longer pieces are cut for display (the full text stays stored)."""
 
@@ -397,6 +409,7 @@ def assessment_detail(
         "budget_note": budget_note,
         "patch_check": patch_check,
         "feedback": dict(fb) if fb else None,
+        "rules_compared": _rules_compared(jury) if a["status"] == "COMPLETED" else [],
         "app_version": APPLICATION_VERSION,  # the version showing the run (runs do not store their own)
         "llm": llm,
         "decision": decision,

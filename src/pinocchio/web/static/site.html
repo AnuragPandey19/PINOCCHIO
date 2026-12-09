@@ -505,6 +505,35 @@ function pref(k, d){try{const v=localStorage.getItem("pinocchio-"+k);return v==n
 function setPref(k, v){try{localStorage.setItem("pinocchio-"+k,v);}catch(e){}}
 function defaultBudget(){const b=+pref("budget",1500);return BUDGETS.includes(b)?b:1500;}
 function budgetOptions(sel){return BUDGETS.map(b=>`<option value="${b}" ${b===sel?"selected":""}>${b.toLocaleString("en-IN")} tokens</option>`).join("");}
+/* run-finished notification: every run you start is watched, whatever page you are on */
+const watching=new Set(); let watchTimer=null;
+function notifyOn(){return pref("notify","on")==="on";}
+function askNotify(){ // call inside a click, before any await, so the browser shows its permission prompt
+  if(notifyOn()&&"Notification" in window&&Notification.permission==="default"){try{Notification.requestPermission();}catch(e){}}}
+function watchRun(id){watching.add(id); if(!watchTimer)watchTimer=setInterval(checkWatched,5000);}
+async function checkWatched(){
+  if(!watching.size||!me){clearInterval(watchTimer);watchTimer=null;return;}
+  let rows; try{rows=(await api("/assessments/search?limit=50")).rows;}catch(e){return;}
+  rows.filter(r=>watching.has(r.id)&&r.status!=="RUNNING"&&r.status!=="PENDING").forEach(r=>{watching.delete(r.id);runDone(r);});
+}
+function runDone(r){
+  const word=r.status==="FAILED"?"failed":r.verdict==="ABSTAIN"?"finished, no verdict":"finished: "+r.verdict;
+  const title=cleanTitle(r.title), here=parts()[0]==="run"&&decodeURIComponent(parts()[1]||"")===r.id;
+  if(!here)toast("Run "+word+": "+title.slice(0,70),r.status==="FAILED"?"err":"ok"); // the run page shows its own message
+  if(!document.hidden)return;
+  if(notifyOn()&&"Notification" in window&&Notification.permission==="granted"){
+    try{const n=new Notification("PINOCCHIO: run "+word,{body:title,tag:r.id});
+      n.onclick=()=>{window.focus();go("#/run/"+encodeURIComponent(r.id));n.close();};}catch(e){}}
+  const before=document.title; document.title="✓ Run "+word+" · PINOCCHIO";
+  const back=()=>{if(!document.hidden){document.title=before;document.removeEventListener("visibilitychange",back);}};
+  document.addEventListener("visibilitychange",back);
+}
+function notifyState(){
+  if(!("Notification" in window))return "This browser cannot show notifications; you still get a message inside PINOCCHIO.";
+  if(Notification.permission==="denied")return "Your browser is blocking notifications for this site. Allow them in the site settings (the icon left of the address), then reload.";
+  if(Notification.permission==="granted")return "Allowed: you get a notification when this tab is in the background.";
+  return "Your browser will ask for permission the next time you start a run.";
+}
 function toast(msg, kind){const t=document.createElement("div");t.className="toast"+(kind?" "+kind:"");t.textContent=msg;$("toasts").appendChild(t);
   setTimeout(()=>{t.style.transition="opacity .3s";t.style.opacity="0";setTimeout(()=>t.remove(),300);},4800);}
 async function api(path, opts={}){
@@ -850,6 +879,7 @@ function shell(page){
     $("avatar").onclick=(e)=>{e.stopPropagation();$("menuPop").classList.toggle("hidden");};
     $("signOut").onclick=async()=>{try{await api("/logout",{method:"POST"});}catch(e){} me=null;toast("Signed out.");go("#/");};
     loadHealth(); loadUnread(); loadSetup();
+    api("/assessments/search?status=RUNNING&limit=50").then(r=>r.rows.forEach(x=>watchRun(x.id))).catch(()=>{});
   }
   $("avatar").textContent=initials(me.name||me.username);
   $("whoName").textContent=me.name||me.username; $("whoUser").textContent="@"+me.username;
@@ -988,8 +1018,8 @@ function bindVerifyForm(p){
     try{
       if(!/\/(pull|commit)\//.test(url)){const repo=await api("/repos",{method:"POST",body:JSON.stringify({url})});
         toast("Connected "+repo.full_name+". Pick a pull request to verify.","ok");go("#/repo/"+encodeURIComponent(repo.id)+"/closed");return;}
-      const r=await api("/verify",{method:"POST",body:JSON.stringify({url,token_budget:+$(p+"Budget").value})});
-      toast("Verification started.","ok");go("#/run/"+encodeURIComponent(r.id));}
+      askNotify(); const r=await api("/verify",{method:"POST",body:JSON.stringify({url,token_budget:+$(p+"Budget").value})});
+      watchRun(r.id); toast("Verification started.","ok");go("#/run/"+encodeURIComponent(r.id));}
     catch(err){toast(err.message,"err");btn.disabled=false;btn.textContent="Verify";}};
 }
 async function viewVerify(){
@@ -1098,7 +1128,7 @@ async function viewRepo(id, state){
   $("disc").onclick=async()=>{if(!confirm("Disconnect "+r.full_name+"? Past runs stay in your history."))return;
     try{await api("/repos/"+encodeURIComponent(id),{method:"DELETE"});toast("Disconnected "+r.full_name);go("#/repos");}catch(e){toast(e.message,"err");}};
   document.querySelectorAll("[data-verify]").forEach(b=>b.onclick=async()=>{const label=b.textContent;b.disabled=true;b.innerHTML='<span class="spin"></span> Fetching…';
-    try{const res=await api("/verify",{method:"POST",body:JSON.stringify({url:b.dataset.verify,token_budget:+$("rBudget").value})});toast("Verification started.","ok");go("#/run/"+encodeURIComponent(res.id));}
+    try{askNotify(); const res=await api("/verify",{method:"POST",body:JSON.stringify({url:b.dataset.verify,token_budget:+$("rBudget").value})});watchRun(res.id);toast("Verification started.","ok");go("#/run/"+encodeURIComponent(res.id));}
     catch(e){toast(e.message,"err");b.disabled=false;b.textContent=label;}});
 }
 
@@ -1215,6 +1245,18 @@ async function viewReport(id){
 }
 /* ============================================================ your judgement (feedback) */
 const JUDGE={real_fix:"Yes, a real fix",not_real_fix:"No, not a real fix",unsure:"Not sure"};
+function rulesCard(d){
+  const rc=d.rules_compared||[]; if(!rc.length)return "";
+  const used=(d.decision||{}).rule, lab=d.feedback&&d.feedback.label;
+  const agrees=(v)=>!lab||lab==="unsure"?"—":v==="ABSTAIN"?"no verdict":((v==="ACCEPT")===(lab==="real_fix")?"✓ agrees":"✗ differs");
+  const sc=(r)=>r.score==null?"—":r.kind==="support_share"?Math.round(r.score*100)+"% support":((r.score>0?"+":"")+(+r.score).toFixed(3));
+  return `<details class="card" id="rulesBox"><summary class="card-h"><h3>Every decision rule</h3><span class="faint" style="font-size:12.5px">what each rule would decide from these same votes</span><span class="chev">▸</span></summary>
+    <div style="overflow-x:auto"><table class="t"><thead><tr><th>Rule</th><th>Verdict</th><th>Score</th>${lab&&lab!=="unsure"?"<th>Your label</th>":""}</tr></thead><tbody>
+    ${rc.map(r=>`<tr${r.rule===used?' style="background:var(--hover)"':""}><td><b>${esc(r.label)}</b>${r.rule===used?' <span class="pill p-run" style="font-size:10.5px;padding:1px 7px">used for this run</span>':""}<div class="faint" style="font-size:12px;margin-top:3px">${esc(r.measured||"")}</div></td>
+      <td>${verdictPill(r.verdict)}</td><td class="mono">${sc(r)}</td>${lab&&lab!=="unsure"?`<td>${agrees(r.verdict)}</td>`:""}</tr>`).join("")}
+    </tbody></table></div>
+    <div class="note">Recomputed from the votes stored with this run: no model call, nothing re-run. Change the rule used for new runs with PINOCCHIO_DECISION_RULE in .env.</div></details>`;
+}
 function judgeCard(d){
   const f=d.feedback||{};
   return `<div class="card" id="judgeCard"><div class="card-b">
@@ -1229,14 +1271,15 @@ function judgeCard(d){
 }
 function wireJudge(d){
   const card=$("judgeCard"); if(!card)return;
+  const syncRules=()=>{const rb=$("rulesBox"); if(!rb)return; const open=rb.open; rb.outerHTML=rulesCard(d); if(open&&$("rulesBox"))$("rulesBox").open=true;};
   const save=async(label)=>{
     try{d.feedback=await api("/assessments/"+encodeURIComponent(d.id)+"/feedback",{method:"PUT",body:JSON.stringify({label,note:$("judgeNote").value})});
-      card.outerHTML=judgeCard(d); wireJudge(d); toast("Saved: "+JUDGE[label]+".","ok");}
+      card.outerHTML=judgeCard(d); syncRules(); wireJudge(d); toast("Saved: "+JUDGE[label]+".","ok");}
     catch(e){toast(e.message,"err");}};
   card.querySelectorAll("[data-judge]").forEach(b=>b.onclick=()=>save(b.dataset.judge));
   $("judgeSave").onclick=()=>{if(d.feedback&&d.feedback.label)save(d.feedback.label);};
   const c=$("judgeClear"); if(c)c.onclick=async()=>{try{await api("/assessments/"+encodeURIComponent(d.id)+"/feedback",{method:"DELETE"});
-    d.feedback=null; card.outerHTML=judgeCard(d); wireJudge(d); toast("Answer cleared.");}catch(e){toast(e.message,"err");}};
+    d.feedback=null; card.outerHTML=judgeCard(d); syncRules(); wireJudge(d); toast("Answer cleared.");}catch(e){toast(e.message,"err");}};
 }
 async function viewRun(id){
   main().innerHTML=`<div class="crumbs"><a href="#/history">History</a> / …</div><div class="card"><div class="card-b"><div class="skel" style="width:50%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div></div>`;
@@ -1365,6 +1408,7 @@ function renderRun(d, refresh){
     <div class="stack">
       ${vcard}
       ${d.status==="COMPLETED"?judgeCard(d):""}
+      ${rulesCard(d)}
       <div class="card"><div class="card-h"><h3>Jury</h3><span class="faint" style="font-size:12.5px">${modelFallbacks(d).length?"answers from fixed rules (the model was not used), shown for reference":"four model reviewers and a rule-based patch check"}</span>
         ${d.jury.length&&!modelFallbacks(d).length?`<div class="tally"><span class="pill p-ok">${counts.SUPPORT} support</span><span class="pill p-bad">${counts.OPPOSE} oppose</span><span class="pill p-warn">${counts.UNCERTAIN} unsure</span></div>`:""}</div><div class="card-b">${jury}</div></div>
       ${d.issue_text?`<div class="card"><div class="card-h"><h3>Issue</h3></div><div class="card-b issue">${esc(d.issue_text)}</div></div>`:""}
@@ -1384,7 +1428,7 @@ function renderRun(d, refresh){
     $("aJson").onclick=()=>{const blob=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});const a=document.createElement("a");
       a.href=URL.createObjectURL(blob);a.download=`pinocchio-${(d.repository||"run").replace(/[^\w.-]+/g,"_")}-${d.id.slice(0,8)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
     $("aAgain").onclick=async()=>{const b=$("aAgain");b.disabled=true;b.innerHTML=`<span class="spin"></span> Starting…`;
-      try{const r=await api("/verify",{method:"POST",body:JSON.stringify({url:d.url,token_budget:d.token_budget||defaultBudget()})});toast("Verification started.","ok");go("#/run/"+encodeURIComponent(r.id));}
+      try{askNotify(); const r=await api("/verify",{method:"POST",body:JSON.stringify({url:d.url,token_budget:d.token_budget||defaultBudget()})});watchRun(r.id);toast("Verification started.","ok");go("#/run/"+encodeURIComponent(r.id));}
       catch(e){toast(e.message,"err");b.disabled=false;b.textContent="Verify again";}};
   }
   clearInterval(tick);
@@ -1430,7 +1474,11 @@ function viewSettings(){
         <div class="field"><label>Default token budget</label><div class="radio-cards">${BUDGETS.map(x=>`<input type="radio" name="bud" id="b${x}" value="${x}" ${x===b?"checked":""}><label for="b${x}">${x.toLocaleString("en-IN")}<span>${{500:"quick",1000:"light",1500:"default",2000:"thorough"}[x]}</span></label>`).join("")}</div></div>
         <div class="field" style="margin-bottom:0"><label>Theme</label><div class="radio-cards" style="grid-template-columns:repeat(2,1fr);max-width:300px">
           <input type="radio" name="thm" id="tDark" value="dark" ${theme==="dark"?"checked":""}><label for="tDark">Dark</label>
-          <input type="radio" name="thm" id="tLight" value="light" ${theme==="light"?"checked":""}><label for="tLight">Light</label></div></div></div></div>
+          <input type="radio" name="thm" id="tLight" value="light" ${theme==="light"?"checked":""}><label for="tLight">Light</label></div></div>
+        <div class="field" style="margin:18px 0 0"><label>When a run finishes</label><div class="radio-cards" style="grid-template-columns:repeat(2,1fr);max-width:300px">
+          <input type="radio" name="ntf" id="nOn" value="on" ${notifyOn()?"checked":""}><label for="nOn">Notify me</label>
+          <input type="radio" name="ntf" id="nOff" value="off" ${notifyOn()?"":"checked"}><label for="nOff">Don't</label></div>
+          <div class="faint" id="ntfState" style="font-size:12.5px;margin-top:8px">${notifyOn()?esc(notifyState()):"Off: you still see a message inside PINOCCHIO."}</div></div></div></div>
       <div class="card set-sec" id="sSys"><div class="card-h"><h3>System</h3><div class="spacer"></div><button class="btn btn-quiet btn-sm" id="sRe">${IC.redo} Check again</button></div>
         <ul class="status-list" id="statusList" data-full="1">${lastSetup?setupItems(lastSetup,true):`<li><div class="skel" style="width:70%"></div></li>`}</ul>
         <div class="note">The model and GitHub token are set by whoever runs this server, in <span class="mono">PINOCCHIO/.env</span>. They are never shown in the browser.</div></div>
@@ -1448,6 +1496,8 @@ function viewSettings(){
     catch(err){$("wErr").textContent=err.message;}finally{btn.disabled=false;}};
   document.querySelectorAll('input[name="bud"]').forEach(r=>r.onchange=()=>{setPref("budget",r.value);toast("Default budget: "+(+r.value).toLocaleString("en-IN")+" tokens","ok");});
   document.querySelectorAll('input[name="thm"]').forEach(r=>r.onchange=()=>setTheme(r.value));
+  document.querySelectorAll('input[name="ntf"]').forEach(r=>r.onchange=()=>{setPref("notify",r.value); if(r.value==="on")askNotify();
+    $("ntfState").textContent=r.value==="on"?notifyState():"Off: you still see a message inside PINOCCHIO.";});
   $("sRe").onclick=async()=>{const btn=$("sRe");btn.disabled=true;loadHealth();await loadSetup();btn.disabled=false;toast("Checked again.");};
   loadHealth(); loadSetup();
 }

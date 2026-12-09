@@ -129,3 +129,36 @@ def decide(opinions: Iterable[Any], rule_name: str | None = None) -> RuleDecisio
 
 def _word(verdict: str) -> str:
     return {"ACCEPT": "ACCEPT", "REJECT": "REJECT"}.get(verdict, "no verdict")
+
+
+GROUNDING_ROLE = "EVIDENCE_GROUNDING"
+
+
+def compare_rules(opinions: Iterable[Any]) -> list[dict[str, Any]]:
+    """What every rule in rules.toml would decide from the same stored opinions (no model call).
+
+    Applies the same safety rule as the pipeline: if the model did not answer for one of the
+    reviewers (a fallback opinion that is not the rule-based grounding check), no rule decides.
+
+    Example, the #1919 run: Rule A ACCEPT (+0.912), Rule B ACCEPT (+0.912), v3 thresholds
+    ACCEPT (support share 0.80, counting the rule-based check as a vote).
+    """
+    ops = list(opinions)
+    model_fell_back = [o for o in ops if _role(o) != GROUNDING_ROLE and o.is_fallback]
+    rules, _default = load_rules()
+    out = []
+    for name, rule in rules.items():
+        if model_fell_back:
+            out.append({"rule": name, "label": rule.label, "kind": rule.kind, "verdict": "ABSTAIN", "score": None,
+                        "reason": f"No verdict: the model was not used for {len(model_fell_back)} reviewer(s).",
+                        "measured": rule.measured})
+            continue
+        d = decide(ops, name)
+        out.append({"rule": name, "label": rule.label, "kind": rule.kind, "verdict": d.verdict, "score": d.score,
+                    "reason": d.reason, "measured": rule.measured})
+    return out
+
+
+def _role(o: Any) -> str:
+    r = o.role
+    return r.value if hasattr(r, "value") else str(r)

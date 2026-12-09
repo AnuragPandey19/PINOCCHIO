@@ -182,6 +182,8 @@ class TestVerify:
         from pinocchio.version import APPLICATION_VERSION
 
         assert d["app_version"] == APPLICATION_VERSION  # printed on the report page
+        used = [r for r in d["rules_compared"] if r["rule"] == d["decision"]["rule"]]
+        assert len(used) == 1 and used[0]["verdict"] == d["verdict"], "the rule used gives the run's own verdict"
         if d["jury_context"] == "patch":  # the default: grounding has no evidence, the patch check is shown
             pc = d["patch_check"]
             assert pc["claims"] == pc["found"] + pc["not_found"] + pc["general"]
