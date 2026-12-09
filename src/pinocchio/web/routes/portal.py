@@ -85,6 +85,11 @@ def _ensure_tables(storage: StorageEngine) -> None:
                 id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
                 subject TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, client TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS portal_feedback (
+                assessment_id TEXT NOT NULL, username TEXT NOT NULL,
+                label TEXT NOT NULL CHECK (label IN ('real_fix', 'not_real_fix', 'unsure')),
+                note TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL,
+                PRIMARY KEY (assessment_id, username));
             """
         )
 
@@ -274,6 +279,8 @@ def assessment_detail(
             "ORDER BY is_protected DESC, score DESC, file_path, start_line",
             (assessment_id,))]
         repo = conn.execute("SELECT name FROM repositories WHERE id = ?", (a.get("repository_id"),)).fetchone()
+        fb = conn.execute("SELECT label, note, updated_at FROM portal_feedback WHERE assessment_id = ? AND username = ?",
+                          (assessment_id, user["username"])).fetchone()
 
     stages = json.loads(trace["stages_json"]) if trace else []
     logs = json.loads(trace["logs_json"]) if trace else []
@@ -325,6 +332,7 @@ def assessment_detail(
         "retrieval": retrieval,
         "budget_note": budget_note,
         "patch_check": patch_check,
+        "feedback": dict(fb) if fb else None,
         "app_version": APPLICATION_VERSION,  # the version showing the run (runs do not store their own)
         "llm": llm,
         "decision": decision,

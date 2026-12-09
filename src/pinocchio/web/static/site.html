@@ -264,6 +264,10 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--hover)}
 .seg a,.seg button{padding:6px 12px;border-radius:8px;color:var(--muted);font-weight:500;font-size:13px;border:0;background:none}
 .seg a:hover,.seg button:hover{text-decoration:none;color:var(--ink)}
 .seg .on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.judge{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.judge .q{font-weight:700}
+.judge-note{margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.judge-note textarea.input{min-height:60px;flex:1}
 .status-list{list-style:none;margin:0;padding:6px 0}
 .status-list li{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13.5px}
 .status-list li.full{flex-wrap:wrap;align-items:baseline;row-gap:0}
@@ -918,6 +922,7 @@ async function viewDashboard(){
     <div class="stack">
       <div class="card"><div class="card-h"><h3>System status</h3><div class="spacer"></div><button class="btn btn-quiet btn-sm" id="reStatus" title="Check again">${IC.redo}</button></div>
         <ul class="status-list" id="statusList">${lastSetup?setupItems(lastSetup,false):lastStatus?statusItems(lastStatus):`<li><div class="skel" style="width:70%"></div></li>`}</ul></div>
+      <div class="card" id="labelsCard"><div class="card-h"><h3>Your labels</h3><div class="spacer"></div><a href="/api/portal/feedback/export.csv">Download CSV</a></div><div class="card-b" id="labelsBody"><div class="skel" style="width:60%"></div></div></div>
       <div class="card"><div class="card-h"><h3>Your repositories</h3><div class="spacer"></div><a href="#/repos">Manage</a></div><div id="miniRepos"><div class="card-b"><div class="skel" style="width:60%"></div></div></div></div>
     </div>
   </div>`;
@@ -934,6 +939,12 @@ async function viewDashboard(){
       <div class="card kpi"><div class="l">${IC.layers} Context saved</div><div class="v">${s.token_reduction_pct==null?"—":s.token_reduction_pct+"%"}</div><div class="s">${s.raw_tokens?fmtN(s.raw_tokens)+" → "+fmtN(s.retained_tokens)+" tokens":"after your first run"}</div></div>
       <div class="card kpi"><div class="l">${IC.clock} Average run</div><div class="v">${s.avg_duration_ms?fmtMs(s.avg_duration_ms):"—"}</div><div class="s">${s.repos} repositor${s.repos===1?"y":"ies"} connected</div></div>`;
     $("recent").innerHTML=runsTable(runs.slice(0,6),true);
+    api("/feedback/summary").then(f=>{const b=$("labelsBody"); if(!b)return;
+      b.innerHTML=!f.labelled?`<div class="muted" style="font-size:13.5px">On a finished run, answer "Is this a real fix?". Your answers show how often PINOCCHIO agrees with you on real pull requests.</div>`
+        :`<div style="font-size:13.5px">${f.labelled} run${f.labelled===1?"":"s"} labelled (${f.by_label.real_fix} yes, ${f.by_label.not_real_fix} no, ${f.by_label.unsure} not sure).<br>
+          ${f.decided?`When PINOCCHIO gave a verdict, it agreed with you <b>${f.right} of ${f.decided}</b> times.`:"PINOCCHIO has not given a verdict on any run you answered yes or no on."}
+          ${f.no_verdict?`<br>It gave no verdict on ${f.no_verdict} of them.`:""}</div>
+          ${f.decided&&f.decided<30?`<div class="faint" style="font-size:12px;margin-top:8px">Fewer than 30 decided runs: too few to trust as a rate.</div>`:""}`;}).catch(()=>{});
     $("miniRepos").innerHTML=repos.length?`<ul class="mini-repos">${repos.slice(0,6).map(r=>`<li data-repo="${esc(r.id)}"><span class="faint">${IC.repo}</span><span style="font-weight:600">${esc(r.full_name)}</span><span class="spacer"></span><span class="faint" style="font-size:12px">${esc(r.language||"")}</span></li>`).join("")}</ul>`
       :emptyBox(IC.repo,"No repositories yet","Connect one to browse its pull requests.",`<a class="btn btn-ghost btn-sm" href="#/repos">Connect a repository</a>`);
     document.querySelectorAll("[data-repo]").forEach(el=>el.onclick=()=>go("#/repo/"+encodeURIComponent(el.dataset.repo)+"/closed"));
@@ -1140,6 +1151,7 @@ async function viewReport(id){
       Run ${esc(when)} · took ${fmtMs(d.duration_ms)} · budget ${fmtN(d.token_budget)} tokens · CI ${esc(d.ci_status||"UNKNOWN")}</div>
     <div class="verdict"><div class="vbig ${fb.length?"ABSTAIN":esc(d.verdict||"")}">${fb.length?"NO VERDICT":esc(d.verdict||d.status)}</div>
       <div><b>${esc(head)}</b><br>${esc(sub)}${dec.score!=null&&!fb.length?`<br><span class="small">Jury score ${(+dec.score>0?"+":"")+(+dec.score).toFixed(3)}</span>`:""}</div></div>
+    ${d.feedback?`<p class="small" style="margin-top:10px">Reviewer's judgement: <b>${esc(JUDGE[d.feedback.label]||d.feedback.label)}</b>${d.feedback.note?" — "+esc(d.feedback.note):""}</p>`:""}
     ${d.status==="FAILED"?`<div class="warnbox"><b>The run failed.</b> ${esc(d.error_message||"")}</div>`:""}
     ${fb.length?`<div class="warnbox"><b>The model did not answer for ${fb.length} of 4 reviewers.</b> Reason: ${esc([...new Set(fb.map(j=>j.fallback_reason||"unknown reason"))].join("; "))}.</div>`:""}
     <h2>How this verdict was made</h2>
@@ -1165,6 +1177,31 @@ async function viewReport(id){
     <p class="small" style="margin-top:22px">Run ${esc(d.id)} · report printed ${esc(new Date().toLocaleString())} by PINOCCHIO ${esc(d.app_version||"")}. Token counts use tiktoken cl100k_base; the model's own tokenizer counts somewhat differently.</p>
   </article>`;
   $("rPrint").onclick=()=>window.print();
+}
+/* ============================================================ your judgement (feedback) */
+const JUDGE={real_fix:"Yes, a real fix",not_real_fix:"No, not a real fix",unsure:"Not sure"};
+function judgeCard(d){
+  const f=d.feedback||{};
+  return `<div class="card" id="judgeCard"><div class="card-b">
+    <div class="judge"><span class="q">Is this a real fix?</span>
+      <div class="seg" role="group" aria-label="Your judgement">${Object.entries({real_fix:"Yes",not_real_fix:"No",unsure:"Not sure"}).map(([k,l])=>`<button type="button" data-judge="${k}" class="${f.label===k?"on":""}" aria-pressed="${f.label===k}">${l}</button>`).join("")}</div>
+      <span class="faint" style="font-size:12.5px" id="judgeState">${f.label?`Saved ${esc(ago(f.updated_at))}`:"Your answer is not saved yet"}</span>
+      ${f.label?`<button type="button" class="btn btn-quiet btn-sm" id="judgeClear">Clear</button>`:""}</div>
+    <div class="judge-note"><textarea class="input" id="judgeNote" maxlength="1000" placeholder="Why? (optional, for example: the test passes but the root cause is elsewhere)">${esc(f.note||"")}</textarea>
+      <button type="button" class="btn btn-ghost btn-sm" id="judgeSave" ${f.label?"":"disabled"}>Save note</button></div>
+    <div class="faint" style="font-size:12.5px;margin-top:10px">Your answer never changes this verdict. It records whether the change really fixes the problem, so PINOCCHIO can be measured on real pull requests. Labels stay on this server; download them from the dashboard.</div>
+  </div></div>`;
+}
+function wireJudge(d){
+  const card=$("judgeCard"); if(!card)return;
+  const save=async(label)=>{
+    try{d.feedback=await api("/assessments/"+encodeURIComponent(d.id)+"/feedback",{method:"PUT",body:JSON.stringify({label,note:$("judgeNote").value})});
+      card.outerHTML=judgeCard(d); wireJudge(d); toast("Saved: "+JUDGE[label]+".","ok");}
+    catch(e){toast(e.message,"err");}};
+  card.querySelectorAll("[data-judge]").forEach(b=>b.onclick=()=>save(b.dataset.judge));
+  $("judgeSave").onclick=()=>{if(d.feedback&&d.feedback.label)save(d.feedback.label);};
+  const c=$("judgeClear"); if(c)c.onclick=async()=>{try{await api("/assessments/"+encodeURIComponent(d.id)+"/feedback",{method:"DELETE"});
+    d.feedback=null; card.outerHTML=judgeCard(d); wireJudge(d); toast("Answer cleared.");}catch(e){toast(e.message,"err");}};
 }
 async function viewRun(id){
   main().innerHTML=`<div class="crumbs"><a href="#/history">History</a> / …</div><div class="card"><div class="card-b"><div class="skel" style="width:50%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div></div>`;
@@ -1292,6 +1329,7 @@ function renderRun(d, refresh){
   <div class="cols">
     <div class="stack">
       ${vcard}
+      ${d.status==="COMPLETED"?judgeCard(d):""}
       <div class="card"><div class="card-h"><h3>Jury</h3><span class="faint" style="font-size:12.5px">${modelFallbacks(d).length?"answers from fixed rules (the model was not used), shown for reference":"four model reviewers and a rule-based patch check"}</span>
         ${d.jury.length&&!modelFallbacks(d).length?`<div class="tally"><span class="pill p-ok">${counts.SUPPORT} support</span><span class="pill p-bad">${counts.OPPOSE} oppose</span><span class="pill p-warn">${counts.UNCERTAIN} unsure</span></div>`:""}</div><div class="card-b">${jury}</div></div>
       ${d.issue_text?`<div class="card"><div class="card-h"><h3>Issue</h3></div><div class="card-b issue">${esc(d.issue_text)}</div></div>`:""}
@@ -1306,6 +1344,7 @@ function renderRun(d, refresh){
     </div>
   </div>`;
   if(!running){
+    wireJudge(d);
     $("aCopy").onclick=async()=>{try{await navigator.clipboard.writeText(runSummary(d));toast("Summary copied.","ok");}catch(e){toast("Copy is blocked by the browser here.","err");}};
     $("aJson").onclick=()=>{const blob=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});const a=document.createElement("a");
       a.href=URL.createObjectURL(blob);a.download=`pinocchio-${(d.repository||"run").replace(/[^\w.-]+/g,"_")}-${d.id.slice(0,8)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};

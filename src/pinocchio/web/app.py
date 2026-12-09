@@ -17,6 +17,7 @@ from pinocchio.web.routes import (
     gateway,
     portal,
     setup,
+    feedback,
 )
 
 
@@ -58,6 +59,7 @@ def create_app() -> FastAPI:
     app.include_router(gateway.router, prefix="/api")
     app.include_router(portal.router, prefix="/api")
     app.include_router(setup.router, prefix="/api")
+    app.include_router(feedback.router, prefix="/api")
     app.include_router(portal.page_router)  # the website at / (static/site.html)
 
     return app
