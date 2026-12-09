@@ -35,7 +35,7 @@
 - `docs/MOVE_MAP.md` says where every v3 file went.
 
 ## Baselines (8 Dec 2026)
-- Tests after Phase 3.2b: 1047 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
+- Tests after Phase 3.2d: 1048 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
   - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers".
     Tokens: v3 42,248 -> 1,469 (characters/4 estimate); since 2.4a 33,363 -> 1,490 (real cl100k count), 3 protected
@@ -48,6 +48,8 @@
   and **measure** with versus without retrieval (v4 numbers) before keeping it.
 - Remove the escalation (Tier 1->2->3) claim from the product. Tier 1 AUC 0.494 is chance level.
 - Default decision rule: Rule A, with Rule B and the live thresholds (0.40/0.70) selectable by name in one config file.
+- Retrieval default bm25 (9 Dec 2026): 4-PR model-off check, full 15.6-22.4 s vs bm25 0.08-0.24 s, bm25 picked related
+  code at least as well; small sample, not a measured result.
 
 ## Status
 - Phase 0 (audit) is done. Phase 1 (restructure, zero behaviour change) is done and verified.
@@ -98,3 +100,5 @@
 - Jury prompt never tells the model the patch's evidence id ('patch_diff'), so in patch-only mode the grounding audit marks
   every claim unsupported (stored vote OPPOSE, counted only by support_share). Shown instead: the patch check
   (jury/patch_check.py). Fixing the prompt needs a new measurement.
+- Budget step fills the budget with many tiny pieces (score per token favours them; median 15-22 tokens). Display only,
+  since the jury reads the patch alone. Possible display fix: group picked pieces by file.

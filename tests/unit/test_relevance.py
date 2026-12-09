@@ -157,3 +157,11 @@ def test_reranker_model_is_loaded_once_per_server(monkeypatch: pytest.MonkeyPatc
     first, second = rr.CrossEncoderReranker(), rr.CrossEncoderReranker()
     assert first._get_model() is second._get_model()
     assert loads == ["cross-encoder/ms-marco-MiniLM-L-6-v2"]
+
+
+def test_keyword_ranking_is_the_default(monkeypatch) -> None:  # noqa: ANN001
+    """v4 ranking comparison, 9 Dec 2026: full ranking cost 15-22 s and did not pick better code."""
+    import pinocchio.retrieve.relevance as rel
+
+    monkeypatch.delenv(rel.MODE_ENV, raising=False)
+    assert rel.retrieval_mode() == "bm25"

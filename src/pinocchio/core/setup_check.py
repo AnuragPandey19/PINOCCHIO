@@ -160,7 +160,7 @@ def check_retrieval_models(cached: Optional[Callable[[str], bool]] = None) -> Ch
     except ValueError as exc:
         return Check("retrieval", title, "fail", str(exc), f"Set {MODE_ENV} to full, bm25 or off.")
     if mode != "full":
-        return Check("retrieval", title, "ok", f"Not needed: {MODE_ENV}={mode}.")
+        return Check("retrieval", title, "ok", f"Not needed: code is ranked by keywords ({MODE_ENV}={mode}).")
     is_here = cached or is_cached
     missing = [m for m in RETRIEVAL_MODELS if not is_here(m)]
     if missing:

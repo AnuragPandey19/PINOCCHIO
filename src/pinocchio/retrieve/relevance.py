@@ -13,8 +13,16 @@ How R is computed (two stages, so a big repository stays fast on a laptop CPU):
 4. Scores are divided by the best one, so the most relevant chunk gets 1.0; a chunk keyword
    search did not match at all gets 0.
 
-``PINOCCHIO_RETRIEVAL`` chooses how much of this runs: ``full`` (default), ``bm25`` (keyword
-search only, no model downloads) or ``off`` (every chunk 0, as in v3). The embedding and reranker
+``PINOCCHIO_RETRIEVAL`` chooses how much of this runs: ``bm25`` (default since 9 Dec 2026:
+keyword search only, no model downloads), ``full`` (all of the above) or ``off`` (every chunk 0,
+as in v3).
+
+Why bm25 is the default (v4 check, model off, budget 1500, 4 PRs: commons-lang #1919 and #680,
+click #3901, attrs #1646; raw output in _v4_baseline/v4_ranking_compare.txt): ranking took
+0.08-0.24 s instead of 15.6-22.4 s, and keyword ranking picked code at least as related, often
+more (the changed function's sibling overloads, the help-text code a PR touched) where full
+ranking picked unrelated one-liners. Four PRs is a small sample, not a measured result. Since
+the jury reads the patch alone, ranking only changes what the person is shown, not the verdict. The embedding and reranker
 models are downloaded on first use; if one cannot load, the modules fall back to simpler scorers.
 Which parts really ran is returned in the status and stored with the run, never assumed.
 """
@@ -32,6 +40,8 @@ from pinocchio.retrieve.rrf import reciprocal_rank_fusion
 
 MODE_ENV = "PINOCCHIO_RETRIEVAL"
 MODES = ("full", "bm25", "off")
+DEFAULT_MODE = "bm25"
+"""See the module docstring for why (v4 ranking comparison, 9 Dec 2026)."""
 DENSE_POOL = 300
 """How many keyword-search results go on to embedding search."""
 RERANK_TOP = 50
@@ -40,7 +50,7 @@ QUERY_CHARS = 4000
 
 
 def retrieval_mode() -> str:
-    mode = (os.environ.get(MODE_ENV, "") or "full").strip().lower()
+    mode = (os.environ.get(MODE_ENV, "") or DEFAULT_MODE).strip().lower()
     if mode not in MODES:
         raise ValueError(f"unknown {MODE_ENV} {mode!r}; choose one of: {', '.join(MODES)}")
     return mode
