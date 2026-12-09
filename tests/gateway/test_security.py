@@ -95,16 +95,17 @@ def test_proxy_address_only_when_trusted(monkeypatch: pytest.MonkeyPatch) -> Non
     assert access.client_ip(request) == "203.0.113.9"
 
 
-# --------------------------------------------------------------------------- admins
+# --------------------------------------------------------------------------- admins (no run limit)
 
 
-def test_admins_read_messages_others_do_not(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_me_says_who_is_admin_and_the_inbox_is_gone(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     _signup(client)
     assert client.get("/api/portal/me").json()["is_admin"] is False
-    assert client.get("/api/portal/messages").status_code == 403
     monkeypatch.setenv("PINOCCHIO_ADMINS", "boss, Anurag")
     assert client.get("/api/portal/me").json()["is_admin"] is True
-    assert client.get("/api/portal/messages").status_code == 200
+    # the contact form and Messages inbox were removed (10 Dec 2026)
+    assert client.get("/api/portal/messages").status_code == 404
+    assert client.post("/api/portal/contact", json={"name": "x", "email": "x@y.z", "message": "hello there"}).status_code == 404
 
 
 # --------------------------------------------------------------------------- run limit

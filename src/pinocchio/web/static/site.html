@@ -526,7 +526,7 @@ const BUDGETS = [500,1000,1500,2000];
 const EXAMPLE_PR = "https://github.com/apache/commons-lang/pull/680";
 
 /* ============================================================ state & helpers */
-let me = null, timer = null, tick = null, unread = 0, lastStatus = null, lastSetup = null, setupTried = false;
+let me = null, timer = null, tick = null, lastStatus = null, lastSetup = null, setupTried = false;
 const $ = (id) => document.getElementById(id);
 const root = () => $("root");
 function esc(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -598,7 +598,7 @@ document.addEventListener("click",(e)=>{
 
 /* ============================================================ router */
 const PUBLIC = {"":viewHome,"about":viewAbout,"contact":viewContact,"signin":()=>viewAuth("in"),"github":(r)=>viewGithubResult(r),"signup":()=>viewAuth("up")};
-const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"prepo":(pid,rid,st)=>viewRepo(rid,st,pid),"projects":viewProjects,"project":(pid,tab)=>viewProject(pid,tab),"history":viewHistory,"run":viewRun,"report":viewReport,"queue":viewQueue,"messages":viewMessages,"settings":viewSettings};
+const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"prepo":(pid,rid,st)=>viewRepo(rid,st,pid),"projects":viewProjects,"project":(pid,tab)=>viewProject(pid,tab),"history":viewHistory,"run":viewRun,"report":viewReport,"queue":viewQueue,"settings":viewSettings};
 function parts(){return (location.hash||"#/").slice(1).split("#")[0].replace(/^\/?/,"").split("/");}
 function isAppRoute(){return parts()[0] in APP;}
 window.addEventListener("hashchange",route);
@@ -645,7 +645,7 @@ function footer(){
       <p class="muted" style="max-width:320px;font-size:13.5px;margin:14px 0 0">Budget-aware verification of AI-generated code patches. Early-stage and advisory: always review code before merging.</p></div>
     <div><h4>Product</h4><a href="#/how">How it works</a><a href="#/signup">Create an account</a><a href="#/signin">Sign in</a></div>
     <div><h4>Project</h4><a href="#/about">About</a><a href="#/about#team">Team</a><a href="${GITHUB_URL}" target="_blank" rel="noopener">Source code</a><a href="${GITHUB_URL}/tree/main/paper" target="_blank" rel="noopener">Research paper</a></div>
-    <div><h4>Contact</h4><a href="#/contact">Send a message</a><a href="mailto:${TEAM_EMAIL}">${TEAM_EMAIL}</a></div>
+    <div><h4>Contact</h4><a href="#/contact">Contact page</a><a href="mailto:${TEAM_EMAIL}">${TEAM_EMAIL}</a></div>
     <div class="legal"><span>© 2026 PINOCCHIO team</span><span>Verdicts are advisory. Always review code before merging.</span></div>
   </div></footer>`;
 }
@@ -797,41 +797,23 @@ function viewContact(){
   document.title="Contact · PINOCCHIO";
   pubShell("contact",`
   <section class="page-head"><div class="wrap"><div class="eyebrow" style="color:var(--accent)">Contact</div>
-    <h1>Get in touch</h1><p>Questions about the project, a bug report, or want to try it on your repository? Send us a message.</p></div></section>
+    <h1>Get in touch</h1><p>Questions about the project, a bug report, or want to try it on your repository? Email the team or open an issue.</p></div></section>
   <section class="section" style="padding-top:48px"><div class="wrap contact-grid">
-    <div class="card" id="contactCard"><div class="card-b" style="padding:28px">
-      <form id="cf" novalidate>
-        <div class="two" style="gap:14px">
-          <div class="field"><label for="cName">Your name</label><input class="input" id="cName" maxlength="80" required autocomplete="name" value="${me?esc(me.name):""}"></div>
-          <div class="field"><label for="cEmail">Email</label><input class="input" id="cEmail" type="email" maxlength="120" required autocomplete="email" value="${me&&/@/.test(me.username)?esc(me.username):""}"></div>
-        </div>
-        <div class="field"><label for="cSubj">Subject</label>
-          <select class="input" id="cSubj"><option>General question</option><option>Bug report</option><option>Try it on my repository</option><option>Research collaboration</option><option>Other</option></select></div>
-        <div class="field"><label for="cMsg">Message</label><textarea class="input" id="cMsg" maxlength="4000" required placeholder="Tell us what you need…"></textarea>
-          <div class="hint"><span id="cCount">0</span> / 4,000 characters · at least 10</div></div>
-        <div class="form-err" id="cErr"></div>
-        <button class="btn btn-primary btn-lg" id="cBtn" type="submit">Send message</button>
-      </form></div></div>
+    <div class="card"><div class="card-b" style="padding:28px">
+      <h2 style="margin:0 0 8px">Talk to the team</h2>
+      <p class="muted" style="margin:0 0 22px">Questions, a bug report, or want to try PINOCCHIO on your repository? Email us, or open an issue on GitHub so others can follow it.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-lg" href="mailto:${TEAM_EMAIL}?subject=${encodeURIComponent("PINOCCHIO")}">${IC.mail} Email the team</a>
+        <a class="btn btn-ghost btn-lg" href="${GITHUB_URL}/issues" target="_blank" rel="noopener">${IC.git} Open an issue</a>
+      </div></div></div>
     <div class="stack">
       <div class="card card-b"><ul class="info-list">
         <li><span class="ic">${IC.mail}</span><div><b>Email</b><a href="mailto:${TEAM_EMAIL}">${TEAM_EMAIL}</a></div></li>
         <li><span class="ic">${IC.git}</span><div><b>GitHub</b><a href="${GITHUB_URL}" target="_blank" rel="noopener">AnuragPandey19/PINOCCHIO</a></div></li>
         <li><span class="ic">${IC.map}</span><div><b>Where</b><span class="muted">India</span></div></li>
       </ul></div>
-      <div class="card card-b muted" style="font-size:13px">Messages are saved on this PINOCCHIO server, and the team reads them on its Messages page. Nothing is sent to a third party.</div>
     </div>
   </div></section>`);
-  const msg=$("cMsg"); msg.oninput=()=>{$("cCount").textContent=msg.value.length.toLocaleString("en-IN");};
-  $("cf").onsubmit=async(e)=>{e.preventDefault();$("cErr").textContent="";
-    const body={name:$("cName").value.trim(),email:$("cEmail").value.trim(),subject:$("cSubj").value,message:msg.value.trim()};
-    if(!body.name){$("cErr").textContent="Enter your name.";return;}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){$("cErr").textContent="Enter a valid email address.";return;}
-    if(body.message.length<10){$("cErr").textContent="Write at least 10 characters.";return;}
-    const b=$("cBtn");b.disabled=true;b.innerHTML=`<span class="spin"></span> Sending…`;
-    try{await api("/contact",{method:"POST",body:JSON.stringify(body)});
-      $("contactCard").innerHTML=`<div class="sent"><div class="ok">✓</div><h2 style="margin:0 0 6px">Message sent</h2><p class="muted" style="margin:0 0 20px">Thanks, ${esc(body.name.split(" ")[0])}. We'll reply to ${esc(body.email)}.</p><button class="btn btn-ghost" id="again">Send another</button></div>`;
-      $("again").onclick=viewContact;}
-    catch(err){$("cErr").textContent=err.message;b.disabled=false;b.textContent="Send message";}};
 }
 
 /* ============================================================ sign in / up */
@@ -894,7 +876,6 @@ function shell(page){
         ${NAV.map(([k,l,ic])=>`<a class="nav" data-nav="${k}" href="#/${k}">${ic}${l}</a>`).join("")}
         <div class="side-label">Team</div>
         <a class="nav" data-nav="projects" href="#/projects">${IC.team}Projects</a>
-        ${me&&me.is_admin?`<a class="nav" data-nav="messages" href="#/messages">${IC.mail}Messages<span class="badge hidden" id="msgBadge"></span></a>`:""}
         <a class="nav" data-nav="settings" href="#/settings">${IC.gear}Settings</a>
         <div class="side-foot">
           <a class="nav" href="#/about">${IC.info}About</a>
@@ -915,13 +896,13 @@ function shell(page){
       </div></div>`;
     $("avatar").onclick=(e)=>{e.stopPropagation();$("menuPop").classList.toggle("hidden");};
     $("signOut").onclick=async()=>{try{await api("/logout",{method:"POST"});}catch(e){} me=null;toast("Signed out.");go("#/");};
-    loadHealth(); loadUnread(); loadSetup();
+    loadHealth(); loadSetup();
     api("/assessments/search?status=RUNNING&limit=50").then(r=>r.rows.forEach(x=>watchRun(x.id))).catch(()=>{});
   }
   $("avatar").textContent=initials(me.name||me.username);
   $("whoName").textContent=me.name||me.username; $("whoUser").textContent="@"+me.username;
   document.querySelectorAll(".side [data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===active));
-  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",report:"Report",queue:"Queue",projects:"Projects",project:"Project",prepo:"Project repository",messages:"Messages",settings:"Settings"};
+  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",report:"Report",queue:"Queue",projects:"Projects",project:"Project",prepo:"Project repository",settings:"Settings"};
   $("topTitle").textContent=titles[page]||""; document.title=(titles[page]||"PINOCCHIO")+" · PINOCCHIO";
   $("menuPop").classList.add("hidden");
 }
@@ -972,11 +953,6 @@ function renderSetup(){
   b.classList.toggle("hidden",!bad.length);
   b.innerHTML=bad.length?`<b>Not ready to verify.</b> ${bad.map(c=>esc(c.title)+": "+esc(c.message)).join(" ")} <a href="#/settings" id="setupGo">How to fix it</a>`:"";
   const g=$("setupGo"); if(g)g.onclick=(e)=>{e.preventDefault();go("#/settings");setTimeout(()=>$("sSys")?.scrollIntoView({behavior:"smooth"}),80);};
-}
-async function loadUnread(){
-  if(!me||!me.is_admin)return; // v4.1 stage D: contact messages are for this server's admins only
-  try{const m=await api("/messages");unread=m.filter(x=>!x.read).length;const b=$("msgBadge");
-    if(b){b.textContent=unread;b.classList.toggle("hidden",!unread);}}catch(e){}
 }
 
 /* ============================================================ dashboard */
@@ -1673,24 +1649,6 @@ function renderRun(d, refresh){
   }
   clearInterval(tick);
   if(running){const upd=()=>{const el=$("elapsed");if(!el){clearInterval(tick);return;}const s=Math.max(0,(Date.now()-new Date(d.created_at))/1000);el.textContent=Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");};upd();tick=setInterval(upd,1000);}
-}
-
-/* ============================================================ messages */
-async function viewMessages(){
-  main().innerHTML=`
-  <div class="page-title"><div><div class="eyebrow">Team</div><h1>Messages</h1><p>Messages sent through the website's Contact page. They are stored on this server only.</p></div>
-    <div class="spacer"></div><a class="btn btn-ghost" href="#/contact" target="_blank">Open contact page ↗</a></div>
-  <div class="card" id="msgs"><div class="card-b"><div class="skel" style="width:60%"></div></div></div>`;
-  try{const m=await api("/messages");unread=m.filter(x=>!x.read).length;const b=$("msgBadge");if(b){b.textContent=unread;b.classList.toggle("hidden",!unread);}
-    $("msgs").innerHTML=m.length?m.map(x=>`<div class="msg ${x.read?"":"unread"}"><div class="av">${esc(initials(x.name))}</div>
-      <div style="flex:1;min-width:0"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(x.name)}</b><a href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Re: "+(x.subject||"PINOCCHIO"))}">${esc(x.email)}</a>
-        ${x.read?"":'<span class="pill p-run" style="font-size:11px">new</span>'}<span class="spacer"></span><span class="faint" style="font-size:12.5px">${esc(ago(x.created_at))}</span></div>
-        <div style="font-weight:600;margin-top:2px">${esc(x.subject||"(no subject)")}</div><div class="body">${esc(x.message)}</div>
-        <div style="margin-top:10px;display:flex;gap:8px"><a class="btn btn-ghost btn-sm" href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Re: "+(x.subject||"PINOCCHIO"))}">${IC.mail} Reply by email</a>
-        ${x.read?"":`<button class="btn btn-quiet btn-sm" data-read="${x.id}">Mark as read</button>`}</div></div></div>`).join("")
-      :emptyBox(IC.mail,"No messages yet","When someone uses the Contact page, the message shows up here.");
-    document.querySelectorAll("[data-read]").forEach(b=>b.onclick=async()=>{try{await api(`/messages/${b.dataset.read}/read`,{method:"POST"});viewMessages();}catch(e){toast(e.message,"err");}});
-  }catch(e){const box=$("msgs");if(box)box.innerHTML=emptyBox(IC.mail,"Messages are not available",esc(e.message));}
 }
 
 /* ============================================================ settings */

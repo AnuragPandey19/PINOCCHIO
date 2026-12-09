@@ -84,8 +84,8 @@ Exit codes: 0 ACCEPT, 1 REJECT, 2 no verdict, 3 failed. The website and the comm
 | `PINOCCHIO_DATA_DIR` | `data` | Where accounts, runs and downloaded repositories are kept. |
 | `PINOCCHIO_LEGACY_API` | off | `1` turns on the old v3 API, which has **no sign-in**. Local research scripts only; never on a server others can reach. |
 | `PINOCCHIO_GITHUB_CLIENT_ID`, `PINOCCHIO_GITHUB_CLIENT_SECRET`, `PINOCCHIO_SECRET_KEY` | unset | **Sign in with GitHub.** Required before other people use the server: new accounts are then made with GitHub only, and everyone reads pull requests with their own GitHub access (the server's token is never lent). Unset: password sign-up and the server's token, for one person on 127.0.0.1. Register a GitHub App with callback `http://127.0.0.1:8000/api/portal/auth/github/callback`; the secret key encrypts stored GitHub tokens. See `.env.example`. |
-| `PINOCCHIO_ADMINS` | nobody | Comma-separated usernames. Admins read Contact messages and have no run limit; everyone else may have 5 runs waiting. |
-| `PINOCCHIO_TRUST_PROXY` | off | `1` only behind a reverse proxy: sign-in, sign-up and contact limits then count the visitor's address from `X-Forwarded-For`. |
+| `PINOCCHIO_ADMINS` | nobody | Comma-separated usernames. Admins have no run limit; everyone else may have 5 runs waiting. |
+| `PINOCCHIO_TRUST_PROXY` | off | `1` only behind a reverse proxy: sign-in and sign-up limits then count the visitor's address from `X-Forwarded-For`. |
 | `PINOCCHIO_API_DOCS` | off | `1` shows `/docs` and `/openapi.json`. |
 
 `.env.example` also lists older research settings; the app does not need them.

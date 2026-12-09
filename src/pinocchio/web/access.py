@@ -49,8 +49,8 @@ CREATE INDEX IF NOT EXISTS portal_throttle_key ON portal_throttle (key, at);
 # --------------------------------------------------------------------------- server-wide settings (v4.1 stage D)
 
 ADMINS_ENV = "PINOCCHIO_ADMINS"
-"""Comma-separated usernames of this server's admins (whoever runs it). Admins read contact messages
-and have no run limit. Nobody is an admin by default."""
+"""Comma-separated usernames of this server's admins (whoever runs it). Admins have no run limit.
+Nobody is an admin by default."""
 TRUST_PROXY_ENV = "PINOCCHIO_TRUST_PROXY"
 """1 only when a reverse proxy (Docker, nginx, Cloudflare) sits in front: then the visitor's address
 is read from X-Forwarded-For. Without a proxy that header is typed by the visitor, so it is ignored."""
@@ -77,7 +77,7 @@ def is_admin(username: str) -> bool:
 
 
 def client_ip(request: Request) -> str:
-    """The visitor's address, for per-address limits (sign-in attempts, sign-ups, contact messages)."""
+    """The visitor's address, for per-address limits (sign-in attempts, sign-ups)."""
     if _on(TRUST_PROXY_ENV):
         forwarded = request.headers.get("x-forwarded-for", "")
         if forwarded:

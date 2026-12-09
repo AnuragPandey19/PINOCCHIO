@@ -16,9 +16,6 @@
     GET  /api/portal/stats               dashboard numbers for the signed-in user
     POST /api/portal/profile             {"name"} change the display name
     POST /api/portal/password            {"current", "new"} change password (signs out other sessions)
-    POST /api/portal/contact             {"name", "email", "subject", "message"} - public, no sign-in
-    GET  /api/portal/messages            contact messages received by this installation
-    POST /api/portal/messages/{id}/read  mark one as read
     GET  /  (and /portal)                the website (static/site.html)
 
 Accounts are LOCAL to this installation: users live in the app's SQLite database,
@@ -30,7 +27,8 @@ GitHub token; password accounts made before keep signing in but must connect Git
 Without GitHub sign-in (a single-operator install on 127.0.0.1) password sign-up stays and the
 server's token is used. Each user sees only the runs they started, plus their projects' runs
 (access.py). Limits: sign-in attempts and sign-ups per address, 5 runs waiting per person
-(admins in PINOCCHIO_ADMINS exempt); contact messages readable by admins only.
+(admins in PINOCCHIO_ADMINS exempt). The contact form and Messages inbox were removed on
+10 Dec 2026: the Contact page shows the team's e-mail and GitHub instead.
 """
 
 from __future__ import annotations
@@ -92,10 +90,6 @@ def _ensure_tables(storage: StorageEngine) -> None:
             CREATE TABLE IF NOT EXISTS portal_runs (
                 assessment_id TEXT PRIMARY KEY, username TEXT NOT NULL, url TEXT NOT NULL,
                 context_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS portal_messages (
-                id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
-                subject TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, client TEXT NOT NULL DEFAULT '',
-                created_at TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0);
             CREATE TABLE IF NOT EXISTS portal_feedback (
                 assessment_id TEXT NOT NULL, username TEXT NOT NULL,
                 label TEXT NOT NULL CHECK (label IN ('real_fix', 'not_real_fix', 'unsure')),
@@ -636,7 +630,7 @@ def disconnect_repo(repo_id: str, user: dict[str, Any] = Depends(current_user),
     return {"ok": True}
 
 
-# --------------------------------------------------------------------------- account, dashboard, contact
+# --------------------------------------------------------------------------- account, dashboard
 
 
 class ProfileRequest(BaseModel):
@@ -698,63 +692,6 @@ def stats(user: dict[str, Any] = Depends(current_user), storage: StorageEngine =
         "raw_tokens": raw, "retained_tokens": kept,
         "token_reduction_pct": round(100 * (1 - kept / raw), 1) if raw else None,
     }
-
-
-class ContactRequest(BaseModel):
-    name: str = Field(..., min_length=1, max_length=80)
-    email: str = Field(..., min_length=5, max_length=120)
-    subject: str = Field(default="", max_length=120)
-    message: str = Field(..., min_length=10, max_length=4000)
-
-
-EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-CONTACT_LIMIT_PER_HOUR = 5
-
-
-@router.post("/contact", status_code=status.HTTP_201_CREATED)
-def contact(req: ContactRequest, request: Request, storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
-    """Stored in this installation's database only; nothing is e-mailed anywhere."""
-    _ensure_tables(storage)
-    email = req.email.strip()
-    if not EMAIL.match(email):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter a valid email address.")
-    client = access.client_ip(request)
-    since = (_now() - timedelta(hours=1)).isoformat()
-    with storage.connection() as conn:
-        recent = conn.execute("SELECT COUNT(*) AS n FROM portal_messages WHERE client = ? AND created_at > ?",
-                              (client, since)).fetchone()["n"]
-        if recent >= CONTACT_LIMIT_PER_HOUR:
-            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many messages from here. Try again in an hour.")
-        cur = conn.execute(
-            "INSERT INTO portal_messages (name, email, subject, message, client, created_at) VALUES (?,?,?,?,?,?)",
-            (req.name.strip(), email, req.subject.strip(), req.message.strip(), client, _now().isoformat()))
-    return {"id": cur.lastrowid, "ok": True}
-
-
-def _require_admin(user: dict[str, Any]) -> None:
-    if not access.is_admin(user["username"]):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this server's admins can read contact messages.")
-
-
-@router.get("/messages")
-def list_messages(user: dict[str, Any] = Depends(current_user), storage: StorageEngine = Depends(get_storage)) -> list[dict[str, Any]]:
-    # v4.1 stage D: anyone may sign up, so the inbox (names and e-mail addresses) is for admins only.
-    _require_admin(user)
-    with storage.connection() as conn:
-        rows = conn.execute("SELECT id, name, email, subject, message, created_at, read FROM portal_messages "
-                            "ORDER BY id DESC LIMIT 200").fetchall()
-    return [dict(r) for r in rows]
-
-
-@router.post("/messages/{message_id}/read")
-def mark_read(message_id: int, user: dict[str, Any] = Depends(current_user),
-              storage: StorageEngine = Depends(get_storage)) -> dict[str, bool]:
-    _require_admin(user)
-    with storage.connection() as conn:
-        n = conn.execute("UPDATE portal_messages SET read = 1 WHERE id = ?", (message_id,)).rowcount
-    if not n:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such message.")
-    return {"ok": True}
 
 
 # --------------------------------------------------------------------------- the website
