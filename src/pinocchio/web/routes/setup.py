@@ -1,4 +1,7 @@
-"""GET /api/setup/check - is this machine ready? See pinocchio.core.setup_check."""
+"""GET /api/portal/setup/check - is this machine ready? See pinocchio.core.setup_check.
+
+Under /portal because the website's api() helper prefixes every call with /api/portal.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +12,7 @@ from fastapi import APIRouter, Depends
 from pinocchio.core.setup_check import run_checks
 from pinocchio.web.routes.portal import current_user
 
-router = APIRouter(prefix="/setup", tags=["Setup"])
+router = APIRouter(prefix="/portal/setup", tags=["Setup"])
 
 
 @router.get("/check")

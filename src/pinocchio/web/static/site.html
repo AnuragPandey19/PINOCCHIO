@@ -441,7 +441,7 @@ const BUDGETS = [500,1000,1500,2000];
 const EXAMPLE_PR = "https://github.com/apache/commons-lang/pull/680";
 
 /* ============================================================ state & helpers */
-let me = null, timer = null, tick = null, unread = 0, lastStatus = null, lastSetup = null;
+let me = null, timer = null, tick = null, unread = 0, lastStatus = null, lastSetup = null, setupTried = false;
 const $ = (id) => document.getElementById(id);
 const root = () => $("root");
 function esc(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -810,7 +810,7 @@ async function loadHealth(){
     const h=$("health"); if(h)h.innerHTML=`<span title="GitHub access"><i class="dot ${gh?"ok":"warn"}"></i>GitHub</span>
       <span title="${esc(llm?s.llm.model:"No model configured")}"><i class="dot ${llm?"ok":"bad"}"></i>${esc(llm?s.llm.model:"No model")}</span>
       <span title="${tk?"Tokens are counted with tiktoken cl100k_base (GPT-4's tokenizer). The jury model's own tokenizer counts the same text somewhat differently.":"The tokenizer vocabulary is missing, so tokens are estimated from text length. Run scripts/fetch_tokenizer.py once with internet."}"><i class="dot ${tk?"ok":"warn"}"></i>${tk?"Tokens: cl100k":"Approx. tokens"}</span>`;
-    const sl=$("statusList"); if(sl&&!lastSetup)sl.innerHTML=statusItems(s);
+    const sl=$("statusList"); if(sl&&!setupTried)sl.innerHTML=statusItems(s); // once the setup check has answered (or failed), it owns the list
   }catch(e){}
 }
 function statusItems(s){
@@ -821,8 +821,8 @@ function statusItems(s){
 }
 /* setup check: /api/setup/check says ok / warn / fail for each piece, with a fix */
 async function loadSetup(){
-  try{lastSetup=await api("/setup/check");}
-  catch(e){ // say so; never keep showing an older, shorter list as if it were the check
+  try{lastSetup=await api("/setup/check");setupTried=true;}
+  catch(e){ setupTried=true; lastSetup=null; // say so; never keep showing an older, shorter list as if it were the check
     const sl=$("statusList");
     if(sl)sl.innerHTML=`<li class="full"><i class="dot warn"></i><b>Setup check unavailable</b><div class="msg">${esc(e.message||"no answer")}. If you just updated PINOCCHIO, restart the server (close the launcher window and run start_pinocchio.bat again).</div></li>`;
     return;}

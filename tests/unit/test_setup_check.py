@@ -146,9 +146,16 @@ def test_run_checks_ready_only_without_failures(monkeypatch: pytest.MonkeyPatch)
     assert result["ready"] is False  # no model
 
 
-def test_setup_route_needs_sign_in() -> None:
+def test_setup_route_is_where_the_website_calls_it() -> None:
+    """The page's api() prefixes /api/portal (found 9 Dec 2026: the route was at /api/setup and
+    the page got 404). Check both that the route exists there and that the page asks for it."""
+    from pathlib import Path
+
     from fastapi.testclient import TestClient
 
     from pinocchio.web.app import app
 
-    assert TestClient(app).get("/api/setup/check").status_code == 401
+    assert TestClient(app).get("/api/portal/setup/check").status_code == 401  # exists, needs sign-in
+    page = (Path(__file__).resolve().parents[2] / "src/pinocchio/web/static/site.html").read_text(encoding="utf-8")
+    assert 'fetch("/api/portal"+path' in page
+    assert 'api("/setup/check")' in page
