@@ -43,7 +43,7 @@ def test_release_identity_fields():
         "manifest_anchor_identifier",
     }
     assert required_keys.issubset(ident.keys())
-    assert ident["application_version"] == APPLICATION_VERSION == "v4.0.0.dev0"
+    assert ident["application_version"] == APPLICATION_VERSION == "v4.0.0"
     assert ident["semver"] == SEMVER_VERSION
     assert len(ident["git_commit_sha"]) == 40
     assert ident["manifest_anchor_identifier"] == MANIFEST_ANCHOR_IDENTIFIER
