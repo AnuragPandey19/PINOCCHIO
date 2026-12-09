@@ -82,6 +82,7 @@ Exit codes: 0 ACCEPT, 1 REJECT, 2 no verdict, 3 failed. The website and the comm
 | `PINOCCHIO_JURY_CONTEXT` | `patch` | `evidence`: the jury also reads the related code (experimental; not better in v4, about 3× slower). |
 | `PINOCCHIO_RETRIEVAL` | `bm25` | `full`: adds embeddings and a re-ranking model (about 150 MB download); `off`: no ranking. |
 | `PINOCCHIO_DATA_DIR` | `data` | Where accounts, runs and downloaded repositories are kept. |
+| `PINOCCHIO_LEGACY_API` | off | `1` turns on the old v3 API, which has **no sign-in**. Local research scripts only; never on a server others can reach. |
 
 `.env.example` also lists older research settings; the app does not need them.
 

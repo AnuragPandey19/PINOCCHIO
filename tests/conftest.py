@@ -24,6 +24,10 @@ atexit.register(shutil.rmtree, _TEST_DATA_DIR, ignore_errors=True)
 # or reranker models. Tests of the full mode set it explicitly.
 os.environ.setdefault("PINOCCHIO_RETRIEVAL", "bm25")
 
+# v4.1: the v3 API (no sign-in) is off by default in the product. Many older tests use it, so the
+# test app turns it on; tests/unit/test_api_lockdown.py checks the product default.
+os.environ.setdefault("PINOCCHIO_LEGACY_API", "1")
+
 
 @pytest.fixture(autouse=True)
 def isolate_llm_env_for_unit_tests(

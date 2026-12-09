@@ -5,7 +5,6 @@ import sys
 from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 from pinocchio.core.storage import StorageEngine
 from pinocchio.web.routes import (
@@ -32,8 +31,26 @@ async def lifespan(app: FastAPI):
     pass
 
 
-def create_app() -> FastAPI:
-    """Create and configure the FastAPI application."""
+LEGACY_API_ENV = "PINOCCHIO_LEGACY_API"
+
+
+def legacy_api_enabled() -> bool:
+    return os.environ.get(LEGACY_API_ENV, "").strip().lower() in {"1", "true", "yes"}
+
+
+def create_app(legacy_api: bool | None = None) -> FastAPI:
+    """Create and configure the FastAPI application.
+
+    v4.1 security fix (10 Dec 2026): the v3 API (/api/projects, /api/repositories, /api/assessments,
+    /api/execution, /api/monitoring, /api/gateway) checks no sign-in, so anyone who could reach the
+    server could read every user's runs and the code downloaded with the owner's GitHub token, and
+    start runs. The website never uses it (everything goes through the signed-in /api/portal), so it
+    is now OFF unless PINOCCHIO_LEGACY_API=1 (tests and research scripts on this machine only).
+    CORS is gone too: the site is served by this same server, and allow_origins=["*"] let any web
+    page open in the browser call this server and read the answers.
+    """
+    if legacy_api is None:
+        legacy_api = legacy_api_enabled()
     app = FastAPI(
         title="PINOCCHIO AI-Native Patch Correctness Assessment Platform",
         description="Full-stack AI patch assessment engine with budget-aware evidence knapsack optimization, jury consensus, and selective verification.",
@@ -41,23 +58,14 @@ def create_app() -> FastAPI:
         lifespan=lifespan
     )
 
-    # CORS (the website is served from this same server, so this only matters for API tools)
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],  # Allows all origins in development
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
-
-    # Register API routers
-    app.include_router(projects.router, prefix="/api")
-    app.include_router(repositories.router, prefix="/api")
-    app.include_router(assessments.router, prefix="/api")
-    app.include_router(execution.router, prefix="/api")
-    app.include_router(execution.execution_router, prefix="/api")
-    app.include_router(monitoring.router, prefix="/api")
-    app.include_router(gateway.router, prefix="/api")
+    if legacy_api:  # v3 API without sign-in: local tests and research scripts only
+        app.include_router(projects.router, prefix="/api")
+        app.include_router(repositories.router, prefix="/api")
+        app.include_router(assessments.router, prefix="/api")
+        app.include_router(execution.router, prefix="/api")
+        app.include_router(execution.execution_router, prefix="/api")
+        app.include_router(monitoring.router, prefix="/api")
+        app.include_router(gateway.router, prefix="/api")
     app.include_router(portal.router, prefix="/api")
     app.include_router(setup.router, prefix="/api")
     app.include_router(feedback.router, prefix="/api")

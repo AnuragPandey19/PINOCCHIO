@@ -9,7 +9,7 @@ warnings.filterwarnings("ignore")
 url = sys.argv[1] if len(sys.argv) > 1 else "https://github.com/apache/commons-lang/pull/1919"
 budget = int(sys.argv[2]) if len(sys.argv) > 2 else 1500
 TMP = tempfile.mkdtemp(prefix="pinocchio-check-")
-os.environ.update(PINOCCHIO_NO_DOTENV="1", PINOCCHIO_LLM_PROVIDER="off", PINOCCHIO_DATA_DIR=TMP)
+os.environ.update(PINOCCHIO_NO_DOTENV="1", PINOCCHIO_LLM_PROVIDER="off", PINOCCHIO_DATA_DIR=TMP, PINOCCHIO_LEGACY_API="1")
 
 from fastapi.testclient import TestClient
 from pinocchio.web.app import app
