@@ -954,7 +954,7 @@ async function viewDashboard(){
 function runsTable(rows, compact){
   if(!rows.length)return emptyBox(IC.link,"No verifications yet","Paste a pull-request link or pick one from a connected repository.",`<a class="btn btn-primary btn-sm" href="#/verify">Verify a pull request</a>`);
   return `<div style="overflow-x:auto"><table class="t"><thead><tr><th>Pull request</th><th>Status</th><th>Verdict</th><th>Support</th>${compact?"":"<th>Time</th>"}<th>Started</th></tr></thead><tbody>${
-    rows.map(r=>`<tr class="click" data-id="${esc(r.id)}"><td><div style="font-weight:600">${esc(cleanTitle(r.title))}</div><div class="faint mono" style="font-size:12px">${esc(String(r.url||"").replace("https://github.com/",""))}</div></td>
+    rows.map(r=>`<tr class="click" data-id="${esc(r.id)}"><td><div style="font-weight:600">${esc(cleanTitle(r.title))}${r.label?` <span class="pill ${r.label==="real_fix"?"p-ok":r.label==="not_real_fix"?"p-bad":"p-gray"}" style="font-size:10.5px;padding:1px 7px;vertical-align:1px" title="Your label">${r.label==="real_fix"?"you: real fix":r.label==="not_real_fix"?"you: not a fix":"you: not sure"}</span>`:""}</div><div class="faint mono" style="font-size:12px">${esc(String(r.url||"").replace("https://github.com/",""))}</div></td>
       <td>${statusPill(r.status)}</td><td>${verdictPill(r.verdict)}</td><td class="mono">${r.status==="COMPLETED"?Math.round(r.confidence*100)+"%":"—"}</td>
       ${compact?"":`<td class="mono">${r.status==="COMPLETED"?fmtMs(r.duration_ms):"—"}</td>`}<td class="muted" style="white-space:nowrap">${ago(r.created_at)}</td></tr>`).join("")}</tbody></table></div>`;
 }
@@ -996,30 +996,41 @@ async function viewVerify(){
 
 /* ============================================================ history */
 async function viewHistory(){
-  const f={q:"",verdict:"",status:""};
+  const f={q:"",verdict:"",status:"",label:"",repo:""}; let rows=[], total=0, repos=[], seq=0, deb=null;
   main().innerHTML=`
   <div class="page-title"><div><div class="eyebrow">Your workspace</div><h1>History</h1><p>Every verification you have run, newest first.</p></div>
     <div class="spacer"></div><a class="btn btn-primary" href="#/verify">${IC.plus} New verification</a></div>
   <div class="card">
     <div class="filters">
-      <div style="position:relative"><span style="position:absolute;left:11px;top:9px;color:var(--faint)">${IC.search}</span><input class="input" id="hq" placeholder="Search title or repository" style="padding-left:38px"></div>
-      <div class="seg" id="hv"><button data-v="" class="on">All</button><button data-v="ACCEPT">Accept</button><button data-v="REJECT">Reject</button><button data-v="ABSTAIN">Abstain</button></div>
-      <select class="select" id="hs"><option value="">Any status</option><option value="COMPLETED">Completed</option><option value="RUNNING">Running</option><option value="FAILED">Failed</option></select>
+      <div style="position:relative"><span style="position:absolute;left:11px;top:9px;color:var(--faint)">${IC.search}</span><input class="input" id="hq" placeholder="Search title or link" style="padding-left:38px"></div>
+      <div class="seg" id="hv"><button data-v="" class="on">All</button><button data-v="ACCEPT">Accept</button><button data-v="REJECT">Reject</button><button data-v="ABSTAIN">No verdict</button></div>
+      <select class="select" id="hs" aria-label="Status"><option value="">Any status</option><option value="COMPLETED">Completed</option><option value="RUNNING">Running</option><option value="FAILED">Failed</option></select>
+      <select class="select" id="hl" aria-label="Your label"><option value="">Any label</option><option value="unlabelled">Not labelled yet</option><option value="labelled">Labelled</option><option value="real_fix">Labelled: real fix</option><option value="not_real_fix">Labelled: not a real fix</option><option value="unsure">Labelled: not sure</option></select>
+      <select class="select" id="hr" aria-label="Repository"><option value="">All repositories</option></select>
       <div class="spacer"></div><span class="faint" id="hcount" style="font-size:12.5px"></span>
     </div>
-    <div id="hist"><div class="card-b"><div class="skel" style="width:70%"></div></div></div></div>`;
-  let rows=[];
-  const draw=()=>{const q=f.q.toLowerCase();
-    const sel=rows.filter(r=>(!q||(cleanTitle(r.title)+" "+r.url).toLowerCase().includes(q))&&(!f.verdict||r.verdict===f.verdict)
-      &&(!f.status||(f.status==="RUNNING"?(r.status==="RUNNING"||r.status==="PENDING"):r.status===f.status)));
-    $("hcount").textContent=`${sel.length} of ${rows.length}`;
-    $("hist").innerHTML=rows.length&&!sel.length?emptyBox(IC.search,"No matches","Try a different search or filter."):runsTable(sel);};
-  $("hq").oninput=(e)=>{f.q=e.target.value;draw();};
-  $("hs").onchange=(e)=>{f.status=e.target.value;draw();};
-  $("hv").onclick=(e)=>{const b=e.target.closest("button");if(!b)return;f.verdict=b.dataset.v;$("hv").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw();};
-  const load=async()=>{try{rows=await api("/assessments");draw();
-    if(rows.some(r=>r.status==="RUNNING"||r.status==="PENDING"))timer=setTimeout(()=>{if(parts()[0]==="history")load();},4000);}catch(e){toast(e.message,"err");}};
-  load();
+    <div id="hist"><div class="card-b"><div class="skel" style="width:70%"></div></div></div>
+    <div class="card-b" id="hmoreBox" style="display:none;text-align:center"><button class="btn btn-ghost btn-sm" id="hmore">Load more</button></div></div>`;
+  const qs=(offset)=>"/assessments/search?"+new URLSearchParams({q:f.q,verdict:f.verdict,status:f.status,label:f.label,repo:f.repo,limit:"50",offset:String(offset)});
+  const draw=()=>{
+    const any=f.q||f.verdict||f.status||f.label||f.repo;
+    $("hcount").textContent=total?`Showing ${rows.length} of ${total}`:"";
+    $("hist").innerHTML=!rows.length&&any?emptyBox(IC.search,"No matches","Try a different search or filter."):runsTable(rows);
+    $("hmoreBox").style.display=rows.length<total?"":"none";
+    const sel=$("hr"); if(sel&&sel.options.length-1!==repos.length){sel.innerHTML=`<option value="">All repositories</option>`+repos.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join(""); sel.value=f.repo;}
+  };
+  const load=async(more)=>{const my=++seq;
+    try{const r=await api(qs(more?rows.length:0)); if(my!==seq||parts()[0]!=="history")return; // a newer search replaced this one
+      rows=more?rows.concat(r.rows):r.rows; total=r.total; repos=r.repos; draw();
+      clearTimeout(timer); if(rows.some(x=>x.status==="RUNNING"||x.status==="PENDING"))timer=setTimeout(()=>{if(parts()[0]==="history")load(false);},4000);}
+    catch(e){toast(e.message,"err");}};
+  $("hq").oninput=(e)=>{f.q=e.target.value; clearTimeout(deb); deb=setTimeout(()=>load(false),250);};
+  $("hs").onchange=(e)=>{f.status=e.target.value;load(false);};
+  $("hl").onchange=(e)=>{f.label=e.target.value;load(false);};
+  $("hr").onchange=(e)=>{f.repo=e.target.value;load(false);};
+  $("hv").onclick=(e)=>{const b=e.target.closest("button");if(!b)return;f.verdict=b.dataset.v;$("hv").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));load(false);};
+  $("hmore").onclick=()=>load(true);
+  load(false);
 }
 
 /* ============================================================ repositories */

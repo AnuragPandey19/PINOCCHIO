@@ -41,7 +41,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
@@ -236,6 +236,68 @@ def my_assessments(user: dict[str, Any] = Depends(current_user), storage: Storag
             (user["username"],),
         ).fetchall()
     return [dict(r) for r in rows]
+
+
+SEARCH_LABELS = ("labelled", "unlabelled", "real_fix", "not_real_fix", "unsure")
+
+
+def _like_escape(text: str) -> str:
+    """Make % and _ in what the person typed match themselves, not "anything"."""
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def _repo_of(url: str) -> str:
+    """https://github.com/apache/commons-lang/pull/1919 -> apache/commons-lang"""
+    parts = url.replace("https://github.com/", "").split("/")
+    return "/".join(parts[:2]) if len(parts) >= 2 else url
+
+
+@router.get("/assessments/search")  # registered before /assessments/{assessment_id}, which would match "search"
+def search_assessments(
+    q: str = "", verdict: str = "", status_: str = Query("", alias="status"), label: str = "", repo: str = "",
+    limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+    user: dict[str, Any] = Depends(current_user), storage: StorageEngine = Depends(get_storage),
+) -> dict[str, Any]:
+    """History search on the server, so it covers every run (the plain list stops at 200).
+
+    Example: ?q=writeField&verdict=ACCEPT&label=unlabelled -> accepted runs mentioning writeField
+    that you have not labelled yet, newest first, 50 at a time.
+    """
+    where = ["r.username = ?"]
+    args: list[Any] = [user["username"]]
+    if q.strip():
+        like = "%" + _like_escape(q.strip().lower()) + "%"
+        where.append("(LOWER(a.title) LIKE ? ESCAPE '\\' OR LOWER(r.url) LIKE ? ESCAPE '\\')")
+        args += [like, like]
+    if verdict in ("ACCEPT", "REJECT", "ABSTAIN"):
+        where.append("a.verdict = ? AND a.status = 'COMPLETED'")
+        args.append(verdict)
+    if status_ == "RUNNING":
+        where.append("a.status IN ('RUNNING', 'PENDING')")
+    elif status_ in ("COMPLETED", "FAILED"):
+        where.append("a.status = ?")
+        args.append(status_)
+    if label == "labelled":
+        where.append("f.label IS NOT NULL")
+    elif label == "unlabelled":
+        where.append("f.label IS NULL AND a.status = 'COMPLETED'")
+    elif label in ("real_fix", "not_real_fix", "unsure"):
+        where.append("f.label = ?")
+        args.append(label)
+    if repo.strip():
+        where.append("r.url LIKE ? ESCAPE '\\'")
+        args.append("https://github.com/" + _like_escape(repo.strip().strip("/")) + "/%")
+    base = ("FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "
+            "LEFT JOIN portal_feedback f ON f.assessment_id = r.assessment_id AND f.username = r.username "
+            "WHERE " + " AND ".join(where))
+    with storage.connection() as conn:
+        total = conn.execute("SELECT COUNT(*) AS n " + base, args).fetchone()["n"]
+        rows = [dict(x) for x in conn.execute(
+            "SELECT a.id, a.title, a.status, a.verdict, a.confidence, a.created_at, a.duration_ms, r.url, f.label "
+            + base + " ORDER BY a.created_at DESC LIMIT ? OFFSET ?", args + [limit, offset])]
+        urls = [x["url"] for x in conn.execute("SELECT url FROM portal_runs WHERE username = ?", (user["username"],))]
+    return {"total": total, "rows": rows, "offset": offset, "limit": limit,
+            "repos": sorted({_repo_of(u) for u in urls})}
 
 
 EVIDENCE_CHARS = 20_000
