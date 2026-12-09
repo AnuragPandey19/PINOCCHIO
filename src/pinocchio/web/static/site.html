@@ -382,6 +382,13 @@ details.card>summary{list-style:none;cursor:pointer}
 .ev-code{margin:0;padding:12px 20px;font-family:var(--mono);font-size:12px;line-height:1.5;max-height:380px;overflow:auto;background:var(--diff-bg);white-space:pre}
 .ev-cut li{display:flex;gap:10px;align-items:center;padding:7px 20px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--muted)}
 .ev-cut{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.ev-file{border-top:1px solid var(--line2)}
+.ev-file>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 20px;font-size:13px;font-weight:600}
+.ev-file>summary::-webkit-details-marker{display:none}
+.ev-file>summary:hover{background:var(--hover)}
+.ev-file>summary .chev{color:var(--faint);transition:.2s;flex:none}
+.ev-file[open]>summary .chev{transform:rotate(90deg)}
+.ev-file .ev>summary{padding-left:40px}
 details.card>summary::-webkit-details-marker{display:none}
 details.card>summary .chev{margin-left:auto;color:var(--faint);transition:.2s}
 details[open].card>summary .chev{transform:rotate(90deg)}
@@ -951,11 +958,17 @@ async function viewDashboard(){
     if(s.running)timer=setTimeout(()=>{if(parts()[0]==="dashboard")viewDashboard();},5000);
   }catch(e){toast(e.message,"err");}
 }
+function runScore(r){
+  if(r.status!=="COMPLETED")return "—";
+  if(r.rule_score==null) return r.confidence==null?"—":`<span title="Share of SUPPORT votes (run saved before v4 recorded the rule's score)">${Math.round(r.confidence*100)}%</span>`;
+  if(r.decision_rule==="support_share")return `<span title="Share of SUPPORT votes">${Math.round(r.rule_score*100)}%</span>`;
+  const v=+r.rule_score; return `<span title="Jury score (−1 to +1)">${(v>0?"+":"")+v.toFixed(2)}</span>`;
+}
 function runsTable(rows, compact){
   if(!rows.length)return emptyBox(IC.link,"No verifications yet","Paste a pull-request link or pick one from a connected repository.",`<a class="btn btn-primary btn-sm" href="#/verify">Verify a pull request</a>`);
-  return `<div style="overflow-x:auto"><table class="t"><thead><tr><th>Pull request</th><th>Status</th><th>Verdict</th><th>Support</th>${compact?"":"<th>Time</th>"}<th>Started</th></tr></thead><tbody>${
+  return `<div style="overflow-x:auto"><table class="t"><thead><tr><th>Pull request</th><th>Status</th><th>Verdict</th><th title="The score the decision rule used: the jury score (−1 to +1) for Rule A and B, the share of SUPPORT votes for the v3 thresholds">Score</th>${compact?"":"<th>Time</th>"}<th>Started</th></tr></thead><tbody>${
     rows.map(r=>`<tr class="click" data-id="${esc(r.id)}"><td><div style="font-weight:600">${esc(cleanTitle(r.title))}${r.label?` <span class="pill ${r.label==="real_fix"?"p-ok":r.label==="not_real_fix"?"p-bad":"p-gray"}" style="font-size:10.5px;padding:1px 7px;vertical-align:1px" title="Your label">${r.label==="real_fix"?"you: real fix":r.label==="not_real_fix"?"you: not a fix":"you: not sure"}</span>`:""}</div><div class="faint mono" style="font-size:12px">${esc(String(r.url||"").replace("https://github.com/",""))}</div></td>
-      <td>${statusPill(r.status)}</td><td>${verdictPill(r.verdict)}</td><td class="mono">${r.status==="COMPLETED"?Math.round(r.confidence*100)+"%":"—"}</td>
+      <td>${statusPill(r.status)}</td><td>${verdictPill(r.verdict)}</td><td class="mono">${runScore(r)}</td>
       ${compact?"":`<td class="mono">${r.status==="COMPLETED"?fmtMs(r.duration_ms):"—"}</td>`}<td class="muted" style="white-space:nowrap">${ago(r.created_at)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
@@ -1112,6 +1125,17 @@ function retrievalLine(r){
   const extra=[emb&&emb!=="not used"?"embeddings":"",rr&&rr!=="not used"?"a re-ranking model":""].filter(Boolean).join(" and ");
   return `Related code ranked by keyword match${extra?", then "+extra:""}${t}.`+(/fallback/.test(emb+rr)?" A ranking model did not load, so a simpler scorer stood in.":"");
 }
+function evFileGroups(pieces,openEv){
+  // "FieldUtils.java: 15 pieces" instead of 15 separate rows; files ordered by their most related piece
+  const by=new Map(); pieces.forEach(e=>{if(!by.has(e.file_path))by.set(e.file_path,[]);by.get(e.file_path).push(e);});
+  const groups=[...by.entries()].map(([f,list])=>({f,list:list.sort((a,b)=>(+b.score)-(+a.score)),best:Math.max(...list.map(e=>+e.score)),tok:list.reduce((a,e)=>a+(+e.tokens||0),0)}))
+    .sort((a,b)=>b.best-a.best);
+  return groups.map((g,i)=>{const id="file:"+g.f, open=openEv.size?openEv.has(id):i===0;
+    const parts=g.f.split("/"), short=parts.slice(-2).join("/");
+    return `<details class="ev-file" data-id="${esc(id)}" ${open?"open":""}><summary><span class="chev">▸</span><span class="loc" title="${esc(g.f)}" style="font-family:var(--mono)">${parts.length>2?'<span class="faint">…/</span>':""}${esc(short)}</span><div class="spacer"></div>
+      <span class="n">${g.list.length} piece${g.list.length===1?"":"s"} · ${fmtN(g.tok)} tok · best ${g.best.toFixed(2)}</span></summary>
+      ${g.list.map(e=>evRow(e,openEv.has(e.chunk_id))).join("")}</details>`;}).join("");
+}
 function evidenceCard(d,running,openEv){
   if(d.evidence===undefined) // the page is newer than the server's Python code
     return `<div class="card" id="evCard"><div class="card-h"><h3>Evidence</h3></div><div class="card-b muted">The server is running older code than this page, so it did not send the evidence. Restart it: close the "PINOCCHIO backend" window and run start_pinocchio.bat again.</div></div>`;
@@ -1123,7 +1147,7 @@ function evidenceCard(d,running,openEv){
   let body;
   if(!ev.length) body=`<div class="card-b muted">${running?"Evidence appears after the budget step.":"No evidence was kept for this run."}</div>`;
   else body=`${prot.length?`<div class="ev-group">Always kept · the change and its tests</div>${prot.map(e=>evRow(e,openEv.has(e.chunk_id))).join("")}`:""}
-    ${picked.length?`<div class="ev-group">Picked to fill the budget · most related first</div>${picked.map(e=>evRow(e,openEv.has(e.chunk_id))).join("")}`:""}`;
+    ${picked.length?`<div class="ev-group">Picked to fill the budget · grouped by file, most related first</div>${evFileGroups(picked,openEv)}`:""}`;
   const c=d.evidence_cut;
   const cut=running?"":c===null||c===undefined
     ?`<div class="note">What the budget left out was not recorded for runs made before v4.</div>`
@@ -1274,7 +1298,7 @@ function modelFallbacks(d){ return d.jury.filter(j=>j.role!=="EVIDENCE_GROUNDING
 function renderRun(d, refresh){
   lastRun=d;
   const running=d.status==="RUNNING"||d.status==="PENDING";
-  const openEv=new Set(refresh?[...document.querySelectorAll("details.ev[open]")].map(x=>x.dataset.id):[]);
+  const openEv=new Set(refresh?[...document.querySelectorAll("details.ev[open],details.ev-file[open]")].map(x=>x.dataset.id):[]);
   const openDiff=refresh&&document.querySelector("#diffBox")?.open, openLog=refresh&&document.querySelector("#logBox")?.open;
   const done=new Map(d.stages.map(s=>[s.name,s]));
   const order=STAGES.concat(d.stages.map(s=>s.name).filter(n=>!STAGES.includes(n)));

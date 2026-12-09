@@ -50,6 +50,8 @@ def test_filters_and_paging(client: TestClient) -> None:
     everything = _search(client)
     assert everything["total"] == 2 and [r["id"] for r in everything["rows"]] == [second, first]  # newest first
     assert everything["repos"] == [_repo_of(PR)]
+    assert {"decision_rule", "rule_score"} <= set(everything["rows"][0]), "lists show the score the rule used"
+    assert {"decision_rule", "rule_score"} <= set(client.get("/api/portal/assessments").json()[0])
     assert [r["id"] for r in _search(client, label="unlabelled")["rows"]] == [second]
     assert [r["id"] for r in _search(client, label="real_fix")["rows"]] == [first]
     assert _search(client, label="labelled")["rows"][0]["label"] == "real_fix"

@@ -230,7 +230,8 @@ def verify(
 def my_assessments(user: dict[str, Any] = Depends(current_user), storage: StorageEngine = Depends(get_storage)) -> list[dict[str, Any]]:
     with storage.connection() as conn:
         rows = conn.execute(
-            "SELECT a.id, a.title, a.status, a.verdict, a.confidence, a.created_at, a.duration_ms, r.url "
+            "SELECT a.id, a.title, a.status, a.verdict, a.confidence, a.created_at, a.duration_ms, r.url, "
+            "a.decision_rule, a.rule_score "
             "FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "
             "WHERE r.username = ? ORDER BY a.created_at DESC LIMIT 200",
             (user["username"],),
@@ -293,7 +294,8 @@ def search_assessments(
     with storage.connection() as conn:
         total = conn.execute("SELECT COUNT(*) AS n " + base, args).fetchone()["n"]
         rows = [dict(x) for x in conn.execute(
-            "SELECT a.id, a.title, a.status, a.verdict, a.confidence, a.created_at, a.duration_ms, r.url, f.label "
+            "SELECT a.id, a.title, a.status, a.verdict, a.confidence, a.created_at, a.duration_ms, r.url, f.label, "
+            "a.decision_rule, a.rule_score "
             + base + " ORDER BY a.created_at DESC LIMIT ? OFFSET ?", args + [limit, offset])]
         urls = [x["url"] for x in conn.execute("SELECT url FROM portal_runs WHERE username = ?", (user["username"],))]
     return {"total": total, "rows": rows, "offset": offset, "limit": limit,
