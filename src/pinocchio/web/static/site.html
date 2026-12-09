@@ -266,9 +266,9 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--hover)}
 .seg .on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .status-list{list-style:none;margin:0;padding:6px 0}
 .status-list li{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13.5px}
-.status-list li.full{flex-wrap:wrap;align-items:flex-start}
-.status-list li.full .msg{flex-basis:100%;padding-left:19px;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.5}
-.status-list li.full .fix{flex-basis:100%;padding-left:19px;margin-top:3px;font-size:12.5px;line-height:1.5}
+.status-list li.full{flex-wrap:wrap;align-items:baseline;row-gap:0}
+.status-list li.full .sc-msg{flex-basis:100%;padding-left:19px;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.status-list li.full .sc-fix{flex-basis:100%;padding-left:19px;margin-top:3px;font-size:12.5px;line-height:1.5}
 .setup-banner{margin:18px 32px 0;padding:12px 16px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13.5px;max-width:1196px}
 .setup-banner a{color:inherit;font-weight:700;text-decoration:underline}
 @media (max-width:760px){.setup-banner{margin:14px 16px 0}}
@@ -808,8 +808,9 @@ async function loadHealth(){
   try{const s=await api("/status"); lastStatus=s;
     const gh=s.github&&s.github.token, llm=s.llm&&s.llm.mode==="llm", tk=s.tokenizer&&s.tokenizer.exact;
     const h=$("health"); if(h)h.innerHTML=`<span title="GitHub access"><i class="dot ${gh?"ok":"warn"}"></i>GitHub</span>
-      <span title="${esc(llm?s.llm.model:"No model configured")}"><i class="dot ${llm?"ok":"bad"}"></i>${esc(llm?s.llm.model:"No model")}</span>
+      <span id="hModel" title="${esc(llm?s.llm.model:"No model configured")}"><i class="dot ${llm?"ok":"bad"}"></i>${esc(llm?s.llm.model:"No model")}</span>
       <span title="${tk?"Tokens are counted with tiktoken cl100k_base (GPT-4's tokenizer). The jury model's own tokenizer counts the same text somewhat differently.":"The tokenizer vocabulary is missing, so tokens are estimated from text length. Run scripts/fetch_tokenizer.py once with internet."}"><i class="dot ${tk?"ok":"warn"}"></i>${tk?"Tokens: cl100k":"Approx. tokens"}</span>`;
+    paintModelDot();
     const sl=$("statusList"); if(sl&&!setupTried)sl.innerHTML=statusItems(s); // once the setup check has answered (or failed), it owns the list
   }catch(e){}
 }
@@ -824,7 +825,7 @@ async function loadSetup(){
   try{lastSetup=await api("/setup/check");setupTried=true;}
   catch(e){ setupTried=true; lastSetup=null; // say so; never keep showing an older, shorter list as if it were the check
     const sl=$("statusList");
-    if(sl)sl.innerHTML=`<li class="full"><i class="dot warn"></i><b>Setup check unavailable</b><div class="msg">${esc(e.message||"no answer")}. If you just updated PINOCCHIO, restart the server (close the launcher window and run start_pinocchio.bat again).</div></li>`;
+    if(sl)sl.innerHTML=`<li class="full"><i class="dot warn"></i><b>Setup check unavailable</b><div class="sc-msg">${esc(e.message||"no answer")}. If you just updated PINOCCHIO, restart the server (close the launcher window and run start_pinocchio.bat again).</div></li>`;
     return;}
   renderSetup();
 }
@@ -832,11 +833,17 @@ function setupItems(r,full){
   const dot={ok:"ok",warn:"warn",fail:"bad"}, word={ok:"ready",warn:"works, check",fail:"needs fixing"};
   return r.checks.map(c=>full
     ?`<li class="full"><i class="dot ${dot[c.status]}"></i><b>${esc(c.title)}</b><span class="r">${word[c.status]}</span>
-       <div class="msg">${esc(c.message)}</div>${c.fix&&c.status!=="ok"?`<div class="fix"><b>Fix:</b> ${esc(c.fix)}</div>`:""}</li>`
+       <div class="sc-msg">${esc(c.message)}</div>${c.fix&&c.status!=="ok"?`<div class="sc-fix"><b>Fix:</b> ${esc(c.fix)}</div>`:""}</li>`
     :`<li title="${esc(c.message)}"><i class="dot ${dot[c.status]}"></i>${esc(c.title)}<span class="r">${word[c.status]}</span></li>`).join("");
+}
+function paintModelDot(){ // "configured" is not "answering": once the setup check has run, the dot follows it
+  const m=lastSetup&&lastSetup.checks.find(c=>c.key==="model"), h=$("hModel"); if(!m||!h)return;
+  const i=h.querySelector(".dot"); if(i)i.className="dot "+({ok:"ok",warn:"warn",fail:"bad"}[m.status]);
+  h.title=m.message;
 }
 function renderSetup(){
   if(!lastSetup)return;
+  paintModelDot();
   const sl=$("statusList"); if(sl)sl.innerHTML=setupItems(lastSetup,sl.dataset.full==="1");
   const b=$("setupBanner"); if(!b)return;
   const bad=lastSetup.checks.filter(c=>c.status==="fail");
