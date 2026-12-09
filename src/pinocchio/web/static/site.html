@@ -266,6 +266,12 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--hover)}
 .seg .on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .status-list{list-style:none;margin:0;padding:6px 0}
 .status-list li{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13.5px}
+.status-list li.full{flex-wrap:wrap;align-items:flex-start}
+.status-list li.full .msg{flex-basis:100%;padding-left:19px;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.status-list li.full .fix{flex-basis:100%;padding-left:19px;margin-top:3px;font-size:12.5px;line-height:1.5}
+.setup-banner{margin:18px 32px 0;padding:12px 16px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13.5px;max-width:1196px}
+.setup-banner a{color:inherit;font-weight:700;text-decoration:underline}
+@media (max-width:760px){.setup-banner{margin:14px 16px 0}}
 .status-list li .r{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:12px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini-repos{list-style:none;margin:0;padding:0}
 .mini-repos li{display:flex;align-items:center;gap:10px;padding:11px 20px;border-bottom:1px solid var(--line2);font-size:13.5px;cursor:pointer}
@@ -435,7 +441,7 @@ const BUDGETS = [500,1000,1500,2000];
 const EXAMPLE_PR = "https://github.com/apache/commons-lang/pull/680";
 
 /* ============================================================ state & helpers */
-let me = null, timer = null, tick = null, unread = 0, lastStatus = null;
+let me = null, timer = null, tick = null, unread = 0, lastStatus = null, lastSetup = null;
 const $ = (id) => document.getElementById(id);
 const root = () => $("root");
 function esc(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -783,11 +789,12 @@ function shell(page){
               <a href="#/settings">Settings</a><a href="#/">Website home</a><a href="#/contact">Contact the team</a>
               <button type="button" id="signOut">Sign out</button></div></div>
         </header>
+        <div id="setupBanner" class="setup-banner hidden" role="status"></div>
         <main class="content" id="appMain"></main>
       </div></div>`;
     $("avatar").onclick=(e)=>{e.stopPropagation();$("menuPop").classList.toggle("hidden");};
     $("signOut").onclick=async()=>{try{await api("/logout",{method:"POST"});}catch(e){} me=null;toast("Signed out.");go("#/");};
-    loadHealth(); loadUnread();
+    loadHealth(); loadUnread(); loadSetup();
   }
   $("avatar").textContent=initials(me.name||me.username);
   $("whoName").textContent=me.name||me.username; $("whoUser").textContent="@"+me.username;
@@ -803,7 +810,7 @@ async function loadHealth(){
     const h=$("health"); if(h)h.innerHTML=`<span title="GitHub access"><i class="dot ${gh?"ok":"warn"}"></i>GitHub</span>
       <span title="${esc(llm?s.llm.model:"No model configured")}"><i class="dot ${llm?"ok":"bad"}"></i>${esc(llm?s.llm.model:"No model")}</span>
       <span title="${tk?"Tokens are counted with tiktoken cl100k_base (GPT-4's tokenizer). The jury model's own tokenizer counts the same text somewhat differently.":"The tokenizer vocabulary is missing, so tokens are estimated from text length. Run scripts/fetch_tokenizer.py once with internet."}"><i class="dot ${tk?"ok":"warn"}"></i>${tk?"Tokens: cl100k":"Approx. tokens"}</span>`;
-    const sl=$("statusList"); if(sl)sl.innerHTML=statusItems(s);
+    const sl=$("statusList"); if(sl&&!lastSetup)sl.innerHTML=statusItems(s);
   }catch(e){}
 }
 function statusItems(s){
@@ -811,6 +818,27 @@ function statusItems(s){
   return `<li><i class="dot ${gh?"ok":"warn"}"></i>GitHub access<span class="r">${gh?"token set":"no token (60 req/h)"}</span></li>
     <li><i class="dot ${llm?"ok":"bad"}"></i>Jury model<span class="r" title="${esc(llm?s.llm.model:"")}">${esc(llm?s.llm.model:"not configured")}</span></li>
     <li><i class="dot ${tk?"ok":"warn"}"></i>Token counting<span class="r">${tk?"exact":"approximate"}</span></li>`;
+}
+/* setup check: /api/setup/check says ok / warn / fail for each piece, with a fix */
+async function loadSetup(){
+  try{lastSetup=await api("/setup/check");}catch(e){return;}
+  renderSetup();
+}
+function setupItems(r,full){
+  const dot={ok:"ok",warn:"warn",fail:"bad"}, word={ok:"ready",warn:"works, check",fail:"needs fixing"};
+  return r.checks.map(c=>full
+    ?`<li class="full"><i class="dot ${dot[c.status]}"></i><b>${esc(c.title)}</b><span class="r">${word[c.status]}</span>
+       <div class="msg">${esc(c.message)}</div>${c.fix&&c.status!=="ok"?`<div class="fix"><b>Fix:</b> ${esc(c.fix)}</div>`:""}</li>`
+    :`<li title="${esc(c.message)}"><i class="dot ${dot[c.status]}"></i>${esc(c.title)}<span class="r">${word[c.status]}</span></li>`).join("");
+}
+function renderSetup(){
+  if(!lastSetup)return;
+  const sl=$("statusList"); if(sl)sl.innerHTML=setupItems(lastSetup,sl.dataset.full==="1");
+  const b=$("setupBanner"); if(!b)return;
+  const bad=lastSetup.checks.filter(c=>c.status==="fail");
+  b.classList.toggle("hidden",!bad.length);
+  b.innerHTML=bad.length?`<b>Not ready to verify.</b> ${bad.map(c=>esc(c.title)+": "+esc(c.message)).join(" ")} <a href="#/settings" id="setupGo">How to fix it</a>`:"";
+  const g=$("setupGo"); if(g)g.onclick=(e)=>{e.preventDefault();go("#/settings");setTimeout(()=>$("sSys")?.scrollIntoView({behavior:"smooth"}),80);};
 }
 async function loadUnread(){
   try{const m=await api("/messages");unread=m.filter(x=>!x.read).length;const b=$("msgBadge");
@@ -834,12 +862,12 @@ async function viewDashboard(){
     </div>
     <div class="stack">
       <div class="card"><div class="card-h"><h3>System status</h3><div class="spacer"></div><button class="btn btn-quiet btn-sm" id="reStatus" title="Check again">${IC.redo}</button></div>
-        <ul class="status-list" id="statusList">${lastStatus?statusItems(lastStatus):`<li><div class="skel" style="width:70%"></div></li>`}</ul></div>
+        <ul class="status-list" id="statusList">${lastSetup?setupItems(lastSetup,false):lastStatus?statusItems(lastStatus):`<li><div class="skel" style="width:70%"></div></li>`}</ul></div>
       <div class="card"><div class="card-h"><h3>Your repositories</h3><div class="spacer"></div><a href="#/repos">Manage</a></div><div id="miniRepos"><div class="card-b"><div class="skel" style="width:60%"></div></div></div></div>
     </div>
   </div>`;
   bindVerifyForm("q");
-  $("reStatus").onclick=()=>{loadHealth();toast("Status refreshed.");};
+  $("reStatus").onclick=async()=>{loadHealth();await loadSetup();toast("Status refreshed.");};
   try{
     const [s,runs,repos]=await Promise.all([api("/stats"),api("/assessments"),api("/repos")]);
     const v=s.verdicts, tot=v.ACCEPT+v.REJECT+v.ABSTAIN||1;
@@ -1167,7 +1195,7 @@ function viewSettings(){
           <input type="radio" name="thm" id="tDark" value="dark" ${theme==="dark"?"checked":""}><label for="tDark">Dark</label>
           <input type="radio" name="thm" id="tLight" value="light" ${theme==="light"?"checked":""}><label for="tLight">Light</label></div></div></div></div>
       <div class="card set-sec" id="sSys"><div class="card-h"><h3>System</h3><div class="spacer"></div><button class="btn btn-quiet btn-sm" id="sRe">${IC.redo} Check again</button></div>
-        <ul class="status-list" id="statusList">${lastStatus?statusItems(lastStatus):`<li><div class="skel" style="width:70%"></div></li>`}</ul>
+        <ul class="status-list" id="statusList" data-full="1">${lastSetup?setupItems(lastSetup,true):`<li><div class="skel" style="width:70%"></div></li>`}</ul>
         <div class="note">The model and GitHub token are set by whoever runs this server, in <span class="mono">PINOCCHIO/.env</span>. They are never shown in the browser.</div></div>
     </div>
   </div>`;
@@ -1183,8 +1211,8 @@ function viewSettings(){
     catch(err){$("wErr").textContent=err.message;}finally{btn.disabled=false;}};
   document.querySelectorAll('input[name="bud"]').forEach(r=>r.onchange=()=>{setPref("budget",r.value);toast("Default budget: "+(+r.value).toLocaleString("en-IN")+" tokens","ok");});
   document.querySelectorAll('input[name="thm"]').forEach(r=>r.onchange=()=>setTheme(r.value));
-  $("sRe").onclick=()=>{loadHealth();toast("Status refreshed.");};
-  loadHealth();
+  $("sRe").onclick=async()=>{const btn=$("sRe");btn.disabled=true;loadHealth();await loadSetup();btn.disabled=false;toast("Checked again.");};
+  loadHealth(); loadSetup();
 }
 
 /* ============================================================ start */

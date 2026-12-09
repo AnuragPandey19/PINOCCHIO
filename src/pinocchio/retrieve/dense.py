@@ -15,6 +15,7 @@ import faiss
 import numpy as np
 
 from pinocchio.core.paths import data_dir
+from pinocchio.retrieve.hf_local import load_local_first
 from pinocchio.retrieve.models import CodeChunk
 
 logger = logging.getLogger(__name__)
@@ -59,7 +60,7 @@ class DenseRetriever:
                 from sentence_transformers import SentenceTransformer
 
                 logger.info(f"Loading dense model {self.model_name} on {self.device}...")
-                self.model = SentenceTransformer(self.model_name, device=self.device)
+                self.model = load_local_first(SentenceTransformer, self.model_name, device=self.device)
                 _MODEL_CACHE[cache_key] = self.model
 
             dim_getter = (

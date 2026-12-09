@@ -17,6 +17,7 @@ import re
 from typing import Any
 
 from pinocchio.retrieve.models import RetrievedChunk
+from pinocchio.retrieve.hf_local import load_local_first
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +56,7 @@ class CrossEncoderReranker:
                 from sentence_transformers import CrossEncoder
 
                 logger.info(f"Loading neural CrossEncoder model: {self.model_name}")
-                self._model = CrossEncoder(self.model_name)
+                self._model = load_local_first(CrossEncoder, self.model_name)
                 _MODEL_CACHE[self.model_name] = self._model
             except Exception as exc:
                 logger.info(
