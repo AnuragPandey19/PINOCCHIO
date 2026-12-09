@@ -24,6 +24,9 @@ def test_code_names() -> None:
     assert code_names("Validate.isTrue rejects it") == ["Validate.isTrue"]
     assert code_names("throws IllegalArgumentException for `forceAccess`") == ["forceAccess", "IllegalArgumentException"]
     assert code_names("The change is small and handles null fields.") == []
+    # abbreviations are not code names (a reviewer wrote "NPE" for NullPointerException)
+    assert code_names("Prevents the NPE reported in CI.") == []
+    assert code_names("Uses MAX_TOKENS and `NPE`") == ["NPE", "MAX_TOKENS"]
 
 
 def test_each_claim_gets_a_status() -> None:

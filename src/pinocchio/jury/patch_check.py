@@ -33,7 +33,8 @@ def code_names(text: str) -> list[str]:
     Counted as code: anything in `backticks`; dotted names (Validate.notNull); names with an
     underscore (max_tokens); camelCase (writeField); names with two or more capitals
     (FieldUtils, NullPointerException); a name directly followed by "(" (getField(...)).
-    Plain words ("field", "null", "The") are not.
+    Plain words ("field", "null", "The") are not, and neither are all-caps abbreviations
+    ("NPE", "CI") unless they are in backticks or have an underscore (MAX_TOKENS).
     """
     found: list[str] = []
 
@@ -49,6 +50,8 @@ def code_names(text: str) -> list[str]:
     for m in IDENT.finditer(plain):
         name = m.group(0)
         follows_paren = plain[m.end():m.end() + 1] == "("
+        if name.isupper() and "_" not in name and "." not in name and not follows_paren:
+            continue  # all-caps abbreviation (NPE, API, CI, JSON), not a code name (found 9 Dec 2026)
         if ("." in name or "_" in name or re.search(r"[a-z][A-Z]", name)
                 or sum(ch.isupper() for ch in name) >= 2 or follows_paren):
             add(name)
