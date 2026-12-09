@@ -45,6 +45,7 @@ from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, 
 from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
+from pinocchio.version import APPLICATION_VERSION
 from pinocchio.web.routes import gateway as gateway_route
 from pinocchio.core.decision.rules import load_rules
 from pinocchio.core.storage import StorageEngine
@@ -324,6 +325,7 @@ def assessment_detail(
         "retrieval": retrieval,
         "budget_note": budget_note,
         "patch_check": patch_check,
+        "app_version": APPLICATION_VERSION,  # the version showing the run (runs do not store their own)
         "llm": llm,
         "decision": decision,
         "jury_context": jury_context,

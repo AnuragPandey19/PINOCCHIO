@@ -333,6 +333,34 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--hover)}
 .files .p{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;direction:rtl;text-align:left}
 .files .n{color:var(--faint);font-family:var(--mono);flex:none}
 details.card>summary{list-style:none;cursor:pointer}
+/* printable report: a white page on screen and on paper */
+.rep-bar{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.report{background:#fff;color:#14161c;max-width:860px;margin:0 auto;padding:44px 52px;border-radius:8px;font-size:13px;line-height:1.55;box-shadow:0 2px 24px rgba(0,0,0,.25)}
+.report h1{font-size:21px;margin:4px 0 6px;color:#14161c}
+.report h2{font-size:14px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #d8dbe3;color:#14161c;break-after:avoid}
+.report .kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5b6170}
+.report .meta{color:#5b6170;font-size:12px}
+.report .meta a{color:#3730a3}
+.report .verdict{display:flex;gap:18px;align-items:center;border:1px solid #d8dbe3;border-radius:8px;padding:14px 18px;margin-top:18px;break-inside:avoid}
+.report .vbig{font-weight:800;font-size:18px;min-width:96px}
+.report .ACCEPT{color:#15803d} .report .REJECT{color:#b91c1c} .report .ABSTAIN{color:#b45309}
+.report table{width:100%;border-collapse:collapse;font-size:12px}
+.report th,.report td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #e6e8ee}
+.report th{color:#5b6170;font-weight:600}
+.report td.n{white-space:nowrap;font-family:var(--mono)}
+.report pre{font-family:var(--mono);font-size:10.5px;line-height:1.45;background:#f6f7f9;border:1px solid #e6e8ee;border-radius:6px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;margin:6px 0 12px}
+.report .d-a{color:#15803d} .report .d-d{color:#b91c1c} .report .d-h{color:#5b6170}
+.report .warnbox{border:1px solid #f0c36d;background:#fff8e6;color:#7a4b00;border-radius:6px;padding:10px 12px;margin-top:12px;break-inside:avoid}
+.report .small{font-size:11px;color:#5b6170}
+.report .piece{break-inside:avoid}
+@media print{
+  @page{margin:14mm}
+  body,html{background:#fff!important}
+  .side,.topbar,#setupBanner,.rep-bar,.toast,#toasts{display:none!important}
+  .app{display:block!important}
+  .content{padding:0!important;max-width:none!important}
+  .report{box-shadow:none;padding:0;max-width:none;border-radius:0}
+}
 .ev-group{padding:10px 20px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .ev{border-top:1px solid var(--line2)}
 .ev>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 20px;font-size:12.5px}
@@ -498,7 +526,7 @@ document.addEventListener("click",(e)=>{
 
 /* ============================================================ router */
 const PUBLIC = {"":viewHome,"about":viewAbout,"contact":viewContact,"signin":()=>viewAuth("in"),"signup":()=>viewAuth("up")};
-const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"history":viewHistory,"run":viewRun,"messages":viewMessages,"settings":viewSettings};
+const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"history":viewHistory,"run":viewRun,"report":viewReport,"messages":viewMessages,"settings":viewSettings};
 function parts(){return (location.hash||"#/").slice(1).split("#")[0].replace(/^\/?/,"").split("/");}
 function isAppRoute(){return parts()[0] in APP;}
 window.addEventListener("hashchange",route);
@@ -778,7 +806,7 @@ function viewNotFound(){
 /* ============================================================ app shell */
 const NAV = [["dashboard","Dashboard",IC.home],["verify","Verify",IC.link],["repos","Repositories",IC.repo],["history","History",IC.clock]];
 function shell(page){
-  const active={repo:"repos",run:"history"}[page]||page;
+  const active={repo:"repos",run:"history",report:"history"}[page]||page;
   if(!$("appMain")){
     root().innerHTML=`<div class="app">
       <aside class="side">
@@ -813,7 +841,7 @@ function shell(page){
   $("avatar").textContent=initials(me.name||me.username);
   $("whoName").textContent=me.name||me.username; $("whoUser").textContent="@"+me.username;
   document.querySelectorAll(".side [data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===active));
-  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",messages:"Messages",settings:"Settings"};
+  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",report:"Report",messages:"Messages",settings:"Settings"};
   $("topTitle").textContent=titles[page]||""; document.title=(titles[page]||"PINOCCHIO")+" · PINOCCHIO";
   $("menuPop").classList.add("hidden");
 }
@@ -1083,6 +1111,58 @@ function evidenceCard(d,running,openEv){
   return `<div class="card" id="evCard"><div class="card-h"><h3>Evidence</h3><div class="spacer"></div><span class="faint" style="font-size:12px">${ev.length} pieces · ${fmtN(used)} of ${fmtN(d.token_budget)} tokens</span></div>
     ${body}${cut}<div class="note">${notes.map(esc).join("<br>")}</div></div>`;
 }
+/* ============================================================ printable report */
+async function viewReport(id){
+  main().innerHTML=`<div class="card"><div class="card-b"><div class="skel" style="width:60%"></div></div></div>`;
+  let d; try{d=await api("/assessments/"+encodeURIComponent(id));}
+  catch(e){main().innerHTML=`<div class="card">${emptyBox(IC.clock,"Run not found",esc(e.message),`<a class="btn btn-ghost btn-sm" href="#/history">Back to history</a>`)}</div>`;return;}
+  if(d.status==="RUNNING"||d.status==="PENDING"){main().innerHTML=`<div class="card"><div class="card-b muted">This run is still going. The report is available when it finishes. <a href="#/run/${encodeURIComponent(id)}">Back to the run</a></div></div>`;return;}
+  const fb=modelFallbacks(d), dec=d.decision||{}, tk=d.tokens||{}, llm=d.llm||{}, ev=d.evidence||[], cut=d.evidence_cut;
+  const [head,sub]=fb.length?["No verdict: the model was not used","PINOCCHIO only decides when the model has read the patch."]:(VERDICT_TEXT[d.verdict]||[d.verdict||d.status,""]);
+  const when=d.created_at?new Date(d.created_at.endsWith("Z")||d.created_at.includes("+")?d.created_at:d.created_at+"Z").toLocaleString():"";
+  const diff=(d.patch_diff||"").split("\n").map(l=>{const c=l.startsWith("+++")||l.startsWith("---")?"d-h":l.startsWith("@@")?"d-h":l.startsWith("+")?"d-a":l.startsWith("-")?"d-d":"";return c?`<span class="${c}">${esc(l)}</span>`:esc(l);}).join("\n");
+  const jurors=d.jury.map(j=>{
+    if(j.role==="EVIDENCE_GROUNDING"&&d.patch_check){const pc=d.patch_check;
+      return `<tr><td>Patch check</td><td>${pc.not_found?"LOOK CLOSER":"OK"}</td><td class="n">—</td><td>${esc(pc.claims?`${pc.found} of ${pc.claims} claims name code that is in the patch or issue; ${pc.not_found} name code that is not${pc.not_found?": "+pc.items.filter(x=>x.status==="not_found").map(x=>x.missing.join(", ")).join("; "):""}; ${pc.general} name no code.`:"No claims to check.")}</td><td class="small">rule-based, not counted</td></tr>`;}
+    return `<tr><td>${esc(ROLE[j.role]||j.role)}</td><td>${esc(j.verdict_signal)}</td><td class="n">${Math.round(j.confidence*100)}%</td><td>${esc(j.reasoning_summary)}</td><td class="small">${j.role==="EVIDENCE_GROUNDING"?"rule-based check":(j.is_fallback===1||j.is_fallback===true)?"fixed rules, model not used":esc(j.model_name||llm.model||"model")}</td></tr>`;}).join("");
+  const prot=ev.filter(e=>e.is_protected), picked=ev.filter(e=>!e.is_protected);
+  main().innerHTML=`
+  <div class="rep-bar"><a class="btn btn-ghost btn-sm" href="#/run/${encodeURIComponent(d.id)}">← Back to the run</a><div class="spacer"></div>
+    <span class="faint" style="font-size:12.5px">In the print window, choose "Save as PDF" to keep a file.</span>
+    <button class="btn btn-primary btn-sm" id="rPrint">Print or save as PDF</button></div>
+  <article class="report">
+    <div class="kicker">PINOCCHIO verification report · advisory</div>
+    <h1>${esc(cleanTitle(d.title))}</h1>
+    <div class="meta">${esc(d.repository||"")} · <a href="${esc(d.url)}">${esc(d.url)}</a><br>
+      Run ${esc(when)} · took ${fmtMs(d.duration_ms)} · budget ${fmtN(d.token_budget)} tokens · CI ${esc(d.ci_status||"UNKNOWN")}</div>
+    <div class="verdict"><div class="vbig ${fb.length?"ABSTAIN":esc(d.verdict||"")}">${fb.length?"NO VERDICT":esc(d.verdict||d.status)}</div>
+      <div><b>${esc(head)}</b><br>${esc(sub)}${dec.score!=null&&!fb.length?`<br><span class="small">Jury score ${(+dec.score>0?"+":"")+(+dec.score).toFixed(3)}</span>`:""}</div></div>
+    ${d.status==="FAILED"?`<div class="warnbox"><b>The run failed.</b> ${esc(d.error_message||"")}</div>`:""}
+    ${fb.length?`<div class="warnbox"><b>The model did not answer for ${fb.length} of 4 reviewers.</b> Reason: ${esc([...new Set(fb.map(j=>j.fallback_reason||"unknown reason"))].join("; "))}.</div>`:""}
+    <h2>How this verdict was made</h2>
+    <p>${esc(d.explanation||"")}</p>
+    <p><b>${esc(dec.label||"Decision rule")}</b>${dec.recorded===false?" (run saved before v4)":""}: ${esc(dec.description||"")}</p>
+    ${dec.measured?`<p class="small">What is known about this rule: ${esc(dec.measured)}</p>`:""}
+    <p class="small">${d.jury_context==="patch"?"The jury read the patch and the issue text. The code listed under Evidence was found for the reader, not sent to the jury.":"Experimental mode: the jury also read the code listed under Evidence."} Verdicts are advisory and the score is not a calibrated probability: a person should review the change.</p>
+    <h2>Jury</h2>
+    ${d.jury.length?`<table><tr><th>Reviewer</th><th>Vote</th><th>Conf.</th><th>Reason</th><th>Source</th></tr>${jurors}</table>`:`<p class="small">No opinions recorded.</p>`}
+    ${d.issue_text?`<h2>Issue</h2><pre>${esc(d.issue_text)}</pre>`:""}
+    <h2>Patch</h2>
+    <pre>${diff}</pre>${d.patch_truncated?`<p class="small">The patch is longer than shown here (first 60,000 characters).</p>`:""}
+    <h2>Evidence found for the reader</h2>
+    ${prot.length?`<p class="small">Always kept: the change and its tests.</p>${prot.map(e=>`<div class="piece"><b>${esc(e.file_path)}:${e.start_line}–${e.end_line}</b> · ${esc((EV_CAT[e.category]||[e.category])[0])}${e.symbol_name&&e.symbol_name!=="unknown"?" · "+esc(e.symbol_name):""} · ${fmtN(e.tokens)} tokens<pre>${esc(e.content)}</pre></div>`).join("")}`:`<p class="small">No protected evidence.</p>`}
+    ${picked.length?`<p class="small">Picked to fill the budget (code not printed; see the run page):</p><table><tr><th>Where</th><th>Kind</th><th>Relevance</th><th>Tokens</th></tr>${picked.map(e=>`<tr><td>${esc(e.file_path)}:${e.start_line}–${e.end_line}${e.symbol_name&&e.symbol_name!=="unknown"?" · "+esc(e.symbol_name):""}</td><td>${esc((EV_CAT[e.category]||[e.category])[0])}</td><td class="n">${(+e.score).toFixed(2)}</td><td class="n">${fmtN(e.tokens)}</td></tr>`).join("")}</table>`:""}
+    <p class="small">${cut?`Left out to fit the budget: ${fmtN(cut.count)} pieces, ${fmtN(cut.tokens)} tokens.`:"What the budget left out was not recorded for this run."} ${esc(retrievalLine(d.retrieval))}${d.budget_note?" "+esc(d.budget_note):""}</p>
+    <h2>Numbers</h2>
+    <table>
+      <tr><td>Candidate code</td><td class="n">${fmtN(tk.raw_tokens)} tokens</td><td>Kept for the reader</td><td class="n">${fmtN(tk.retained_tokens)} tokens</td></tr>
+      <tr><td>Model</td><td class="n">${esc(llm.model||"none")}</td><td>Model time</td><td class="n">${llm.seconds!=null?(+llm.seconds).toFixed(1)+" s":"—"}</td></tr>
+      <tr><td>Prompt tokens</td><td class="n">${fmtN(llm.prompt_tokens)}</td><td>Output tokens</td><td class="n">${fmtN(llm.output_tokens)}</td></tr>
+    </table>
+    <p class="small" style="margin-top:22px">Run ${esc(d.id)} · report printed ${esc(new Date().toLocaleString())} by PINOCCHIO ${esc(d.app_version||"")}. Token counts use tiktoken cl100k_base; the model's own tokenizer counts somewhat differently.</p>
+  </article>`;
+  $("rPrint").onclick=()=>window.print();
+}
 async function viewRun(id){
   main().innerHTML=`<div class="crumbs"><a href="#/history">History</a> / …</div><div class="card"><div class="card-b"><div class="skel" style="width:50%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div></div>`;
   let d; try{d=await api("/assessments/"+encodeURIComponent(id));}
@@ -1205,7 +1285,7 @@ function renderRun(d, refresh){
   <div class="crumbs"><a href="#/history">History</a> / <span class="mono">${esc(d.repository||"")}</span></div>
   <div class="run-head"><div style="flex:1;min-width:280px"><h1>${esc(cleanTitle(d.title))}</h1>
     <div class="meta">${statusPill(d.status)}<a href="${esc(d.url)}" target="_blank" rel="noopener">Open on GitHub ↗</a><span>Budget ${fmtN(d.token_budget)} tokens</span><span>CI <span class="pill ${ciC}" style="font-size:11px">${esc(ci)}</span></span><span>Started ${esc(ago(d.created_at))}</span>${d.status==="COMPLETED"?`<span>Took ${fmtMs(d.duration_ms)}</span>`:""}</div></div>
-    <div class="actions">${running?"":`<button class="btn btn-ghost btn-sm" id="aCopy">${IC.copy} Copy summary</button><button class="btn btn-ghost btn-sm" id="aJson">${IC.down} JSON</button><button class="btn btn-primary btn-sm" id="aAgain">${IC.redo} Verify again</button>`}</div></div>
+    <div class="actions">${running?"":`<button class="btn btn-ghost btn-sm" id="aCopy">${IC.copy} Copy summary</button><a class="btn btn-ghost btn-sm" href="#/report/${encodeURIComponent(d.id)}">${IC.down} Report</a><button class="btn btn-ghost btn-sm" id="aJson">${IC.down} JSON</button><button class="btn btn-primary btn-sm" id="aAgain">${IC.redo} Verify again</button>`}</div></div>
   <div class="cols">
     <div class="stack">
       ${vcard}
