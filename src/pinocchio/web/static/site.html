@@ -597,7 +597,7 @@ document.addEventListener("click",(e)=>{
 });
 
 /* ============================================================ router */
-const PUBLIC = {"":viewHome,"about":viewAbout,"contact":viewContact,"signin":()=>viewAuth("in"),"signup":()=>viewAuth("up")};
+const PUBLIC = {"":viewHome,"about":viewAbout,"contact":viewContact,"signin":()=>viewAuth("in"),"github":(r)=>viewGithubResult(r),"signup":()=>viewAuth("up")};
 const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"prepo":(pid,rid,st)=>viewRepo(rid,st,pid),"projects":viewProjects,"project":(pid,tab)=>viewProject(pid,tab),"history":viewHistory,"run":viewRun,"report":viewReport,"queue":viewQueue,"messages":viewMessages,"settings":viewSettings};
 function parts(){return (location.hash||"#/").slice(1).split("#")[0].replace(/^\/?/,"").split("/");}
 function isAppRoute(){return parts()[0] in APP;}
@@ -610,7 +610,7 @@ async function route(){
     shell(page); APP[page](...rest.map(decodeURIComponent)); window.scrollTo(0,0); return;
   }
   if((page==="signin"||page==="signup")&&me){go("#/dashboard");return;}
-  if(page in PUBLIC){PUBLIC[page]();window.scrollTo(0,0);return;}
+  if(page in PUBLIC){PUBLIC[page](...rest.map(decodeURIComponent));window.scrollTo(0,0);return;}
   if(page.startsWith("how")){viewHome();setTimeout(()=>document.getElementById("how")?.scrollIntoView(),30);return;}
   viewNotFound();
 }
@@ -856,11 +856,14 @@ function viewAuth(mode){
         <div class="form-err" id="aErr"></div>
         <button class="btn btn-primary btn-block btn-lg" id="aBtn" type="submit">${mode==="in"?"Sign in":"Create account"}</button>
       </form>
+      <div id="ghBox" class="hidden" style="margin-top:14px"><div class="faint" style="text-align:center;font-size:12.5px;margin-bottom:10px">or</div>
+        <a class="btn btn-ghost btn-block btn-lg" href="/api/portal/auth/github/start?mode=login" style="display:flex;gap:10px;justify-content:center;align-items:center"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Continue with GitHub</a></div>
       <div class="auth-alt">${mode==="in"?`New here? <a href="#/signup">Create an account</a>`:`Already have an account? <a href="#/signin">Sign in</a>`}</div>
       <p class="faint" style="font-size:12.5px;margin-top:22px">Accounts live on this server only. Passwords are stored as salted PBKDF2-SHA256 hashes.</p>
     </div></div>
   </section>`);
   setTimeout(()=>($("fName")||$("fUser")).focus(),40);
+  api("/auth/github/config").then(c=>{if(c.configured&&$("ghBox"))$("ghBox").classList.remove("hidden");}).catch(()=>{});
   $("af").onsubmit=async(e)=>{e.preventDefault();$("aErr").textContent="";const b=$("aBtn");b.disabled=true;
     try{const body={username:$("fUser").value.trim(),password:$("fPass").value,name:$("fName")?$("fName").value.trim():""};
       me=await api(mode==="in"?"/login":"/register",{method:"POST",body:JSON.stringify(body)});
@@ -1170,6 +1173,24 @@ function who(u){return String(u||"").split("@")[0];}
 const TILE=["#6366f1","#0ea5e9","#10b981","#f59e0b","#ec4899","#8b5cf6","#14b8a6","#ef4444"];
 function tileColor(t){let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return TILE[h%TILE.length];}
 function rolePill(r){return `<span class="pill ${ROLE_PILL[r]||"p-gray"}" style="font-size:11px">${esc(r)}</span>`;}
+const GH_RESULT={
+  "signed-in":["ok","Signed in with GitHub","Runs and repository lists now use your own GitHub access, including your private repositories where the app is installed."],
+  "linked":["ok","GitHub connected","Runs and repository lists now use your own GitHub access."],
+  "denied":["warn","GitHub sign-in cancelled","GitHub did not give permission, so nothing changed."],
+  "bad-state":["bad","That sign-in link is not valid any more","It expired, was already used, or was started in another browser. Start again from the sign-in page."],
+  "exchange-failed":["bad","GitHub did not confirm the sign-in","Check the client ID and secret in .env, and that the callback URL on GitHub matches this server. Then try again."],
+  "taken":["bad","That GitHub account is linked to another account","One GitHub account can belong to one PINOCCHIO account."],
+  "no-key":["bad","GitHub sign-in is not ready on this server","The server cannot store GitHub tokens safely yet: PINOCCHIO_SECRET_KEY is missing or invalid in .env, or the cryptography package is not installed. Settings → System shows which."],
+  "not-configured":["warn","GitHub sign-in is not set up on this server","The server owner can set it up; see .env.example. You can still sign in with a password."]};
+async function viewGithubResult(r){
+  const [tone,title,text]=GH_RESULT[r]||["bad","Something went wrong","Please try again."];
+  if(tone==="ok"){try{me=await api("/me");}catch(e){}}
+  pubShell("auth",`<section class="auth"><div class="auth-main"><div class="auth-card" style="text-align:center">
+    <div style="width:56px;height:56px;border-radius:16px;margin:0 auto 14px;display:grid;place-items:center;background:var(--${tone==="ok"?"ok":tone==="warn"?"warn":"bad"}-soft);color:var(--${tone==="ok"?"ok":tone==="warn"?"warn":"bad"})"><svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></div>
+    <h2 style="margin:0 0 8px">${esc(title)}</h2><p class="muted">${esc(text)}</p>
+    <div style="margin-top:20px">${tone==="ok"?`<a class="btn btn-primary" href="${r==="linked"?"#/settings":"#/dashboard"}">Continue</a>`:`<a class="btn btn-primary" href="#/signin">Back to sign in</a>`}</div>
+  </div></div></section>`);
+}
 async function viewProjects(){
   main().innerHTML=`
   <div class="page-title"><div><div class="eyebrow">Team</div><h1>Projects</h1><p>Share repositories, runs and labels with your team. Runs outside projects stay private.</p></div>
@@ -1673,7 +1694,7 @@ function viewSettings(){
   main().innerHTML=`
   <div class="page-title"><div><div class="eyebrow">Account</div><h1>Settings</h1><p>Your profile, password and defaults.</p></div></div>
   <div class="settings">
-    <nav class="set-nav"><a href="#/settings" data-sec="sProfile">Profile</a><a href="#/settings" data-sec="sPass">Password</a><a href="#/settings" data-sec="sPrefs">Preferences</a><a href="#/settings" data-sec="sSys">System</a></nav>
+    <nav class="set-nav"><a href="#/settings" data-sec="sProfile">Profile</a><a href="#/settings" data-sec="sPass">Password</a><a href="#/settings" data-sec="sGh">GitHub</a><a href="#/settings" data-sec="sPrefs">Preferences</a><a href="#/settings" data-sec="sSys">System</a></nav>
     <div class="stack">
       <div class="card set-sec" id="sProfile"><div class="card-h"><h3>Profile</h3></div><div class="card-b">
         <form id="pf"><div class="field"><label>Username</label><input class="input mono" value="${esc(me.username)}" disabled><div class="hint">Usernames can't be changed.</div></div>
@@ -1684,6 +1705,7 @@ function viewSettings(){
         <div class="field"><label for="wNew">New password</label><input class="input" id="wNew" type="password" autocomplete="new-password" minlength="8" required><div class="hint">At least 8 characters. Other signed-in browsers will be signed out.</div></div>
         <div class="field"><label for="wNew2">Repeat new password</label><input class="input" id="wNew2" type="password" autocomplete="new-password" minlength="8" required></div>
         <div class="form-err" id="wErr"></div><button class="btn btn-primary" id="wBtn" type="submit">Change password</button></form></div></div>
+      <div class="card set-sec" id="sGh"><div class="card-h"><h3>GitHub account</h3></div><div class="card-b" id="ghAcc"><div class="skel" style="width:50%"></div></div></div>
       <div class="card set-sec" id="sPrefs"><div class="card-h"><h3>Preferences</h3><span class="faint" style="font-size:12.5px">saved in this browser</span></div><div class="card-b">
         <div class="field"><label>Default token budget</label><div class="radio-cards">${BUDGETS.map(x=>`<input type="radio" name="bud" id="b${x}" value="${x}" ${x===b?"checked":""}><label for="b${x}">${x.toLocaleString("en-IN")}<span>${{500:"quick",1000:"light",1500:"default",2000:"thorough"}[x]}</span></label>`).join("")}</div></div>
         <div class="field" style="margin-bottom:0"><label>Theme</label><div class="radio-cards" style="grid-template-columns:repeat(2,1fr);max-width:300px">
@@ -1724,6 +1746,19 @@ function viewSettings(){
       say("Sent. If no pop-up appeared, Windows is holding it back: check Windows Settings → System → Notifications (Google Chrome on, Do not disturb off). It may also be waiting in the notification centre (Windows key + N).");}
     catch(e){say("The browser refused to show it: "+e.message);}
   };
+  api("/auth/github/me").then(g=>{const box=$("ghAcc"); if(!box)return;
+    if(!g.configured&&!g.linked){box.innerHTML=`<div class="muted" style="font-size:13.5px">Sign in with GitHub is not set up on this server. Runs use the server's GitHub token.</div>`;return;}
+    if(g.linked){const L=g.linked;
+      box.innerHTML=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${L.avatar_url?`<img src="${esc(L.avatar_url)}" alt="" width="44" height="44" style="border-radius:12px" referrerpolicy="no-referrer">`:""}
+        <div style="flex:1;min-width:200px"><b>${esc(L.name||L.login)}</b><div class="faint" style="font-size:12.5px">@${esc(L.login)} · connected ${esc(ago(L.linked_at))}</div>
+        <div class="muted" style="font-size:13px;margin-top:4px">Your runs and repository lists use this GitHub account's access.</div></div>
+        ${g.has_password?`<button class="btn btn-ghost btn-sm" id="ghUnlink">Disconnect</button>`:`<span class="faint" style="font-size:12.5px">This account signs in with GitHub</span>`}</div>`;
+      const u=$("ghUnlink"); if(u)u.onclick=async()=>{if(!confirm("Disconnect GitHub? Runs will use the server's GitHub token again."))return;
+        try{await api("/auth/github",{method:"DELETE"});toast("GitHub disconnected.");viewSettings();}catch(e){toast(e.message,"err");}};
+    }else{
+      box.innerHTML=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="muted" style="flex:1;min-width:220px;font-size:13.5px">Connect your GitHub account so runs use your own access: your private repositories (where the app is installed) and your own rate limit.</div>
+        <a class="btn btn-primary btn-sm" href="/api/portal/auth/github/start?mode=link" style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Connect GitHub</a></div>`;}
+  }).catch(()=>{const box=$("ghAcc"); if(box)box.innerHTML=`<div class="muted" style="font-size:13.5px">Could not load. If you just updated PINOCCHIO, restart the server.</div>`;});
   $("sRe").onclick=async()=>{const btn=$("sRe");btn.disabled=true;loadHealth();await loadSetup();btn.disabled=false;toast("Checked again.");};
   loadHealth(); loadSetup();
 }

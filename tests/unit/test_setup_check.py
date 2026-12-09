@@ -142,7 +142,7 @@ def test_run_checks_ready_only_without_failures(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setattr(auth, "resolve_token", lambda: None)
     result = sc.run_checks(_no_network)
     keys = [c["key"] for c in result["checks"]]
-    assert keys == ["env", "model", "github", "tokenizer", "retrieval", "data"]
+    assert keys == ["env", "model", "github", "github_sign_in", "tokenizer", "retrieval", "data"]
     assert result["ready"] is False  # no model
 
 

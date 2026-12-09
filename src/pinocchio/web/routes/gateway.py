@@ -12,8 +12,10 @@ from __future__ import annotations
 
 import hashlib
 import uuid
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Iterator, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from pydantic import BaseModel, Field
@@ -48,8 +50,28 @@ def get_storage() -> StorageEngine:
     return StorageEngine.get_instance()
 
 
+_AS_USER: ContextVar[str | None] = ContextVar("pinocchio_github_user_token", default=None)
+
+
+@contextmanager
+def github_as(token: str | None) -> Iterator[None]:
+    """GitHub calls inside this block use this person's token (v4.1 sign-in with GitHub).
+
+    None keeps the server's own token (.env or `pinocchio login`), as before.
+    """
+    mark = _AS_USER.set(token)
+    try:
+        yield
+    finally:
+        _AS_USER.reset(mark)
+
+
 def make_client() -> GitHubClient:
-    """A GitHub client with the saved/env token. A function so tests can swap in a fake."""
+    """A GitHub client: the signed-in person's token if set by github_as, else the saved/env token.
+    A function so tests can swap in a fake."""
+    user_token = _AS_USER.get()
+    if user_token:
+        return GitHubClient(user_token)
     source = auth.resolve_token()
     return GitHubClient(source.token if source else None)
 

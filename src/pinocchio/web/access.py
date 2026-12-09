@@ -34,6 +34,12 @@ CREATE TABLE IF NOT EXISTS portal_project_repos (
     added_by TEXT NOT NULL, added_at TEXT NOT NULL, UNIQUE (project_id, full_name));
 CREATE TABLE IF NOT EXISTS portal_project_runs (
     assessment_id TEXT PRIMARY KEY, project_id TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS portal_github (
+    username TEXT PRIMARY KEY, github_id INTEGER NOT NULL UNIQUE, login TEXT NOT NULL, name TEXT NOT NULL DEFAULT '',
+    avatar_url TEXT NOT NULL DEFAULT '', token_enc TEXT NOT NULL, token_expires_at TEXT,
+    refresh_enc TEXT, refresh_expires_at TEXT, linked_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS portal_oauth_states (
+    state_hash TEXT PRIMARY KEY, mode TEXT NOT NULL, username TEXT, created_at TEXT NOT NULL);
 """
 
 

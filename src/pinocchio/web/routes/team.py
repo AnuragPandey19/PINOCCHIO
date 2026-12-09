@@ -29,7 +29,7 @@ from pinocchio.core.storage import StorageEngine
 from pinocchio.web import access
 from pinocchio.web.routes.feedback import summarise
 from pinocchio.web.routes.portal import (
-    RepoRequest, _github_call, _now, _repo_info, current_user, fetch_pulls, get_storage, shape_pulls,
+    RepoRequest, _github_call, _now, _repo_info, current_user, fetch_pulls, get_storage, github_for, shape_pulls,
 )
 
 router = APIRouter(prefix="/portal/projects", tags=["Projects"])
@@ -212,7 +212,8 @@ def add_repo(project_id: str, req: RepoRequest, user: dict[str, Any] = Depends(c
     with storage.connection() as conn:
         access.require_role(conn, project_id, user["username"], access.CAN_RUN)
     ref = _github_call(lambda: parse_repo_link(req.url))
-    info = _github_call(lambda: _repo_info(f"{ref.owner}/{ref.repo}"))
+    with github_for(user, storage):
+        info = _github_call(lambda: _repo_info(f"{ref.owner}/{ref.repo}"))
     repo_id = "pr_" + hashlib.sha256(f"{project_id}:{info['full_name'].lower()}".encode()).hexdigest()[:12]
     with storage.connection() as conn:
         conn.execute("INSERT INTO portal_project_repos VALUES (?, ?, ?, ?, ?, ?) "
@@ -247,7 +248,8 @@ def project_repo_pulls(project_id: str, repo_id: str, state: str = "open", user:
         role = access.require_role(conn, project_id, user["username"])
         repo = _project_repo(conn, project_id, repo_id)
         project = _project(conn, project_id)
-    pulls = fetch_pulls(repo["full_name"], state)
+    with github_for(user, storage):
+        pulls = fetch_pulls(repo["full_name"], state)
     with storage.connection() as conn:  # the project's latest run of each pull request, by anyone in it
         runs = {r["url"]: dict(r) for r in conn.execute(
             "SELECT r.url, a.id, a.status, a.verdict FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "

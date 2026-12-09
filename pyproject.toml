@@ -30,6 +30,8 @@ dependencies = [
     # GitHub and model servers
     "httpx==0.28.1",
     "requests==2.34.2",
+    # encrypting people's GitHub tokens at rest (web/vault.py)
+    "cryptography==51.0.1",
     # token counting and code parsing
     "tiktoken==0.14.0",
     "tree-sitter==0.27.0",

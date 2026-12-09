@@ -120,6 +120,13 @@ def _start_session(storage: StorageEngine, username: str, response: Response) ->
     response.set_cookie(COOKIE, token, httponly=True, samesite="lax", max_age=SESSION_DAYS * 86400, path="/")
 
 
+def github_for(user: dict[str, Any], storage: StorageEngine):  # noqa: ANN201 - a context manager
+    """GitHub calls inside use this person's linked GitHub account, else the server's token."""
+    from pinocchio.web.routes.github_login import as_user  # imported here: github_login imports this module
+
+    return as_user(storage, user["username"])
+
+
 def current_user(
     pinocchio_session: str | None = Cookie(default=None),
     storage: StorageEngine = Depends(get_storage),
@@ -217,11 +224,12 @@ def verify(
     if req.project_id:  # check before fetching anything: viewers and outsiders cannot start runs
         with storage.connection() as conn:
             access.require_role(conn, req.project_id, user["username"], access.CAN_RUN)
-    result = gateway_route.fetch_from_github(
-        gateway_route.GatewayFetchRequest(url=req.url.strip(), token_budget=req.token_budget),
-        background_tasks,
-        storage,
-    )
+    with github_for(user, storage):  # the person's own GitHub access when they linked it
+        result = gateway_route.fetch_from_github(
+            gateway_route.GatewayFetchRequest(url=req.url.strip(), token_budget=req.token_budget),
+            background_tasks,
+            storage,
+        )
     asm_id = result["assessment"]["id"]
     context = {k: result.get(k) for k in ("context_files", "context_source", "context_truncated", "ci_status",
                                            "ci_checks", "warnings", "github_api_calls", "base_commit")}
@@ -492,7 +500,8 @@ def connect_repo(req: RepoRequest, user: dict[str, Any] = Depends(current_user),
     from pinocchio.ingest.github.links import parse_repo_link
 
     ref = _github_call(lambda: parse_repo_link(req.url))
-    info = _github_call(lambda: _repo_info(f"{ref.owner}/{ref.repo}"))
+    with github_for(user, storage):
+        info = _github_call(lambda: _repo_info(f"{ref.owner}/{ref.repo}"))
     repo_id = "gh_" + hashlib.sha256(f"{user['username']}:{info['full_name'].lower()}".encode()).hexdigest()[:12]
     with storage.connection() as conn:
         conn.execute(
@@ -526,7 +535,8 @@ def repo_pulls(repo_id: str, state: str = "open", user: dict[str, Any] = Depends
     if state not in ("open", "closed", "all"):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "state must be open, closed or all")
     repo = _own_repo(storage, repo_id, user["username"])
-    pulls = fetch_pulls(repo["full_name"], state)
+    with github_for(user, storage):
+        pulls = fetch_pulls(repo["full_name"], state)
     with storage.connection() as conn:  # which of these this user has already verified
         runs = {r["url"]: dict(r) for r in conn.execute(
             "SELECT r.url, a.id, a.status, a.verdict FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "

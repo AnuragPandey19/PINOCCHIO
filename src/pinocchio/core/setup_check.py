@@ -172,6 +172,26 @@ def check_retrieval_models(cached: Optional[Callable[[str], bool]] = None) -> Ch
     return Check("retrieval", title, "ok", "Both models are on this machine; no download needed.")
 
 
+def check_github_sign_in() -> Check:
+    """Optional: sign in with GitHub. Set up means both app settings; then the secret key is required."""
+    from pinocchio.web import vault
+    from pinocchio.web.routes import github_login
+
+    title = "GitHub sign-in"
+    s = github_login.settings()
+    if not s["client_id"] and not s["client_secret"]:
+        return Check("github_sign_in", title, "ok", "Not set up (optional): people sign in with a password.")
+    if not (s["client_id"] and s["client_secret"]):
+        return Check("github_sign_in", title, "fail", "Only one of the client ID and client secret is set.",
+                     "Set both PINOCCHIO_GITHUB_CLIENT_ID and PINOCCHIO_GITHUB_CLIENT_SECRET in .env (from your GitHub App).")
+    ok, message = vault.key_ready()
+    if not ok:
+        return Check("github_sign_in", title, "fail", message,
+                     "Add PINOCCHIO_SECRET_KEY to .env; .env.example shows how to make one.")
+    return Check("github_sign_in", title, "ok",
+                 f"Set up. GitHub must send people back to {s['public_url']}{github_login.CALLBACK_PATH}.")
+
+
 def check_data_dir() -> Check:
     from pinocchio.core.paths import data_dir
 
@@ -203,6 +223,6 @@ def run_checks(get: GetFn = http_get) -> dict[str, Any]:
     from pinocchio.core.pipeline import _load_env_file
 
     _load_env_file()
-    checks = [check_env_file(), check_model(get), check_github(get), check_tokenizer(),
+    checks = [check_env_file(), check_model(get), check_github(get), check_github_sign_in(), check_tokenizer(),
               check_retrieval_models(), check_data_dir()]
     return {"ready": all(c.status != "fail" for c in checks), "checks": [asdict(c) for c in checks]}
