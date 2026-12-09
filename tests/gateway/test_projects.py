@@ -154,6 +154,7 @@ def test_project_repositories(people: dict[str, TestClient], monkeypatch: pytest
     assert people["anurag"].get(f"/api/portal/projects/{pid}").json()["repos"][0]["full_name"] == "shop/toy"
     pulls = people["harshita"].get(f"{repos}/{repo_id}/pulls?state=all").json()
     assert pulls["pulls"][0]["number"] == 7 and pulls["role"] == "viewer"
+    assert (pulls["project_name"], pulls["default_budget"]) == ("Shop", 1000), "the repository page shows both"
     assert people["outsider"].get(f"{repos}/{repo_id}/pulls").status_code == 404
     assert people["pankaj"].delete(f"{repos}/{repo_id}").status_code == 403
     assert people["anurag"].delete(f"{repos}/{repo_id}").status_code == 200

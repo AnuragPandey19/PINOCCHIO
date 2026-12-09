@@ -59,7 +59,7 @@ class RoleRequest(BaseModel):
 
 def _check_budget(value: int | None) -> None:
     if value is not None and value not in BUDGETS:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"default_budget must be one of {BUDGETS}")
+        raise HTTPException(422, f"default_budget must be one of {BUDGETS}")
 
 
 def _project(conn: Any, project_id: str) -> dict[str, Any]:
@@ -246,6 +246,7 @@ def project_repo_pulls(project_id: str, repo_id: str, state: str = "open", user:
     with storage.connection() as conn:
         role = access.require_role(conn, project_id, user["username"])
         repo = _project_repo(conn, project_id, repo_id)
+        project = _project(conn, project_id)
     pulls = fetch_pulls(repo["full_name"], state)
     with storage.connection() as conn:  # the project's latest run of each pull request, by anyone in it
         runs = {r["url"]: dict(r) for r in conn.execute(
@@ -253,4 +254,5 @@ def project_repo_pulls(project_id: str, repo_id: str, state: str = "open", user:
             "JOIN portal_project_runs p ON p.assessment_id = r.assessment_id WHERE p.project_id = ? "
             "ORDER BY a.created_at", (project_id,))}
     return {"repo": json.loads(repo["info_json"]), "state": state, "pulls": shape_pulls(pulls, runs),
-            "role": role, "project_id": project_id}
+            "role": role, "project_id": project_id, "project_name": project["name"],
+            "default_budget": project["default_budget"]}

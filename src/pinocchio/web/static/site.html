@@ -475,6 +475,7 @@ const IC = {
   copy:I('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/>'),
   redo:I('<path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
   search:I('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+  team:I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M21.5 20a6 6 0 00-4-5.6"/>'),
   book:I('<path d="M2 4h7a3 3 0 013 3v14a2 2 0 00-2-2H2zM22 4h-7a3 3 0 00-3 3v14a2 2 0 012-2h8z"/>'),
 };
 const SUN = `<svg class="sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>`;
@@ -569,7 +570,7 @@ document.addEventListener("click",(e)=>{
 
 /* ============================================================ router */
 const PUBLIC = {"":viewHome,"about":viewAbout,"contact":viewContact,"signin":()=>viewAuth("in"),"signup":()=>viewAuth("up")};
-const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"history":viewHistory,"run":viewRun,"report":viewReport,"queue":viewQueue,"messages":viewMessages,"settings":viewSettings};
+const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"prepo":(pid,rid,st)=>viewRepo(rid,st,pid),"projects":viewProjects,"project":viewProject,"history":viewHistory,"run":viewRun,"report":viewReport,"queue":viewQueue,"messages":viewMessages,"settings":viewSettings};
 function parts(){return (location.hash||"#/").slice(1).split("#")[0].replace(/^\/?/,"").split("/");}
 function isAppRoute(){return parts()[0] in APP;}
 window.addEventListener("hashchange",route);
@@ -848,7 +849,7 @@ function viewNotFound(){
 /* ============================================================ app shell */
 const NAV = [["dashboard","Dashboard",IC.home],["verify","Verify",IC.link],["queue","Queue",IC.layers],["repos","Repositories",IC.repo],["history","History",IC.clock]];
 function shell(page){
-  const active={repo:"repos",run:"history",report:"history"}[page]||page;
+  const active={repo:"repos",run:"history",report:"history",project:"projects",prepo:"projects"}[page]||page;
   if(!$("appMain")){
     root().innerHTML=`<div class="app">
       <aside class="side">
@@ -857,6 +858,7 @@ function shell(page){
         <div class="side-label">Workspace</div>
         ${NAV.map(([k,l,ic])=>`<a class="nav" data-nav="${k}" href="#/${k}">${ic}${l}</a>`).join("")}
         <div class="side-label">Team</div>
+        <a class="nav" data-nav="projects" href="#/projects">${IC.team}Projects</a>
         <a class="nav" data-nav="messages" href="#/messages">${IC.mail}Messages<span class="badge hidden" id="msgBadge"></span></a>
         <a class="nav" data-nav="settings" href="#/settings">${IC.gear}Settings</a>
         <div class="side-foot">
@@ -884,7 +886,7 @@ function shell(page){
   $("avatar").textContent=initials(me.name||me.username);
   $("whoName").textContent=me.name||me.username; $("whoUser").textContent="@"+me.username;
   document.querySelectorAll(".side [data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===active));
-  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",report:"Report",queue:"Queue",messages:"Messages",settings:"Settings"};
+  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",report:"Report",queue:"Queue",projects:"Projects",project:"Project",prepo:"Project repository",messages:"Messages",settings:"Settings"};
   $("topTitle").textContent=titles[page]||""; document.title=(titles[page]||"PINOCCHIO")+" · PINOCCHIO";
   $("menuPop").classList.add("hidden");
 }
@@ -997,7 +999,7 @@ function runScore(r){
 function runsTable(rows, compact){
   if(!rows.length)return emptyBox(IC.link,"No verifications yet","Paste a pull-request link or pick one from a connected repository.",`<a class="btn btn-primary btn-sm" href="#/verify">Verify a pull request</a>`);
   return `<div style="overflow-x:auto"><table class="t"><thead><tr><th>Pull request</th><th>Status</th><th>Verdict</th><th title="The score the decision rule used: the jury score (−1 to +1) for Rule A and B, the share of SUPPORT votes for the v3 thresholds">Score</th>${compact?"":"<th>Time</th>"}<th>Started</th></tr></thead><tbody>${
-    rows.map(r=>`<tr class="click" data-id="${esc(r.id)}"><td><div style="font-weight:600">${esc(cleanTitle(r.title))}${r.label?` <span class="pill ${r.label==="real_fix"?"p-ok":r.label==="not_real_fix"?"p-bad":"p-gray"}" style="font-size:10.5px;padding:1px 7px;vertical-align:1px" title="Your label">${r.label==="real_fix"?"you: real fix":r.label==="not_real_fix"?"you: not a fix":"you: not sure"}</span>`:""}</div><div class="faint mono" style="font-size:12px">${esc(String(r.url||"").replace("https://github.com/",""))}</div></td>
+    rows.map(r=>`<tr class="click" data-id="${esc(r.id)}"><td><div style="font-weight:600">${esc(cleanTitle(r.title))}${r.label?` <span class="pill ${r.label==="real_fix"?"p-ok":r.label==="not_real_fix"?"p-bad":"p-gray"}" style="font-size:10.5px;padding:1px 7px;vertical-align:1px" title="Your label">${r.label==="real_fix"?"you: real fix":r.label==="not_real_fix"?"you: not a fix":"you: not sure"}</span>`:""}</div><div class="faint mono" style="font-size:12px">${esc(String(r.url||"").replace("https://github.com/",""))}${r.started_by&&me&&r.started_by!==me.username?` · <span style="font-family:var(--sans,inherit)">by ${esc(r.started_by)}</span>`:""}</div></td>
       <td>${statusPill(r.status)}</td><td>${verdictPill(r.verdict)}</td><td class="mono">${runScore(r)}</td>
       ${compact?"":`<td class="mono">${r.status==="COMPLETED"?fmtMs(r.duration_ms):"—"}</td>`}<td class="muted" style="white-space:nowrap">${ago(r.created_at)}</td></tr>`).join("")}</tbody></table></div>`;
 }
@@ -1007,18 +1009,26 @@ function verifyForm(p){
   return `<form id="${p}f" class="verify-row">
     <div class="url">${IC.link}<input class="input" id="${p}Url" placeholder="https://github.com/owner/repo/pull/123" required aria-label="Pull request link"></div>
     <select class="select" id="${p}Budget" title="Token budget for repository context">${budgetOptions(defaultBudget())}</select>
+    <select class="select hidden" id="${p}Proj" title="Where the run belongs" aria-label="Project"><option value="">Personal</option></select>
     <button class="btn btn-primary" id="${p}Btn" type="submit">Verify</button></form>
     <div class="chips"><span class="faint" style="font-size:12.5px">Try:</span><button class="chip" type="button" id="${p}Ex">apache/commons-lang #680</button><button class="chip" type="button" id="${p}Ex2">a whole repository</button></div>`;
 }
-function bindVerifyForm(p){
+function bindVerifyForm(p, presetProject){
+  api("/projects").then(list=>{const sel=$(p+"Proj"); if(!sel)return; const can=list.filter(x=>x.role!=="viewer");
+    if(!can.length)return;
+    sel.innerHTML=`<option value="">Personal</option>`+can.map(x=>`<option value="${esc(x.id)}" data-budget="${x.default_budget}">Project: ${esc(x.name)}</option>`).join("");
+    sel.classList.remove("hidden");
+    sel.onchange=()=>{const o=sel.selectedOptions[0]; if(o&&o.dataset.budget)$(p+"Budget").value=o.dataset.budget;};
+    if(presetProject&&can.some(x=>x.id===presetProject)){sel.value=presetProject;sel.onchange();}}).catch(()=>{});
   $(p+"Ex").onclick=()=>{$(p+"Url").value=EXAMPLE_PR;$(p+"Url").focus();};
   $(p+"Ex2").onclick=()=>{$(p+"Url").value="https://github.com/apache/commons-lang";$(p+"Url").focus();};
   $(p+"f").onsubmit=async(e)=>{e.preventDefault();const btn=$(p+"Btn");const url=$(p+"Url").value.trim();if(!url)return;
     btn.disabled=true;btn.innerHTML=`<span class="spin"></span> Fetching…`;
     try{
-      if(!/\/(pull|commit)\//.test(url)){const repo=await api("/repos",{method:"POST",body:JSON.stringify({url})});
+      if(!/\/(pull|pulls|commit)\/|#\d+$|@[0-9a-fA-F]{7,40}$/.test(url)){ // a repository link: list its pull requestsconst repo=await api("/repos",{method:"POST",body:JSON.stringify({url})});
         toast("Connected "+repo.full_name+". Pick a pull request to verify.","ok");go("#/repo/"+encodeURIComponent(repo.id)+"/closed");return;}
-      askNotify(); const r=await api("/verify",{method:"POST",body:JSON.stringify({url,token_budget:+$(p+"Budget").value})});
+      const proj=($(p+"Proj")||{}).value||null;
+      askNotify(); const r=await api("/verify",{method:"POST",body:JSON.stringify({url,token_budget:+$(p+"Budget").value,project_id:proj})});
       watchRun(r.id); toast("Verification started.","ok");go("#/run/"+encodeURIComponent(r.id));}
     catch(err){toast(err.message,"err");btn.disabled=false;btn.textContent="Verify";}};
 }
@@ -1040,10 +1050,10 @@ async function viewVerify(){
 /* ============================================================ history */
 /* ============================================================ queue */
 const MAX_BATCH = 20;
-async function startMany(urls, budget){ // one request after another; the server makes the model calls take turns
+async function startMany(urls, budget, projectId){ // one request after another; the server makes the model calls take turns
   askNotify(); const out=[];
   for(const url of urls){
-    try{const r=await api("/verify",{method:"POST",body:JSON.stringify({url,token_budget:budget})}); watchRun(r.id); out.push({url,id:r.id});}
+    try{const r=await api("/verify",{method:"POST",body:JSON.stringify({url,token_budget:budget,project_id:projectId||null})}); watchRun(r.id); out.push({url,id:r.id});}
     catch(e){out.push({url,error:e.message});}
   }
   return out;
@@ -1126,6 +1136,82 @@ async function viewHistory(){
 }
 
 /* ============================================================ repositories */
+/* ============================================================ projects */
+const ROLE_PILL={owner:"p-run",member:"p-ok",viewer:"p-gray"};
+function rolePill(r){return `<span class="pill ${ROLE_PILL[r]||"p-gray"}" style="font-size:11px">${esc(r)}</span>`;}
+async function viewProjects(){
+  main().innerHTML=`
+  <div class="page-title"><div><div class="eyebrow">Team</div><h1>Projects</h1><p>A project shares its repositories, runs and labels with everyone in it. Runs outside projects stay private.</p></div></div>
+  <div class="cols"><div class="stack"><div class="card"><div class="card-h"><h3>Your projects</h3></div><div id="pList"><div class="card-b"><div class="skel" style="width:60%"></div></div></div></div></div>
+  <div class="stack"><div class="card"><div class="card-h"><h3>New project</h3></div><form class="card-b" id="pNew">
+    <div class="field"><label for="pName">Name</label><input class="input" id="pName" maxlength="80" required placeholder="e.g. Payments service"></div>
+    <div class="field"><label for="pDesc">Description <span class="faint">(optional)</span></label><input class="input" id="pDesc" maxlength="500"></div>
+    <div class="field"><label for="pBud">Default budget</label><select class="select" id="pBud">${budgetOptions(1500)}</select></div>
+    <button class="btn btn-primary" id="pNewBtn" type="submit">Create project</button>
+    <div class="faint" style="font-size:12.5px;margin-top:10px">You become its owner. Add people by their username on this server: members verify and label, viewers only read.</div></form></div></div></div>`;
+  try{const list=await api("/projects");
+    $("pList").innerHTML=!list.length?emptyBox(IC.team,"No projects yet","Create one on the right, or ask a project owner to add you."):
+      `<ul class="mini-repos">${list.map(x=>`<li data-p="${esc(x.id)}"><span class="faint">${IC.team}</span><span style="font-weight:600">${esc(x.name)}</span> ${rolePill(x.role)}<span class="spacer"></span><span class="faint" style="font-size:12px">${x.members} people · ${x.runs} runs</span></li>`).join("")}</ul>`;
+    document.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>go("#/project/"+encodeURIComponent(el.dataset.p)));
+  }catch(e){toast(e.message,"err");}
+  $("pNew").onsubmit=async(e)=>{e.preventDefault();const b=$("pNewBtn");b.disabled=true;
+    try{const r=await api("/projects",{method:"POST",body:JSON.stringify({name:$("pName").value.trim(),description:$("pDesc").value.trim(),default_budget:+$("pBud").value})});
+      toast("Project created.","ok");go("#/project/"+encodeURIComponent(r.id));}catch(err){toast(err.message,"err");b.disabled=false;}};
+}
+async function viewProject(pid){
+  const P="/projects/"+encodeURIComponent(pid);
+  let d; try{d=await api(P);}catch(e){main().innerHTML=`<div class="card">${emptyBox(IC.team,"Project not found",esc(e.message),`<a class="btn btn-ghost btn-sm" href="#/projects">Back to projects</a>`)}</div>`;return;}
+  const owner=d.role==="owner", canRun=owner||d.role==="member", L=d.labels||{};
+  main().innerHTML=`
+  <div class="crumbs"><a href="#/projects">Projects</a> / <span>${esc(d.name)}</span></div>
+  <div class="run-head"><div style="flex:1;min-width:260px"><h1>${esc(d.name)} ${rolePill(d.role)}</h1>${d.description?`<div class="muted">${esc(d.description)}</div>`:""}
+    <div class="meta"><span>${d.members.length} people</span><span>${fmtN(d.runs)} runs</span><span>Default budget ${fmtN(d.default_budget)} tokens</span></div></div>
+    ${owner?"":`<button class="btn btn-ghost btn-sm" id="pLeave">Leave project</button>`}</div>
+  <div class="cols"><div class="stack">
+    ${canRun?`<div class="card quick"><h3>Verify in this project</h3><div class="muted" style="margin-bottom:16px">Everyone in the project will see the run.</div>${verifyForm("pv")}</div>`:""}
+    <div class="card"><div class="card-h"><h3>Runs</h3><div class="spacer"></div><span class="faint" id="prCount" style="font-size:12.5px"></span></div><div id="prRuns"><div class="card-b"><div class="skel" style="width:60%"></div></div></div>
+      <div class="card-b" id="prMoreBox" style="display:none;text-align:center"><button class="btn btn-ghost btn-sm" id="prMore">Load more</button></div></div>
+  </div><div class="stack">
+    <div class="card"><div class="card-h"><h3>Shared labels</h3></div><div class="card-b" style="font-size:13.5px">${!L.labelled?`<span class="muted">No answers yet. On a project run, members answer "Is this a real fix?".</span>`
+      :`${L.labelled} answer${L.labelled===1?"":"s"} from ${L.people} ${L.people===1?"person":"people"} on ${L.runs_labelled} run${L.runs_labelled===1?"":"s"}.<br>
+        ${L.decided?`When PINOCCHIO gave a verdict, it agreed with the answer <b>${L.right} of ${L.decided}</b> times.`:"No answered run has a verdict yet."}
+        ${L.disagreements?`<br><span style="color:var(--warn)">Members disagreed on ${L.disagreements} run${L.disagreements===1?"":"s"}.</span>`:""}
+        ${L.decided&&L.decided<30?`<div class="faint" style="font-size:12px;margin-top:8px">Fewer than 30 decided answers: too few to trust as a rate.</div>`:""}`}</div></div>
+    <div class="card"><div class="card-h"><h3>People</h3></div><ul class="status-list">${d.members.map(m=>`<li><b>${esc(m.name)}</b><span class="faint" style="font-size:12px">@${esc(m.username)}</span>
+      <span class="r" style="max-width:none;display:flex;gap:6px;align-items:center">${owner&&m.role!=="owner"?`<select class="select" data-role="${esc(m.username)}" style="padding:3px 6px;width:auto;font-size:12px"><option value="member" ${m.role==="member"?"selected":""}>member</option><option value="viewer" ${m.role==="viewer"?"selected":""}>viewer</option></select><button class="btn btn-quiet btn-sm" data-rm="${esc(m.username)}" title="Remove from project">✕</button>`:rolePill(m.role)}</span></li>`).join("")}</ul>
+      ${owner?`<form class="card-b" id="pAdd" style="display:flex;gap:8px;border-top:1px solid var(--line2)"><input class="input" id="pAddName" placeholder="username" required style="flex:1"><select class="select" id="pAddRole" style="width:auto"><option value="member">member</option><option value="viewer">viewer</option></select><button class="btn btn-ghost btn-sm" type="submit">Add</button></form>`:""}
+      <div class="note">Members verify and label; viewers only read. People need an account on this server first.</div></div>
+    <div class="card"><div class="card-h"><h3>Repositories</h3></div>${d.repos.length?`<ul class="mini-repos">${d.repos.map(r=>`<li data-r="${esc(r.id)}"><span class="faint">${IC.repo}</span><span style="font-weight:600">${esc(r.full_name)}</span><span class="spacer"></span><span class="faint" style="font-size:12px">${esc(r.language||"")}</span></li>`).join("")}</ul>`:`<div class="card-b muted" style="font-size:13.5px">No repositories yet.</div>`}
+      ${canRun?`<form class="card-b" id="pRepo" style="display:flex;gap:8px;border-top:1px solid var(--line2)"><input class="input" id="pRepoUrl" placeholder="owner/repo or GitHub link" required style="flex:1"><button class="btn btn-ghost btn-sm" type="submit">Connect</button></form>`:""}</div>
+    ${owner?`<div class="card"><div class="card-h"><h3>Settings</h3></div><form class="card-b" id="pSet">
+      <div class="field"><label for="sName">Name</label><input class="input" id="sName" maxlength="80" value="${esc(d.name)}" required></div>
+      <div class="field"><label for="sDesc">Description</label><input class="input" id="sDesc" maxlength="500" value="${esc(d.description||"")}"></div>
+      <div class="field"><label for="sBud">Default budget</label><select class="select" id="sBud">${budgetOptions(d.default_budget)}</select></div>
+      <div style="display:flex;gap:10px"><button class="btn btn-primary btn-sm" type="submit">Save</button><div class="spacer"></div><button class="btn btn-danger btn-sm" type="button" id="pDel">Delete project</button></div></form></div>`:""}
+  </div></div>`;
+  if(canRun){bindVerifyForm("pv",pid); $("pvBudget").value=String(d.default_budget);}
+  let rows=[], total=0;
+  const loadRuns=async(more)=>{try{const r=await api("/assessments/search?"+new URLSearchParams({project:pid,limit:"50",offset:String(more?rows.length:0)}));
+    rows=more?rows.concat(r.rows):r.rows; total=r.total; $("prRuns").innerHTML=runsTable(rows); $("prCount").textContent=total?`${rows.length} of ${total}`:"";
+    $("prMoreBox").style.display=rows.length<total?"":"none";}catch(e){toast(e.message,"err");}};
+  $("prMore").onclick=()=>loadRuns(true); loadRuns(false);
+  document.querySelectorAll("[data-r]").forEach(el=>el.onclick=()=>go(`#/prepo/${encodeURIComponent(pid)}/${encodeURIComponent(el.dataset.r)}/closed`));
+  const again=()=>viewProject(pid);
+  const lv=$("pLeave"); if(lv)lv.onclick=async()=>{if(!confirm("Leave "+d.name+"? You will no longer see its runs."))return;
+    try{await api(P+"/members/"+encodeURIComponent(me.username),{method:"DELETE"});toast("You left "+d.name+".");go("#/projects");}catch(e){toast(e.message,"err");}};
+  const add=$("pAdd"); if(add)add.onsubmit=async(e)=>{e.preventDefault();
+    try{await api(P+"/members",{method:"POST",body:JSON.stringify({username:$("pAddName").value.trim(),role:$("pAddRole").value})});toast("Added.","ok");again();}catch(err){toast(err.message,"err");}};
+  document.querySelectorAll("[data-role]").forEach(sel=>sel.onchange=async()=>{
+    try{await api(P+"/members/"+encodeURIComponent(sel.dataset.role),{method:"PATCH",body:JSON.stringify({role:sel.value})});toast(sel.dataset.role+" is now a "+sel.value+".","ok");}catch(e){toast(e.message,"err");again();}});
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove "+b.dataset.rm+" from "+d.name+"?"))return;
+    try{await api(P+"/members/"+encodeURIComponent(b.dataset.rm),{method:"DELETE"});toast("Removed.");again();}catch(e){toast(e.message,"err");}});
+  const pr=$("pRepo"); if(pr)pr.onsubmit=async(e)=>{e.preventDefault();
+    try{const r=await api(P+"/repos",{method:"POST",body:JSON.stringify({url:$("pRepoUrl").value.trim()})});toast("Connected "+r.full_name+".","ok");again();}catch(err){toast(err.message,"err");}};
+  const st=$("pSet"); if(st)st.onsubmit=async(e)=>{e.preventDefault();
+    try{await api(P,{method:"PATCH",body:JSON.stringify({name:$("sName").value.trim(),description:$("sDesc").value.trim(),default_budget:+$("sBud").value})});toast("Saved.","ok");again();}catch(err){toast(err.message,"err");}};
+  const del=$("pDel"); if(del)del.onclick=async()=>{if(!confirm("Delete "+d.name+"? Its runs stay with whoever started them, but nobody else will see them."))return;
+    try{await api(P,{method:"DELETE"});toast("Project deleted.");go("#/projects");}catch(e){toast(e.message,"err");}};
+}
 async function viewRepos(){
   main().innerHTML=`
   <div class="page-title"><div><div class="eyebrow">Your workspace</div><h1>Repositories</h1><p>Connect a GitHub repository to browse its pull requests and verify them with one click.</p></div></div>
@@ -1147,45 +1233,48 @@ async function viewRepos(){
     document.querySelectorAll("[data-repo]").forEach(el=>el.onclick=()=>go("#/repo/"+encodeURIComponent(el.dataset.repo)+"/closed"));
   }catch(e){toast(e.message,"err");}
 }
-async function viewRepo(id, state){
+async function viewRepo(id, state, pid){ // pid: a project's repository, else one of yours
   state=["open","closed","all"].includes(state)?state:"open";
   main().innerHTML=`<div class="crumbs"><a href="#/repos">Repositories</a> / …</div><div class="card"><div class="card-b"><div class="skel" style="width:40%"></div><div class="skel" style="width:70%;margin-top:14px"></div></div></div>`;
-  let d; try{d=await api(`/repos/${encodeURIComponent(id)}/pulls?state=${encodeURIComponent(state)}`);}
+  const P=pid?"/projects/"+encodeURIComponent(pid):"";
+  let d; try{d=await api(`${P}/repos/${encodeURIComponent(id)}/pulls?state=${encodeURIComponent(state)}`);}
   catch(e){main().innerHTML=`<div class="card">${emptyBox(IC.repo,"Could not load pull requests",esc(e.message),`<a class="btn btn-ghost btn-sm" href="#/repos">Back to repositories</a>`)}</div>`;return;}
-  const r=d.repo, base="#/repo/"+encodeURIComponent(id)+"/";
+  const r=d.repo, base=pid?`#/prepo/${encodeURIComponent(pid)}/${encodeURIComponent(id)}/`:"#/repo/"+encodeURIComponent(id)+"/";
+  const canRun=!pid||d.role==="owner"||d.role==="member", canRemove=!pid||d.role==="owner";
+  const back=pid?`<a href="#/projects">Projects</a> / <a href="#/project/${encodeURIComponent(pid)}">${esc(d.project_name||"Project")}</a>`:`<a href="#/repos">Repositories</a>`;
   const rows=d.pulls.map(p=>{const sc={open:"p-ok",merged:"p-run",closed:"p-gray"}[p.state]||"p-gray";const lr=p.last_run;
     return `<tr data-t="${esc((p.title+" "+p.author+" #"+p.number).toLowerCase())}"><td style="width:64px" class="prn">#${p.number}</td>
       <td><a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">${esc(p.title)}</a>${p.draft?' <span class="pill p-gray" style="font-size:10.5px">draft</span>':""}
         <div class="faint" style="font-size:12.5px">${esc(p.author)} · <span class="mono">${esc(p.head)} → ${esc(p.base)}</span> · updated ${esc(ago(p.updated_at))}</div></td>
       <td><span class="pill ${sc}">${esc(p.state)}</span></td>
       <td>${lr?`<a href="#/run/${encodeURIComponent(lr.id)}">${lr.status==="COMPLETED"?verdictPill(lr.verdict):statusPill(lr.status)}</a>`:'<span class="faint">—</span>'}</td>
-      <td style="text-align:right"><button class="btn btn-ghost btn-sm" data-verify="${esc(p.url)}">${lr?"Verify again":"Verify"}</button></td></tr>`;}).join("");
+      <td style="text-align:right">${canRun?`<button class="btn btn-ghost btn-sm" data-verify="${esc(p.url)}">${lr?"Verify again":"Verify"}</button>`:""}</td></tr>`;}).join("");
   main().innerHTML=`
-  <div class="crumbs"><a href="#/repos">Repositories</a> / <span class="mono">${esc(r.full_name)}</span></div>
+  <div class="crumbs">${back} / <span class="mono">${esc(r.full_name)}</span></div>
   <div class="run-head"><div style="flex:1;min-width:260px"><h1>${esc(r.full_name)}</h1><div class="muted" style="margin-bottom:8px">${esc(r.description)}</div>
     <div class="meta">${r.language?`<span>● ${esc(r.language)}</span>`:""}<span>★ ${fmtN(r.stars)}</span><span>Default branch <span class="mono">${esc(r.default_branch)}</span></span><a href="${esc(r.html_url)}" target="_blank" rel="noopener">Open on GitHub ↗</a></div></div>
-    <button class="btn btn-danger btn-sm" id="disc">Disconnect</button></div>
+    ${canRemove?`<button class="btn btn-danger btn-sm" id="disc">Disconnect</button>`:""}</div>
   <div class="card"><div class="card-h"><h3>Pull requests</h3>
     <div class="seg"><a href="${base}open" class="${state==="open"?"on":""}">Open</a><a href="${base}closed" class="${state==="closed"?"on":""}">Closed</a><a href="${base}all" class="${state==="all"?"on":""}">All</a></div>
     <div class="spacer"></div>
     <input class="input" id="pq" placeholder="Filter by title, author or #" style="width:220px;padding:7px 11px">
-    <select class="select" id="rBudget" title="Token budget for repository context" style="padding:7px 9px">${budgetOptions(defaultBudget())}</select>
-    ${d.pulls.length?`<button class="btn btn-ghost btn-sm" id="verifyAll">Verify all shown</button>`:""}</div>
+    ${canRun?`<select class="select" id="rBudget" title="Token budget for repository context" style="padding:7px 9px">${budgetOptions(d.default_budget||defaultBudget())}</select>
+    ${d.pulls.length?`<button class="btn btn-ghost btn-sm" id="verifyAll">Verify all shown</button>`:""}`:`<span class="faint" style="font-size:12.5px">Viewers can read; members start runs.</span>`}</div>
     ${d.pulls.length?`<div style="overflow-x:auto"><table class="t"><thead><tr><th>#</th><th>Pull request</th><th>State</th><th>Last verdict</th><th></th></tr></thead><tbody id="prBody">${rows}</tbody></table></div>`
       :emptyBox(IC.git,`No ${state==="all"?"":state+" "}pull requests`,`Try the ${state==="open"?'<a href="'+base+'closed">Closed</a>':'<a href="'+base+'all">All</a>'} tab.`)}
-    <div class="note">The 30 most recently updated pull requests, read live from GitHub. Tip: merged PRs with 1–3 changed files and a test change make the clearest demos.</div></div>`;
+    <div class="note">The 30 most recently updated pull requests, read live from GitHub.${pid?" Runs started here belong to the project: everyone in it sees them.":""} Tip: merged PRs with 1–3 changed files and a test change make the clearest demos.</div></div>`;
   const pq=$("pq"); if(pq)pq.oninput=()=>{const q=pq.value.toLowerCase();document.querySelectorAll("#prBody tr").forEach(tr=>tr.classList.toggle("hidden",!!q&&!tr.dataset.t.includes(q)));};
   const va=$("verifyAll"); if(va)va.onclick=async()=>{
     const urls=[...document.querySelectorAll("#prBody tr:not(.hidden) [data-verify]")].map(b=>b.dataset.verify).slice(0,MAX_BATCH);
     if(!urls.length)return;
     if(!confirm(`Start ${urls.length} verification${urls.length===1?"":"s"}? They take turns with the model, about 1–2 minutes each.`))return;
     va.disabled=true; va.innerHTML='<span class="spin"></span> Starting…';
-    const res=await startMany(urls,+$("rBudget").value); const ok=res.filter(x=>x.id).length;
+    const res=await startMany(urls,+$("rBudget").value,pid); const ok=res.filter(x=>x.id).length;
     toast(`${ok} of ${urls.length} started.`,ok===urls.length?"ok":"err"); go("#/queue");};
-  $("disc").onclick=async()=>{if(!confirm("Disconnect "+r.full_name+"? Past runs stay in your history."))return;
-    try{await api("/repos/"+encodeURIComponent(id),{method:"DELETE"});toast("Disconnected "+r.full_name);go("#/repos");}catch(e){toast(e.message,"err");}};
+  const disc=$("disc"); if(disc)disc.onclick=async()=>{if(!confirm("Disconnect "+r.full_name+"? Past runs stay where they are."))return;
+    try{await api(P+"/repos/"+encodeURIComponent(id),{method:"DELETE"});toast("Disconnected "+r.full_name);go(pid?"#/project/"+encodeURIComponent(pid):"#/repos");}catch(e){toast(e.message,"err");}};
   document.querySelectorAll("[data-verify]").forEach(b=>b.onclick=async()=>{const label=b.textContent;b.disabled=true;b.innerHTML='<span class="spin"></span> Fetching…';
-    try{askNotify(); const res=await api("/verify",{method:"POST",body:JSON.stringify({url:b.dataset.verify,token_budget:+$("rBudget").value})});watchRun(res.id);toast("Verification started.","ok");go("#/run/"+encodeURIComponent(res.id));}
+    try{askNotify(); const res=await api("/verify",{method:"POST",body:JSON.stringify({url:b.dataset.verify,token_budget:+$("rBudget").value,project_id:pid||null})});watchRun(res.id);toast("Verification started.","ok");go("#/run/"+encodeURIComponent(res.id));}
     catch(e){toast(e.message,"err");b.disabled=false;b.textContent=label;}});
 }
 
@@ -1315,6 +1404,7 @@ function rulesCard(d){
     <div class="note">Recomputed from the votes stored with this run: no model call, nothing re-run. Change the rule used for new runs with PINOCCHIO_DECISION_RULE in .env.</div></details>`;
 }
 function judgeCard(d){
+  if(d.can_label===false)return `<div class="card"><div class="card-b muted" style="font-size:13.5px">You are a viewer in this project: you can read this run, but only owners and members answer "Is this a real fix?".</div></div>`;
   const f=d.feedback||{};
   return `<div class="card" id="judgeCard"><div class="card-b">
     <div class="judge"><span class="q">Is this a real fix?</span>
@@ -1459,7 +1549,7 @@ function renderRun(d, refresh){
   main().innerHTML=`
   <div class="crumbs"><a href="#/history">History</a> / <span class="mono">${esc(d.repository||"")}</span></div>
   <div class="run-head"><div style="flex:1;min-width:280px"><h1>${esc(cleanTitle(d.title))}</h1>
-    <div class="meta">${statusPill(d.status)}<a href="${esc(d.url)}" target="_blank" rel="noopener">Open on GitHub ↗</a><span>Budget ${fmtN(d.token_budget)} tokens</span><span>CI <span class="pill ${ciC}" style="font-size:11px">${esc(ci)}</span></span><span>Started ${esc(ago(d.created_at))}</span>${d.status==="COMPLETED"?`<span>Took ${fmtMs(d.duration_ms)}</span>`:""}</div></div>
+    <div class="meta">${statusPill(d.status)}<a href="${esc(d.url)}" target="_blank" rel="noopener">Open on GitHub ↗</a><span>Budget ${fmtN(d.token_budget)} tokens</span><span>CI <span class="pill ${ciC}" style="font-size:11px">${esc(ci)}</span></span>${d.project?`<span>Project <a href="#/project/${encodeURIComponent(d.project.id)}">${esc(d.project.name)}</a></span>`:""}${d.started_by&&me&&d.started_by!==me.username?`<span>Started by ${esc(d.started_by)}</span>`:""}<span>Started ${esc(ago(d.created_at))}</span>${d.status==="COMPLETED"?`<span>Took ${fmtMs(d.duration_ms)}</span>`:""}</div></div>
     <div class="actions">${running?"":`<button class="btn btn-ghost btn-sm" id="aCopy">${IC.copy} Copy summary</button><a class="btn btn-ghost btn-sm" href="#/report/${encodeURIComponent(d.id)}">${IC.down} Report</a><button class="btn btn-ghost btn-sm" id="aJson">${IC.down} JSON</button><button class="btn btn-primary btn-sm" id="aAgain">${IC.redo} Verify again</button>`}</div></div>
   <div class="cols">
     <div class="stack">
