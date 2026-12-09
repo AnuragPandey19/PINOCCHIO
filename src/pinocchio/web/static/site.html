@@ -1043,7 +1043,9 @@ let lastRun=null;
 const EV_CAT={diff_gold:["Changed code","p-run"],test_gold:["Test for the change","p-run"],test_related:["Related test","p-gray"],
   hop1_core:["Same file or uses the change","p-gray"],hop2_helper:["Other code","p-gray"],test_aux:["Other test","p-gray"]};
 function evLabel(c){const x=EV_CAT[c]||[c,"p-gray"];return `<span class="pill ${x[1]} cat">${esc(x[0])}</span>`;}
-function evLoc(e){return `${esc(e.file_path)}${e.start_line?`:${e.start_line}–${e.end_line}`:""}`;}
+function evLoc(e){ // "src/main/java/org/apache/.../reflect/FieldUtils.java" -> "reflect/FieldUtils.java"; full path on hover
+  const parts=String(e.file_path||"").split("/"), short=parts.slice(-2).join("/");
+  return `${parts.length>2?'<span class="faint">…/</span>':""}${esc(short)}${e.start_line?`<span class="faint">:${e.start_line}–${e.end_line}</span>`:""}`;}
 function evRow(e,open){
   const rel=e.is_protected?"":`<span class="rel" title="Relevance ${(+e.score).toFixed(2)} (0 = unrelated, 1 = most related)"><i style="width:${Math.round(Math.max(0,Math.min(1,+e.score))*100)}%"></i></span>`;
   return `<details class="ev" data-id="${esc(e.chunk_id)}" ${open?"open":""}><summary>${evLabel(e.category)}<span class="loc" title="${esc(e.file_path)}">${evLoc(e)} ${e.symbol_name&&e.symbol_name!=="unknown"?`<span class="sym">· ${esc(e.symbol_name)}</span>`:""}</span>${rel}<span class="n">${fmtN(e.tokens)} tok</span></summary>
@@ -1059,6 +1061,8 @@ function retrievalLine(r){
   return `Related code ranked by keyword match${extra?", then "+extra:""}${t}.`+(/fallback/.test(emb+rr)?" A ranking model did not load, so a simpler scorer stood in.":"");
 }
 function evidenceCard(d,running,openEv){
+  if(d.evidence===undefined) // the page is newer than the server's Python code
+    return `<div class="card" id="evCard"><div class="card-h"><h3>Evidence</h3></div><div class="card-b muted">The server is running older code than this page, so it did not send the evidence. Restart it: close the "PINOCCHIO backend" window and run start_pinocchio.bat again.</div></div>`;
   const ev=d.evidence||[], prot=ev.filter(e=>e.is_protected), picked=ev.filter(e=>!e.is_protected);
   const used=ev.reduce((a,e)=>a+(+e.tokens||0),0);
   const who=d.jury_context==="patch"
@@ -1124,6 +1128,17 @@ function jurorSource(j,d){
   if(j.is_fallback===0||j.is_fallback===false) return " · "+esc(j.model_name||(d.llm&&d.llm.model)||"model");
   return " · source not recorded";  // runs saved before v4
 }
+function patchCheckCard(pc,j,counted){
+  const tone=pc.not_found?"UNCERTAIN":"SUPPORT";
+  const head=!pc.claims?"No claims to check."
+    :pc.not_found?`${pc.not_found} of ${pc.claims} claims name code that is not in the patch or the issue.`
+    :pc.found?`Every claim that names code (${pc.found} of ${pc.claims}) names code that is in the patch or the issue.`
+    :`None of the ${pc.claims} claims name specific code.`;
+  const bad=pc.items.filter(x=>x.status==="not_found").slice(0,4);
+  return `<div class="juror ${tone}"><div class="top"><span class="role">Patch check</span><div class="spacer"></div><span class="pill ${pc.not_found?"p-warn":"p-gray"}">${pc.not_found?"LOOK CLOSER":"OK"}</span></div>
+    <div class="why">${esc(head)}${bad.length?`<br>${bad.map(x=>`<span class="faint">${esc(ROLE[x.role]||x.role)}:</span> <span class="mono">${esc(x.missing.join(", "))}</span>`).join("<br>")}`:""}</div>
+    <div class="src">Do the reviewers name code they actually read? · rule-based, ${counted?`its stored vote (${esc(j.verdict_signal)}) is counted by the selected v3 rule`:"not counted in the verdict"}</div></div>`;
+}
 function modelFallbacks(d){ return d.jury.filter(j=>j.role!=="EVIDENCE_GROUNDING"&&(j.is_fallback===1||j.is_fallback===true)); }
 function renderRun(d, refresh){
   lastRun=d;
@@ -1169,8 +1184,9 @@ function renderRun(d, refresh){
       ${bar}</div></div>${warn}
       ${fb.length?"":`<div class="note">${esc(d.explanation||"")}<br><b>${esc(dec.label||"Decision rule")}</b>${dec.recorded===false?" (run saved before v4, when this was the only rule)":""}: ${esc(dec.description||"")} ${esc(dec.measured||"")} Verdicts are advisory; the score is not a calibrated probability.<br>${d.jury_context==="patch"?"The jury read the patch alone. The code listed on this page was found for you, not sent to the jury.":"Experimental: the jury also read the code listed on this page. In the v4 check this did not make verdicts better (AUC 0.61 vs 0.70 with the patch alone)."}</div>`}</div>`;
   }
-  const counts={SUPPORT:0,OPPOSE:0,UNCERTAIN:0}; d.jury.forEach(j=>{if(j.verdict_signal in counts)counts[j.verdict_signal]++;});
-  const jury=d.jury.length?`<div class="jury">${d.jury.map(j=>`<div class="juror ${esc(j.verdict_signal)}"${(j.is_fallback===1||j.is_fallback===true)&&j.role!=="EVIDENCE_GROUNDING"?' style="opacity:.55;border-color:var(--line2)"':""}><div class="top"><span class="role">${esc(ROLE[j.role]||j.role)}</span><div class="spacer"></div>${signalPill(j.verdict_signal)}<span class="mono faint" style="font-size:12px">${Math.round(j.confidence*100)}%</span></div>
+  const countsGrounding=(d.decision&&d.decision.kind)==="support_share"; // only the v3 support-share rule counts the rule-based vote
+  const counts={SUPPORT:0,OPPOSE:0,UNCERTAIN:0}; d.jury.forEach(j=>{if(j.role==="EVIDENCE_GROUNDING"&&!countsGrounding)return;if(j.verdict_signal in counts)counts[j.verdict_signal]++;});
+  const jury=d.jury.length?`<div class="jury">${d.jury.map(j=>j.role==="EVIDENCE_GROUNDING"&&d.patch_check?patchCheckCard(d.patch_check,j,countsGrounding):`<div class="juror ${esc(j.verdict_signal)}"${(j.is_fallback===1||j.is_fallback===true)&&j.role!=="EVIDENCE_GROUNDING"?' style="opacity:.55;border-color:var(--line2)"':""}><div class="top"><span class="role">${esc(ROLE[j.role]||j.role)}</span><div class="spacer"></div>${signalPill(j.verdict_signal)}<span class="mono faint" style="font-size:12px">${Math.round(j.confidence*100)}%</span></div>
       <div class="why">${esc(j.reasoning_summary)}</div><div class="src">${esc(ROLE_Q[j.role]||"")}${jurorSource(j,d)}</div></div>`).join("")}</div>`
     : `<div class="muted">${running?"Opinions appear here when the jury finishes.":"No opinions recorded."}</div>`;
 

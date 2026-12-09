@@ -179,6 +179,9 @@ class TestVerify:
         assert not kept & {(x["file_path"], x["start_line"]) for x in cut["shown"]}, "nothing is both kept and cut"
         assert d["retrieval"]["mode"] == "bm25"  # set for the whole test suite in conftest
         assert isinstance(d["budget_note"], str)
+        if d["jury_context"] == "patch":  # the default: grounding has no evidence, the patch check is shown
+            pc = d["patch_check"]
+            assert pc["claims"] == pc["found"] + pc["not_found"] + pc["general"]
 
     def test_budget_is_capped_for_the_model_context(self, client: TestClient) -> None:
         _signup(client)

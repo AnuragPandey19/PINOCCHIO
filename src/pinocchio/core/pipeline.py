@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from pinocchio.jury.patch_check import check_claims
 from pinocchio.web.broker import global_event_broker
 from pinocchio.core.calibration_models import CalibratedPrediction, CalibrationMethod
 from pinocchio.core.decision.models import DecisionThresholds, PatchVerdict, SelectiveDecision
@@ -584,6 +585,10 @@ class AssessmentExecutionService:
                     "rule_based_opinions": sum(1 for o in jury_report.opinions if getattr(o, "is_fallback", False)),
                     "jury_context": jury_context,
                     "evidence_sent_to_jury": len(evidence_pool),
+                    # v4: with the patch alone the grounding audit has nothing to check against;
+                    # this rule-based check (never counted in a verdict) is shown instead.
+                    "patch_check": None if evidence_pool else check_claims(
+                        jury_report.opinions, patch_diff, assessment.get("issue_text") or ""),
                 },
             }
             update_stage(s6_record)

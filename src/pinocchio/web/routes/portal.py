@@ -281,6 +281,7 @@ def assessment_detail(
     retrieval: dict[str, Any] | None = None
     cut: dict[str, Any] | None = None  # None: run saved before v4 recorded what was left out
     budget_note = ""
+    patch_check: dict[str, Any] | None = None
     for s in stages:
         m = s.get("metrics") or {}
         if s.get("name") == "Semantic Dependency Retrieval" and m.get("retrieval"):
@@ -291,6 +292,7 @@ def assessment_detail(
         if s.get("name") == "Evidence Jury Deliberation":
             llm = {k: v for k, v in (s.get("metrics", {}).get("llm") or {}).items() if k != "call_log"}
             jury_context = s.get("metrics", {}).get("jury_context") or jury_context
+            patch_check = m.get("patch_check")
     diff = a.get("patch_diff") or ""
     # v4: which rule gave this verdict, in words, with what is known about it (rules.toml).
     # Runs saved before v4 have no rule stored; they were all decided by the 0.40/0.70 thresholds.
@@ -321,6 +323,7 @@ def assessment_detail(
         "evidence_cut": cut,
         "retrieval": retrieval,
         "budget_note": budget_note,
+        "patch_check": patch_check,
         "llm": llm,
         "decision": decision,
         "jury_context": jury_context,
