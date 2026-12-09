@@ -133,14 +133,17 @@ def test_refusal_on_github_and_missing_key(env: dict, monkeypatch: pytest.Monkey
         assert conn.execute("SELECT COUNT(*) FROM portal_github").fetchone()[0] == 0, "nothing stored without a key"
 
 
-def test_link_to_an_existing_account(env: dict) -> None:
+def test_link_to_an_existing_account(env: dict, monkeypatch: pytest.MonkeyPatch) -> None:
     c = TestClient(env["app"])
     assert c.get("/api/portal/auth/github/start?mode=link", follow_redirects=False).status_code == 401
-    c.post("/api/portal/register", json={"username": "anurag", "password": "long enough pw"})
+    other = TestClient(env["app"])
+    # password accounts from before GitHub sign-in was set up (v4.1 stage D: since then, GitHub only)
+    monkeypatch.delenv("PINOCCHIO_GITHUB_CLIENT_SECRET")
+    assert c.post("/api/portal/register", json={"username": "anurag", "password": "long enough pw"}).status_code == 201
+    assert other.post("/api/portal/register", json={"username": "pankaj", "password": "long enough pw"}).status_code == 201
+    monkeypatch.setenv("PINOCCHIO_GITHUB_CLIENT_SECRET", "shh-secret")
     assert _back(c, _start(c, "link")) == "/#/github/linked"
     assert c.get("/api/portal/auth/github/me").json()["linked"]["login"] == "Octocat"
-    other = TestClient(env["app"])
-    other.post("/api/portal/register", json={"username": "pankaj", "password": "long enough pw"})
     assert _back(other, _start(other, "link")) == "/#/github/taken", "one GitHub account, one PINOCCHIO account"
     fresh = TestClient(env["app"])
     _back(fresh, _start(fresh))

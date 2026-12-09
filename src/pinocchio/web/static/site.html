@@ -847,7 +847,7 @@ function viewAuth(mode){
     </div>
     <div class="auth-main"><div class="auth-card">
       <h1>${mode==="in"?"Sign in":"Create your account"}</h1>
-      <div class="muted" style="margin-bottom:24px">${mode==="in"?"Use the username or email you registered with.":"Use your email (or any username) and a password of at least 8 characters."}</div>
+      <div class="muted" id="aSub" style="margin-bottom:24px">${mode==="in"?"Use the username or email you registered with.":"Use your email (or any username) and a password of at least 8 characters."}</div>
       <form id="af" autocomplete="on">
         ${mode==="up"?`<div class="field"><label for="fName">Full name</label><input class="input" id="fName" autocomplete="name" maxlength="80" placeholder="Anurag Pandey"></div>`:""}
         <div class="field"><label for="fUser">Username or email</label><input class="input" id="fUser" autocomplete="username" required minlength="3" maxlength="64" placeholder="you@example.com"></div>
@@ -856,14 +856,18 @@ function viewAuth(mode){
         <div class="form-err" id="aErr"></div>
         <button class="btn btn-primary btn-block btn-lg" id="aBtn" type="submit">${mode==="in"?"Sign in":"Create account"}</button>
       </form>
-      <div id="ghBox" class="hidden" style="margin-top:14px"><div class="faint" style="text-align:center;font-size:12.5px;margin-bottom:10px">or</div>
+      <div id="ghBox" class="hidden" style="margin-top:14px"><div class="faint" id="ghOr" style="text-align:center;font-size:12.5px;margin-bottom:10px">or</div>
         <a class="btn btn-ghost btn-block btn-lg" href="/api/portal/auth/github/start?mode=login" style="display:flex;gap:10px;justify-content:center;align-items:center"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Continue with GitHub</a></div>
       <div class="auth-alt">${mode==="in"?`New here? <a href="#/signup">Create an account</a>`:`Already have an account? <a href="#/signin">Sign in</a>`}</div>
       <p class="faint" style="font-size:12.5px;margin-top:22px">Accounts live on this server only. Passwords are stored as salted PBKDF2-SHA256 hashes.</p>
     </div></div>
   </section>`);
   setTimeout(()=>($("fName")||$("fUser")).focus(),40);
-  api("/auth/github/config").then(c=>{if(c.configured&&$("ghBox"))$("ghBox").classList.remove("hidden");}).catch(()=>{});
+  api("/auth/github/config").then(c=>{if(!c.configured||!$("ghBox"))return; $("ghBox").classList.remove("hidden");
+    // v4.1 stage D: with GitHub sign-in set up, new accounts are made with GitHub only; passwords are for older accounts
+    if(mode==="up"){$("af").classList.add("hidden");$("ghOr").classList.add("hidden");
+      $("aSub").textContent="PINOCCHIO reads pull requests with your own GitHub account, so you sign up with GitHub. There is no password to remember.";}
+    else $("aSub").textContent="Continue with GitHub, or use the password of an account made before GitHub sign-up.";}).catch(()=>{});
   $("af").onsubmit=async(e)=>{e.preventDefault();$("aErr").textContent="";const b=$("aBtn");b.disabled=true;
     try{const body={username:$("fUser").value.trim(),password:$("fPass").value,name:$("fName")?$("fName").value.trim():""};
       me=await api(mode==="in"?"/login":"/register",{method:"POST",body:JSON.stringify(body)});
@@ -890,7 +894,7 @@ function shell(page){
         ${NAV.map(([k,l,ic])=>`<a class="nav" data-nav="${k}" href="#/${k}">${ic}${l}</a>`).join("")}
         <div class="side-label">Team</div>
         <a class="nav" data-nav="projects" href="#/projects">${IC.team}Projects</a>
-        <a class="nav" data-nav="messages" href="#/messages">${IC.mail}Messages<span class="badge hidden" id="msgBadge"></span></a>
+        ${me&&me.is_admin?`<a class="nav" data-nav="messages" href="#/messages">${IC.mail}Messages<span class="badge hidden" id="msgBadge"></span></a>`:""}
         <a class="nav" data-nav="settings" href="#/settings">${IC.gear}Settings</a>
         <div class="side-foot">
           <a class="nav" href="#/about">${IC.info}About</a>
@@ -970,6 +974,7 @@ function renderSetup(){
   const g=$("setupGo"); if(g)g.onclick=(e)=>{e.preventDefault();go("#/settings");setTimeout(()=>$("sSys")?.scrollIntoView({behavior:"smooth"}),80);};
 }
 async function loadUnread(){
+  if(!me||!me.is_admin)return; // v4.1 stage D: contact messages are for this server's admins only
   try{const m=await api("/messages");unread=m.filter(x=>!x.read).length;const b=$("msgBadge");
     if(b){b.textContent=unread;b.classList.toggle("hidden",!unread);}}catch(e){}
 }
@@ -1685,7 +1690,7 @@ async function viewMessages(){
         ${x.read?"":`<button class="btn btn-quiet btn-sm" data-read="${x.id}">Mark as read</button>`}</div></div></div>`).join("")
       :emptyBox(IC.mail,"No messages yet","When someone uses the Contact page, the message shows up here.");
     document.querySelectorAll("[data-read]").forEach(b=>b.onclick=async()=>{try{await api(`/messages/${b.dataset.read}/read`,{method:"POST"});viewMessages();}catch(e){toast(e.message,"err");}});
-  }catch(e){toast(e.message,"err");}
+  }catch(e){const box=$("msgs");if(box)box.innerHTML=emptyBox(IC.mail,"Messages are not available",esc(e.message));}
 }
 
 /* ============================================================ settings */

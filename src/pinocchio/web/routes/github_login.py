@@ -35,7 +35,7 @@ from fastapi import APIRouter, Cookie, Depends, HTTPException, status
 from fastapi.responses import RedirectResponse
 
 from pinocchio.core.storage import StorageEngine
-from pinocchio.web import vault
+from pinocchio.web import access, vault
 from pinocchio.web.routes import gateway as gateway_route
 from pinocchio.web.routes.portal import (
     USERNAME, _ensure_tables, _now, _start_session, current_user, get_storage,
@@ -127,7 +127,8 @@ def github_start(mode: str = "login", pinocchio_session: str | None = Cookie(def
     url = AUTHORIZE_URL + "?" + urlencode({"client_id": s["client_id"], "redirect_uri": s["public_url"] + CALLBACK_PATH,
                                             "state": state, "allow_signup": "true"})
     resp = RedirectResponse(url, status_code=status.HTTP_303_SEE_OTHER)
-    resp.set_cookie(STATE_COOKIE, state, httponly=True, samesite="lax", max_age=STATE_MINUTES * 60, path="/")
+    resp.set_cookie(STATE_COOKIE, state, httponly=True, samesite="lax", max_age=STATE_MINUTES * 60, path="/",
+                    secure=access.cookie_secure())
     return resp
 
 
@@ -259,6 +260,17 @@ def user_token(storage: StorageEngine, username: str) -> str | None:
 
 @contextmanager
 def as_user(storage: StorageEngine, username: str) -> Iterator[None]:
-    """GitHub calls inside use this person's own GitHub access when linked, else the server's token."""
-    with gateway_route.github_as(user_token(storage, username)):
+    """GitHub calls inside use this person's own GitHub access.
+
+    v4.1 stage D: when this server has GitHub sign-in set up, everyone works with their own GitHub
+    account and the server's token is never lent to anybody (it may read the operator's private
+    repositories). Without a linked, working token the request is refused. A server without GitHub
+    sign-in set up is a single-operator install on 127.0.0.1: there the server's token is used.
+    """
+    token = user_token(storage, username)
+    if token is None and configured():
+        raise HTTPException(status.HTTP_403_FORBIDDEN,
+                            "Connect your GitHub account first (Settings, GitHub account). PINOCCHIO reads pull "
+                            "requests with your own GitHub access.")
+    with gateway_route.github_as(token):
         yield

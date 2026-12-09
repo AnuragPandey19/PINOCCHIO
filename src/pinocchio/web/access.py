@@ -14,9 +14,10 @@ the answer never reveals that something is there.
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
-from fastapi import HTTPException, status
+from fastapi import HTTPException, Request, status
 
 ROLES = ("owner", "member", "viewer")
 CAN_RUN = ("owner", "member")
@@ -40,7 +41,53 @@ CREATE TABLE IF NOT EXISTS portal_github (
     refresh_enc TEXT, refresh_expires_at TEXT, linked_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS portal_oauth_states (
     state_hash TEXT PRIMARY KEY, mode TEXT NOT NULL, username TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS portal_throttle (key TEXT NOT NULL, at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS portal_throttle_key ON portal_throttle (key, at);
 """
+
+
+# --------------------------------------------------------------------------- server-wide settings (v4.1 stage D)
+
+ADMINS_ENV = "PINOCCHIO_ADMINS"
+"""Comma-separated usernames of this server's admins (whoever runs it). Admins read contact messages
+and have no run limit. Nobody is an admin by default."""
+TRUST_PROXY_ENV = "PINOCCHIO_TRUST_PROXY"
+"""1 only when a reverse proxy (Docker, nginx, Cloudflare) sits in front: then the visitor's address
+is read from X-Forwarded-For. Without a proxy that header is typed by the visitor, so it is ignored."""
+
+
+def env(name: str) -> str:
+    """A setting from the environment or PINOCCHIO/.env (loaded on first use; never in tests)."""
+    from pinocchio.core.pipeline import _load_env_file  # imported here: pipeline is heavy
+
+    _load_env_file()
+    return os.environ.get(name, "").strip()
+
+
+def _on(name: str) -> bool:
+    return env(name).lower() in {"1", "true", "yes"}
+
+
+def admins() -> set[str]:
+    return {u.strip().lower() for u in env(ADMINS_ENV).split(",") if u.strip()}
+
+
+def is_admin(username: str) -> bool:
+    return username.lower() in admins()
+
+
+def client_ip(request: Request) -> str:
+    """The visitor's address, for per-address limits (sign-in attempts, sign-ups, contact messages)."""
+    if _on(TRUST_PROXY_ENV):
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded:
+            return forwarded.split(",")[0].strip()[:64]
+    return request.client.host if request.client else ""
+
+
+def cookie_secure() -> bool:
+    """Cookies are marked Secure (sent over HTTPS only) when the server's public address is https."""
+    return env("PINOCCHIO_PUBLIC_URL").lower().startswith("https://")
 
 
 def project_role(conn: Any, project_id: str, username: str) -> str | None:

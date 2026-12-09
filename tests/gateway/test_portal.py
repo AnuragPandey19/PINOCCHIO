@@ -222,10 +222,12 @@ class TestAccount:
 class TestContact:
     MSG = {"name": "Visitor", "email": "visitor@example.com", "subject": "Hello", "message": "Does it work on Go code?"}
 
-    def test_public_form_and_inbox(self, client: TestClient) -> None:
+    def test_public_form_and_inbox(self, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
         assert client.post("/api/portal/contact", json=self.MSG).status_code == 201  # no sign-in needed
         assert client.get("/api/portal/messages").status_code == 401                 # but reading needs one
         _signup(client)
+        assert client.get("/api/portal/messages").status_code == 403  # v4.1 stage D: and an admin
+        monkeypatch.setenv("PINOCCHIO_ADMINS", "someone, Anurag")
         inbox = client.get("/api/portal/messages").json()
         assert len(inbox) == 1 and inbox[0]["email"] == "visitor@example.com" and inbox[0]["read"] == 0
         assert client.post(f"/api/portal/messages/{inbox[0]['id']}/read").status_code == 200

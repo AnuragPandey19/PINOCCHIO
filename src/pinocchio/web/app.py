@@ -4,7 +4,9 @@ import os
 import sys
 from pathlib import Path
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+
+from pinocchio.web import access
 
 from pinocchio.core.storage import StorageEngine
 from pinocchio.web.routes import (
@@ -34,6 +36,16 @@ async def lifespan(app: FastAPI):
 
 
 LEGACY_API_ENV = "PINOCCHIO_LEGACY_API"
+API_DOCS_ENV = "PINOCCHIO_API_DOCS"
+"""1 shows the API documentation pages (/docs, /redoc, /openapi.json). Off by default since v4.1
+stage D: on a public server they hand anyone a map of every endpoint."""
+
+SAFETY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",          # the browser must not guess file types
+    "X-Frame-Options": "DENY",                    # no other site may show PINOCCHIO inside a frame
+    "Content-Security-Policy": "frame-ancestors 'none'",  # the same, for current browsers
+    "Referrer-Policy": "same-origin",             # links to GitHub do not carry PINOCCHIO addresses
+}
 
 
 def legacy_api_enabled() -> bool:
@@ -53,12 +65,25 @@ def create_app(legacy_api: bool | None = None) -> FastAPI:
     """
     if legacy_api is None:
         legacy_api = legacy_api_enabled()
+    docs = legacy_api or access.env(API_DOCS_ENV).lower() in {"1", "true", "yes"}
     app = FastAPI(
+        docs_url="/docs" if docs else None,
+        redoc_url="/redoc" if docs else None,
+        openapi_url="/openapi.json" if docs else None,
         title="PINOCCHIO AI-Native Patch Correctness Assessment Platform",
         description="Full-stack AI patch assessment engine with budget-aware evidence knapsack optimization, jury consensus, and selective verification.",
         version="1.0.0",
         lifespan=lifespan
     )
+
+    @app.middleware("http")
+    async def safety_headers(request: Request, call_next):  # noqa: ANN202 - starlette's types
+        response = await call_next(request)
+        for name, value in SAFETY_HEADERS.items():
+            response.headers.setdefault(name, value)
+        if access.cookie_secure():  # served over HTTPS: browsers must keep using HTTPS for a year
+            response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+        return response
 
     if legacy_api:  # v3 API without sign-in: local tests and research scripts only
         app.include_router(projects.router, prefix="/api")

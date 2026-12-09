@@ -24,10 +24,13 @@
 Accounts are LOCAL to this installation: users live in the app's SQLite database,
 passwords are stored as PBKDF2-SHA256 hashes (200,000 iterations, per-user salt),
 and a session is a random 256-bit token in an HttpOnly cookie that expires after
-7 days. There is no e-mail, no password reset and no "Sign in with GitHub" - the
-GitHub token used to fetch pull requests is the server's, not the user's.
-Each user sees only the runs they started. The older /api/* routes are unchanged and
-still unauthenticated; the server is meant to listen on 127.0.0.1 only.
+7 days. There is no e-mail and no password reset. v4.1 stage D: when GitHub sign-in is set up
+(github_login.py), new accounts are made only with GitHub and everyone fetches with their own
+GitHub token; password accounts made before keep signing in but must connect GitHub to run.
+Without GitHub sign-in (a single-operator install on 127.0.0.1) password sign-up stays and the
+server's token is used. Each user sees only the runs they started, plus their projects' runs
+(access.py). Limits: sign-in attempts and sign-ups per address, 5 runs waiting per person
+(admins in PINOCCHIO_ADMINS exempt); contact messages readable by admins only.
 """
 
 from __future__ import annotations
@@ -59,6 +62,11 @@ PAGE = Path(__file__).resolve().parents[1] / "static" / "site.html"
 COOKIE = "pinocchio_session"
 SESSION_DAYS = 7
 PBKDF2_ROUNDS = 200_000
+MAX_WAITING_RUNS = 5          # per person (admins: no limit); one model serves everyone, one run at a time
+LOGIN_WINDOW_MINUTES = 15
+LOGIN_FAILS_PER_NAME = 10     # wrong passwords for one username, then that username waits
+LOGIN_FAILS_PER_ADDRESS = 30  # wrong passwords from one address (any usernames), then it waits
+SIGNUPS_PER_ADDRESS_HOUR = 10
 USERNAME = re.compile(r"^[a-z0-9_.+@-]{3,64}$")  # a plain name or an e-mail address
 
 
@@ -110,14 +118,26 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
+def _recent(conn: Any, key: str, minutes: int) -> int:
+    since = (_now() - timedelta(minutes=minutes)).isoformat()
+    return conn.execute("SELECT COUNT(*) AS n FROM portal_throttle WHERE key = ? AND at > ?", (key, since)).fetchone()["n"]
+
+
+def _note(conn: Any, key: str) -> None:
+    conn.execute("DELETE FROM portal_throttle WHERE at < ?", ((_now() - timedelta(days=1)).isoformat(),))
+    conn.execute("INSERT INTO portal_throttle VALUES (?, ?)", (key, _now().isoformat()))
+
+
 def _start_session(storage: StorageEngine, username: str, response: Response) -> None:
     token = secrets.token_urlsafe(32)
     with storage.connection() as conn:
+        conn.execute("DELETE FROM portal_sessions WHERE expires_at < ?", (_now().isoformat(),))  # tidy up old ones
         conn.execute(
             "INSERT INTO portal_sessions VALUES (?,?,?,?)",
             (_token_hash(token), username, _now().isoformat(), (_now() + timedelta(days=SESSION_DAYS)).isoformat()),
         )
-    response.set_cookie(COOKIE, token, httponly=True, samesite="lax", max_age=SESSION_DAYS * 86400, path="/")
+    response.set_cookie(COOKIE, token, httponly=True, samesite="lax", max_age=SESSION_DAYS * 86400, path="/",
+                        secure=access.cookie_secure())
 
 
 def github_for(user: dict[str, Any], storage: StorageEngine):  # noqa: ANN201 - a context manager
@@ -152,34 +172,57 @@ class Credentials(BaseModel):
 
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
-def register(creds: Credentials, response: Response, storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
+def register(creds: Credentials, request: Request, response: Response,
+             storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
+    from pinocchio.web.routes.github_login import configured  # imported here: github_login imports this module
+
     _ensure_tables(storage)
+    if configured():  # v4.1 stage D: with GitHub sign-in set up, new accounts are made with GitHub only
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "New accounts are created with GitHub on this server: use Continue with GitHub.")
     username = creds.username.strip().lower()
     if not USERNAME.match(username):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Use 3-64 characters: letters, digits, an e-mail address, or . _ - + @ (no spaces).")
     salt = secrets.token_hex(16)
+    address = "signup:" + access.client_ip(request)
     with storage.connection() as conn:
+        if _recent(conn, address, 60) >= SIGNUPS_PER_ADDRESS_HOUR:
+            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many new accounts from here. Try again in an hour.")
         if conn.execute("SELECT 1 FROM portal_users WHERE username = ?", (username,)).fetchone():
             raise HTTPException(status.HTTP_409_CONFLICT, "That username is taken.")
         conn.execute(
             "INSERT INTO portal_users VALUES (?,?,?,?,?)",
             (username, creds.name.strip(), _hash_password(creds.password, salt), salt, _now().isoformat()),
         )
+        _note(conn, address)
     _start_session(storage, username, response)
-    return {"username": username, "name": creds.name.strip() or username}
+    return {"username": username, "name": creds.name.strip() or username, "is_admin": access.is_admin(username)}
 
 
 @router.post("/login")
-def login(creds: Credentials, response: Response, storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
+def login(creds: Credentials, request: Request, response: Response,
+          storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
     _ensure_tables(storage)
     username = creds.username.strip().lower()
+    name_key, address_key = "login:" + username, "login-from:" + access.client_ip(request)
     with storage.connection() as conn:
+        # Checked before the password, so a locked username stays locked even for the right password.
+        if (_recent(conn, name_key, LOGIN_WINDOW_MINUTES) >= LOGIN_FAILS_PER_NAME
+                or _recent(conn, address_key, LOGIN_WINDOW_MINUTES) >= LOGIN_FAILS_PER_ADDRESS):
+            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
+                                f"Too many wrong passwords. Try again in {LOGIN_WINDOW_MINUTES} minutes.")
         row = conn.execute("SELECT * FROM portal_users WHERE username = ?", (username,)).fetchone()
-    # Same message for "no such user" and "wrong password", so usernames cannot be probed.
-    if not row or not hmac.compare_digest(row["pw_hash"], _hash_password(creds.password, row["salt"])):
+    # Same message, and the same hashing time, for "no such user" and "wrong password",
+    # so usernames cannot be probed. Accounts made through GitHub have no password at all.
+    attempt = _hash_password(creds.password, row["salt"] if row and row["salt"] else "00" * 16)
+    if not row or not row["pw_hash"] or not hmac.compare_digest(row["pw_hash"], attempt):
+        with storage.connection() as conn:
+            _note(conn, name_key)
+            _note(conn, address_key)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong username or password.")
+    with storage.connection() as conn:
+        conn.execute("DELETE FROM portal_throttle WHERE key = ?", (name_key,))
     _start_session(storage, username, response)
-    return {"username": username, "name": row["name"] or username}
+    return {"username": username, "name": row["name"] or username, "is_admin": access.is_admin(username)}
 
 
 @router.post("/logout")
@@ -198,7 +241,7 @@ def logout(
 
 @router.get("/me")
 def me(user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
-    return user
+    return {**user, "is_admin": access.is_admin(user["username"])}
 
 
 @router.get("/status")
@@ -224,6 +267,15 @@ def verify(
     if req.project_id:  # check before fetching anything: viewers and outsiders cannot start runs
         with storage.connection() as conn:
             access.require_role(conn, req.project_id, user["username"], access.CAN_RUN)
+    if not access.is_admin(user["username"]):  # one model serves everyone: nobody may fill the line
+        with storage.connection() as conn:
+            waiting = conn.execute(
+                "SELECT COUNT(*) AS n FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "
+                "WHERE r.username = ? AND a.status IN ('PENDING', 'RUNNING')", (user["username"],)).fetchone()["n"]
+        if waiting >= MAX_WAITING_RUNS:
+            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
+                                f"You already have {waiting} runs waiting or running (the limit is {MAX_WAITING_RUNS}). "
+                                "Start more when one finishes.")
     with github_for(user, storage):  # the person's own GitHub access when they linked it
         result = gateway_route.fetch_from_github(
             gateway_route.GatewayFetchRequest(url=req.url.strip(), token_budget=req.token_budget),
@@ -666,7 +718,7 @@ def contact(req: ContactRequest, request: Request, storage: StorageEngine = Depe
     email = req.email.strip()
     if not EMAIL.match(email):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter a valid email address.")
-    client = request.client.host if request.client else ""
+    client = access.client_ip(request)
     since = (_now() - timedelta(hours=1)).isoformat()
     with storage.connection() as conn:
         recent = conn.execute("SELECT COUNT(*) AS n FROM portal_messages WHERE client = ? AND created_at > ?",
@@ -679,9 +731,15 @@ def contact(req: ContactRequest, request: Request, storage: StorageEngine = Depe
     return {"id": cur.lastrowid, "ok": True}
 
 
+def _require_admin(user: dict[str, Any]) -> None:
+    if not access.is_admin(user["username"]):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this server's admins can read contact messages.")
+
+
 @router.get("/messages")
 def list_messages(user: dict[str, Any] = Depends(current_user), storage: StorageEngine = Depends(get_storage)) -> list[dict[str, Any]]:
-    # Accounts are local to one installation (the team's), so every signed-in member sees the inbox.
+    # v4.1 stage D: anyone may sign up, so the inbox (names and e-mail addresses) is for admins only.
+    _require_admin(user)
     with storage.connection() as conn:
         rows = conn.execute("SELECT id, name, email, subject, message, created_at, read FROM portal_messages "
                             "ORDER BY id DESC LIMIT 200").fetchall()
@@ -691,6 +749,7 @@ def list_messages(user: dict[str, Any] = Depends(current_user), storage: Storage
 @router.post("/messages/{message_id}/read")
 def mark_read(message_id: int, user: dict[str, Any] = Depends(current_user),
               storage: StorageEngine = Depends(get_storage)) -> dict[str, bool]:
+    _require_admin(user)
     with storage.connection() as conn:
         n = conn.execute("UPDATE portal_messages SET read = 1 WHERE id = ?", (message_id,)).rowcount
     if not n:
