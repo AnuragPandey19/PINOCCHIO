@@ -58,6 +58,22 @@ After updating the code, close the "PINOCCHIO backend" window and start it again
 
 On Linux or macOS: `./scripts/setup_unix.sh`, then `.venv/bin/python -m uvicorn pinocchio.web.app:app --port 8000`.
 
+**Notifications:** PINOCCHIO can tell you when a run finishes while its tab is in the background. That needs three permissions: the site (the browser asks), the browser, and Windows (Settings → System → Notifications → your browser on, Do not disturb off). Settings → Preferences has a "Send a test notification" button that says which one is missing.
+
+## From a terminal
+
+Setup also installs a `pinocchio` command (run it as `.venv\Scripts\pinocchio`, or activate the virtual environment first):
+
+```powershell
+pinocchio check                                        # is this machine ready?
+pinocchio login                                        # save a GitHub token (asked for, hidden)
+pinocchio verify apache/commons-lang/pull/1919         # verdict in about 1-2 minutes
+pinocchio verify <link> --budget 1000 --json           # machine-readable result
+pinocchio verify <link> --user anurag                  # also show the run in that account's History
+```
+
+Exit codes: 0 ACCEPT, 1 REJECT, 2 no verdict, 3 failed. The website and the command share the data folder and take turns with the model, so they never call it at the same time.
+
 ## Settings that change behaviour
 
 | Variable | Default | Options |
@@ -75,8 +91,9 @@ On Linux or macOS: `./scripts/setup_unix.sh`, then `.venv/bin/python -m uvicorn 
 - Evaluated mostly on Java repair patches (Defects4J); real pull requests written by people are a different problem and were checked only on a handful of examples.
 - The reviewers' prompt does not tell the model how to cite the patch, so the old evidence-grounding vote is meaningless when the jury reads the patch alone; the patch check is shown instead. Fixing the prompt needs a new measurement.
 - The budget step favours many small pieces of code over a few whole functions, and protected pieces can overlap (the same lines shown and counted twice).
-- One model call at a time; a run takes 1–2 minutes on a laptop GPU.
-- The `pinocchio` command installed by setup is v3's research command line, not a verify command.
+- One model call at a time, by design: several runs wait their turn (see the Queue page). A run takes 1–2 minutes on a laptop GPU.
+- A run in progress when the server is restarted stays "Running" in History.
+- v3's research command line is now `pinocchio-research` (needs `setup_windows.ps1 -Dev`).
 
 ## Running the tests
 

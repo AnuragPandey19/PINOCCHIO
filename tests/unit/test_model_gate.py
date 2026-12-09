@@ -59,3 +59,23 @@ def test_free_model_means_no_wait_message() -> None:
     with model_turn("alone", on_wait=told.append):
         pass
     assert told == [] and model_gate.queue_state() == []
+
+
+def test_another_program_holding_the_model_makes_runs_wait(tmp_path, monkeypatch) -> None:  # noqa: ANN001
+    """The website and the `pinocchio` command are two programs: they share .model.lock."""
+    monkeypatch.setenv("PINOCCHIO_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(model_gate, "POLL_S", 0.02)
+    other_program = model_gate._take_file_lock(lambda: None)
+    told, entered = [], []
+
+    def run() -> None:
+        with model_turn("cli-run", on_wait=told.append):
+            entered.append(True)
+
+    t = threading.Thread(target=run)
+    t.start()
+    time.sleep(0.3)
+    assert entered == [] and told == [0], "waits, and is told another program has the model"
+    model_gate._release_file_lock(other_program)
+    t.join(2)
+    assert entered == [True] and queue_state() == []

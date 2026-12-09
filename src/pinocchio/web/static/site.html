@@ -1070,7 +1070,7 @@ async function viewQueue(){
         <tr class="click" data-id="${esc(r.id)}"><td><div style="font-weight:600">${esc(cleanTitle(r.title))}</div><div class="faint mono" style="font-size:12px">${esc(String(r.url||"").replace("https://github.com/",""))}</div></td>
         <td>${r.state==="model"?`<span class="pill p-run"><span class="spin" style="width:10px;height:10px;border-width:2px"></span> Using the model</span>`
           :r.state==="waiting"?`<span class="pill p-warn">Waiting for the model · ${r.ahead} ahead</span>`
-          :`<span class="pill p-gray">${esc(word[r.state]||r.state)}</span>`}<div class="faint" style="font-size:12px;margin-top:4px">${esc(STAGE_SHORT[r.stage]||r.stage||"")}</div></td>
+          :`<span class="pill p-gray">${esc(word[r.state]||r.state)}</span>`}<div class="faint" style="font-size:12px;margin-top:4px">${esc(r.state==="model"||r.state==="waiting"?STAGE_SHORT["Evidence Jury Deliberation"]:(STAGE_SHORT[r.stage]||r.stage||""))}</div></td>
         <td class="muted" style="white-space:nowrap">${ago(r.created_at)}</td></tr>`).join("")}</tbody></table></div>`;
     document.querySelectorAll("#qList [data-id]").forEach(tr=>tr.onclick=()=>go("#/run/"+encodeURIComponent(tr.dataset.id)));
     clearTimeout(timer); timer=setTimeout(draw,q.runs.length?3000:10000);

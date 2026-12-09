@@ -535,7 +535,8 @@ class AssessmentExecutionService:
             # v4.1: one model call at a time across all runs (core/model_gate.py). Rules-only
             # runs make no model call and do not wait.
             def _waiting(ahead: int) -> None:
-                log_event("EvidenceJury", f"Waiting for the model: {ahead} run(s) ahead")
+                log_event("EvidenceJury", f"Waiting for the model: {ahead} run(s) ahead" if ahead
+                          else "Waiting for the model: another PINOCCHIO program (e.g. the command line) is using it")
 
             waited_s = 0.0
             with (model_turn(assessment_id, on_wait=_waiting) if jury_llm is not None else nullcontext(0.0)) as waited_s:

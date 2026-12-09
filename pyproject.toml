@@ -66,8 +66,10 @@ dev = [
 ]
 
 [project.scripts]
-# v3's command line (context preparation). It is research code; a product `verify` command is planned.
-pinocchio = "pinocchio_research.cli.main:app"
+# The product command: pinocchio verify / check / login / logout (src/pinocchio/cli.py).
+pinocchio = "pinocchio.cli:main"
+# v3's research command line (context preparation); needs the [research] extra.
+pinocchio-research = "pinocchio_research.cli.main:app"
 
 [tool.setuptools.packages.find]
 where = ["src", "research"]
