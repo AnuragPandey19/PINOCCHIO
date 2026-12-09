@@ -23,6 +23,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel, Field
 
 from pinocchio.core.storage import StorageEngine
+from pinocchio.web import access
 from pinocchio.web.routes.portal import _now, current_user, get_storage
 
 router = APIRouter(prefix="/portal", tags=["Feedback"])
@@ -36,10 +37,9 @@ class FeedbackRequest(BaseModel):
 
 
 def _own_run(conn: Any, assessment_id: str, username: str) -> None:
-    row = conn.execute("SELECT 1 FROM portal_runs WHERE assessment_id = ? AND username = ?",
-                       (assessment_id, username)).fetchone()
-    if not row:  # someone else's run looks exactly like a missing one
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such run.")
+    """Your own run, or a run of a project where you are owner or member (viewers only read)."""
+    if not access.run_access(conn, assessment_id, username)["can_label"]:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Viewers can read this project's runs but not label them.")
 
 
 def read_feedback(conn: Any, assessment_id: str, username: str) -> dict[str, Any] | None:
@@ -76,7 +76,7 @@ def _labelled_runs(storage: StorageEngine, username: str) -> list[dict[str, Any]
         return [dict(r) for r in conn.execute(
             "SELECT a.id, a.title, r.url, a.created_at, a.status, a.verdict, a.decision_rule, a.rule_score, "
             "f.label, f.note, f.updated_at FROM portal_feedback f "
-            "JOIN portal_runs r ON r.assessment_id = f.assessment_id AND r.username = f.username "
+            "JOIN portal_runs r ON r.assessment_id = f.assessment_id "  # your labels, also on teammates' project runs
             "JOIN assessments a ON a.id = f.assessment_id WHERE f.username = ? ORDER BY a.created_at",
             (username,))]
 

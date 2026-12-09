@@ -47,6 +47,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from pinocchio.version import APPLICATION_VERSION
+from pinocchio.web import access
 from pinocchio.web.routes import gateway as gateway_route
 from pinocchio.core.decision.rules import GROUNDING_ROLE, compare_rules, load_rules
 from pinocchio.core.storage import StorageEngine
@@ -67,6 +68,7 @@ def get_storage() -> StorageEngine:
 
 def _ensure_tables(storage: StorageEngine) -> None:
     with storage.connection() as conn:
+        conn.executescript(access.TABLES)  # projects, members, project repositories, project runs
         conn.executescript(
             """
             CREATE TABLE IF NOT EXISTS portal_users (
@@ -199,6 +201,7 @@ def portal_status(user: dict[str, Any] = Depends(current_user)) -> dict[str, Any
 
 class VerifyRequest(BaseModel):
     url: str = Field(..., min_length=10, max_length=300)
+    project_id: str | None = Field(default=None, max_length=40)
     token_budget: int = Field(default=1500, ge=250, le=2000)
     """Capped at 2,000: with an 8,192-token model context, patch + 2,000 tokens of
     context + instructions already reach ~6,300 prompt tokens (measured 6 Dec 2026)."""
@@ -211,6 +214,9 @@ def verify(
     user: dict[str, Any] = Depends(current_user),
     storage: StorageEngine = Depends(get_storage),
 ) -> dict[str, Any]:
+    if req.project_id:  # check before fetching anything: viewers and outsiders cannot start runs
+        with storage.connection() as conn:
+            access.require_role(conn, req.project_id, user["username"], access.CAN_RUN)
     result = gateway_route.fetch_from_github(
         gateway_route.GatewayFetchRequest(url=req.url.strip(), token_budget=req.token_budget),
         background_tasks,
@@ -224,6 +230,8 @@ def verify(
             "INSERT INTO portal_runs VALUES (?,?,?,?,?)",
             (asm_id, user["username"], req.url.strip(), json.dumps(context), _now().isoformat()),
         )
+        if req.project_id:
+            conn.execute("INSERT INTO portal_project_runs VALUES (?, ?)", (asm_id, req.project_id))
     return {"id": asm_id}
 
 
@@ -257,6 +265,7 @@ def _repo_of(url: str) -> str:
 @router.get("/assessments/search")  # registered before /assessments/{assessment_id}, which would match "search"
 def search_assessments(
     q: str = "", verdict: str = "", status_: str = Query("", alias="status"), label: str = "", repo: str = "",
+    project: str = "",
     limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
     user: dict[str, Any] = Depends(current_user), storage: StorageEngine = Depends(get_storage),
 ) -> dict[str, Any]:
@@ -265,8 +274,14 @@ def search_assessments(
     Example: ?q=writeField&verdict=ACCEPT&label=unlabelled -> accepted runs mentioning writeField
     that you have not labelled yet, newest first, 50 at a time.
     """
-    where = ["r.username = ?"]
-    args: list[Any] = [user["username"]]
+    if project:  # every member sees all of the project's runs
+        with storage.connection() as conn:
+            access.require_role(conn, project, user["username"])
+        scope, scope_args = "r.assessment_id IN (SELECT assessment_id FROM portal_project_runs WHERE project_id = ?)", [project]
+    else:  # your own runs, as before
+        scope, scope_args = "r.username = ?", [user["username"]]
+    where = [scope]
+    args: list[Any] = list(scope_args)
     if q.strip():
         like = "%" + _like_escape(q.strip().lower()) + "%"
         where.append("(LOWER(a.title) LIKE ? ESCAPE '\\' OR LOWER(r.url) LIKE ? ESCAPE '\\')")
@@ -290,15 +305,17 @@ def search_assessments(
         where.append("r.url LIKE ? ESCAPE '\\'")
         args.append("https://github.com/" + _like_escape(repo.strip().strip("/")) + "/%")
     base = ("FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "
-            "LEFT JOIN portal_feedback f ON f.assessment_id = r.assessment_id AND f.username = r.username "
+            "LEFT JOIN portal_feedback f ON f.assessment_id = r.assessment_id AND f.username = ? "  # YOUR label
             "WHERE " + " AND ".join(where))
+    args = [user["username"]] + args
     with storage.connection() as conn:
         total = conn.execute("SELECT COUNT(*) AS n " + base, args).fetchone()["n"]
         rows = [dict(x) for x in conn.execute(
             "SELECT a.id, a.title, a.status, a.verdict, a.confidence, a.created_at, a.duration_ms, r.url, f.label, "
+            "r.username AS started_by, "
             "a.decision_rule, a.rule_score "
             + base + " ORDER BY a.created_at DESC LIMIT ? OFFSET ?", args + [limit, offset])]
-        urls = [x["url"] for x in conn.execute("SELECT url FROM portal_runs WHERE username = ?", (user["username"],))]
+        urls = [x["url"] for x in conn.execute("SELECT r.url FROM portal_runs r WHERE " + scope, scope_args)]
     return {"total": total, "rows": rows, "offset": offset, "limit": limit,
             "repos": sorted({_repo_of(u) for u in urls})}
 
@@ -333,11 +350,10 @@ def assessment_detail(
     storage: StorageEngine = Depends(get_storage),
 ) -> dict[str, Any]:
     with storage.connection() as conn:
-        run = conn.execute(
-            "SELECT * FROM portal_runs WHERE assessment_id = ? AND username = ?", (assessment_id, user["username"])
-        ).fetchone()
-        if not run:  # someone else's run looks exactly like a missing one
-            raise HTTPException(status.HTTP_404_NOT_FOUND, "No such run.")
+        acc = access.run_access(conn, assessment_id, user["username"])  # 404 unless yours or your project's
+        run = acc["run"]
+        project = conn.execute("SELECT id, name FROM portal_projects WHERE id = ?",
+                               (acc["project_id"],)).fetchone() if acc["project_id"] else None
         a = dict(conn.execute("SELECT * FROM assessments WHERE id = ?", (assessment_id,)).fetchone())
         trace = conn.execute("SELECT * FROM execution_traces WHERE assessment_id = ?", (assessment_id,)).fetchone()
         jury = [dict(r) for r in conn.execute(
@@ -409,6 +425,9 @@ def assessment_detail(
         "budget_note": budget_note,
         "patch_check": patch_check,
         "feedback": dict(fb) if fb else None,
+        "can_label": acc["can_label"],
+        "started_by": run["username"],
+        "project": {"id": project["id"], "name": project["name"], "role": acc["role"]} if project else None,
         "rules_compared": _rules_compared(jury) if a["status"] == "COMPLETED" else [],
         "app_version": APPLICATION_VERSION,  # the version showing the run (runs do not store their own)
         "llm": llm,
@@ -507,21 +526,30 @@ def repo_pulls(repo_id: str, state: str = "open", user: dict[str, Any] = Depends
     if state not in ("open", "closed", "all"):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "state must be open, closed or all")
     repo = _own_repo(storage, repo_id, user["username"])
-
-    def fetch() -> list[dict[str, Any]]:
-        gateway_route._load_env_file()
-        client = gateway_route.make_client()
-        try:
-            return client.get_json(f"/repos/{repo['full_name']}/pulls",
-                                   {"state": state, "sort": "updated", "direction": "desc", "per_page": 30})
-        finally:
-            client.close()
-
-    pulls = _github_call(fetch)
+    pulls = fetch_pulls(repo["full_name"], state)
     with storage.connection() as conn:  # which of these this user has already verified
         runs = {r["url"]: dict(r) for r in conn.execute(
             "SELECT r.url, a.id, a.status, a.verdict FROM portal_runs r JOIN assessments a ON a.id = r.assessment_id "
             "WHERE r.username = ? ORDER BY a.created_at", (user["username"],))}
+    return {"repo": json.loads(repo["info_json"]), "state": state, "pulls": shape_pulls(pulls, runs)}
+
+
+def fetch_pulls(full_name: str, state: str) -> list[dict[str, Any]]:
+    """The 30 most recently updated pull requests of a repository, read live from GitHub."""
+    def fetch() -> list[dict[str, Any]]:
+        gateway_route._load_env_file()
+        client = gateway_route.make_client()
+        try:
+            return client.get_json(f"/repos/{full_name}/pulls",
+                                   {"state": state, "sort": "updated", "direction": "desc", "per_page": 30})
+        finally:
+            client.close()
+
+    return _github_call(fetch)
+
+
+def shape_pulls(pulls: list[dict[str, Any]], runs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """GitHub's pull-request records, trimmed, with the latest run of each (runs: url -> run)."""
     out = []
     for p in pulls:
         url = p.get("html_url", "")
@@ -534,7 +562,7 @@ def repo_pulls(repo_id: str, state: str = "open", user: dict[str, Any] = Depends
             "head": (p.get("head") or {}).get("ref", ""),
             "last_run": {"id": last["id"], "status": last["status"], "verdict": last["verdict"]} if last else None,
         })
-    return {"repo": json.loads(repo["info_json"]), "state": state, "pulls": out}
+    return out
 
 
 @router.delete("/repos/{repo_id}")
