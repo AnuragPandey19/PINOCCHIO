@@ -569,7 +569,7 @@ document.addEventListener("click",(e)=>{
 
 /* ============================================================ router */
 const PUBLIC = {"":viewHome,"about":viewAbout,"contact":viewContact,"signin":()=>viewAuth("in"),"signup":()=>viewAuth("up")};
-const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"history":viewHistory,"run":viewRun,"report":viewReport,"messages":viewMessages,"settings":viewSettings};
+const APP = {"dashboard":viewDashboard,"verify":viewVerify,"repos":viewRepos,"repo":viewRepo,"history":viewHistory,"run":viewRun,"report":viewReport,"queue":viewQueue,"messages":viewMessages,"settings":viewSettings};
 function parts(){return (location.hash||"#/").slice(1).split("#")[0].replace(/^\/?/,"").split("/");}
 function isAppRoute(){return parts()[0] in APP;}
 window.addEventListener("hashchange",route);
@@ -846,7 +846,7 @@ function viewNotFound(){
 }
 
 /* ============================================================ app shell */
-const NAV = [["dashboard","Dashboard",IC.home],["verify","Verify",IC.link],["repos","Repositories",IC.repo],["history","History",IC.clock]];
+const NAV = [["dashboard","Dashboard",IC.home],["verify","Verify",IC.link],["queue","Queue",IC.layers],["repos","Repositories",IC.repo],["history","History",IC.clock]];
 function shell(page){
   const active={repo:"repos",run:"history",report:"history"}[page]||page;
   if(!$("appMain")){
@@ -884,7 +884,7 @@ function shell(page){
   $("avatar").textContent=initials(me.name||me.username);
   $("whoName").textContent=me.name||me.username; $("whoUser").textContent="@"+me.username;
   document.querySelectorAll(".side [data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===active));
-  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",report:"Report",messages:"Messages",settings:"Settings"};
+  const titles={dashboard:"Dashboard",verify:"Verify a pull request",repos:"Repositories",repo:"Repositories",history:"History",run:"Verification",report:"Report",queue:"Queue",messages:"Messages",settings:"Settings"};
   $("topTitle").textContent=titles[page]||""; document.title=(titles[page]||"PINOCCHIO")+" · PINOCCHIO";
   $("menuPop").classList.add("hidden");
 }
@@ -1038,6 +1038,55 @@ async function viewVerify(){
 }
 
 /* ============================================================ history */
+/* ============================================================ queue */
+const MAX_BATCH = 20;
+async function startMany(urls, budget){ // one request after another; the server makes the model calls take turns
+  askNotify(); const out=[];
+  for(const url of urls){
+    try{const r=await api("/verify",{method:"POST",body:JSON.stringify({url,token_budget:budget})}); watchRun(r.id); out.push({url,id:r.id});}
+    catch(e){out.push({url,error:e.message});}
+  }
+  return out;
+}
+async function viewQueue(){
+  main().innerHTML=`
+  <div class="page-title"><div><div class="eyebrow">Your workspace</div><h1>Queue</h1><p>Runs in progress. Only one run talks to the model at a time; the others wait their turn.</p></div></div>
+  <div class="cols"><div class="stack">
+    <div class="card"><div class="card-h"><h3>In progress</h3><div class="spacer"></div><span class="faint" id="qInfo" style="font-size:12.5px"></span></div><div id="qList"><div class="card-b"><div class="skel" style="width:60%"></div></div></div></div>
+  </div><div class="stack">
+    <div class="card"><div class="card-h"><h3>Verify several pull requests</h3></div><div class="card-b">
+      <textarea class="input" id="qUrls" placeholder="One link per line, for example&#10;apache/commons-lang/pull/1919&#10;https://github.com/pallets/click/pull/3901" style="min-height:150px"></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;align-items:center"><select class="select" id="qBudget" style="width:auto">${budgetOptions(defaultBudget())}</select><div class="spacer"></div><button class="btn btn-primary" id="qGo">Start all</button></div>
+      <div class="faint" style="font-size:12.5px;margin-top:10px">Up to ${MAX_BATCH} at once. Each takes about 1–2 minutes of model time, one after another. A repository page can also send all its listed pull requests here.</div>
+      <div id="qResult" style="margin-top:10px;font-size:13px"></div></div></div>
+  </div></div>`;
+  const draw=async()=>{
+    if(parts()[0]!=="queue")return;
+    let q; try{q=await api("/queue");}catch(e){return;}
+    const word={model:"Using the model",waiting:"",preparing:"Preparing",queued:"Starting"};
+    $("qInfo").textContent=q.others_in_line?`${q.others_in_line} run(s) from other people also in line`:"";
+    $("qList").innerHTML=!q.runs.length?emptyBox(IC.layers,"Nothing in progress","Start a verification, or several at once on the right."):
+      `<div style="overflow-x:auto"><table class="t"><thead><tr><th>Pull request</th><th>Where it is</th><th>Started</th></tr></thead><tbody>${q.runs.map(r=>`
+        <tr class="click" data-id="${esc(r.id)}"><td><div style="font-weight:600">${esc(cleanTitle(r.title))}</div><div class="faint mono" style="font-size:12px">${esc(String(r.url||"").replace("https://github.com/",""))}</div></td>
+        <td>${r.state==="model"?`<span class="pill p-run"><span class="spin" style="width:10px;height:10px;border-width:2px"></span> Using the model</span>`
+          :r.state==="waiting"?`<span class="pill p-warn">Waiting for the model · ${r.ahead} ahead</span>`
+          :`<span class="pill p-gray">${esc(word[r.state]||r.state)}</span>`}<div class="faint" style="font-size:12px;margin-top:4px">${esc(STAGE_SHORT[r.stage]||r.stage||"")}</div></td>
+        <td class="muted" style="white-space:nowrap">${ago(r.created_at)}</td></tr>`).join("")}</tbody></table></div>`;
+    document.querySelectorAll("#qList [data-id]").forEach(tr=>tr.onclick=()=>go("#/run/"+encodeURIComponent(tr.dataset.id)));
+    clearTimeout(timer); timer=setTimeout(draw,q.runs.length?3000:10000);
+  };
+  $("qGo").onclick=async()=>{
+    const urls=[...new Set($("qUrls").value.split(/\s+/).map(x=>x.trim()).filter(Boolean))];
+    if(!urls.length){toast("Paste at least one pull-request link.","err");return;}
+    if(urls.length>MAX_BATCH){toast(`At most ${MAX_BATCH} at once; you pasted ${urls.length}.`,"err");return;}
+    const b=$("qGo"); b.disabled=true; b.innerHTML='<span class="spin"></span> Starting…';
+    const res=await startMany(urls,+$("qBudget").value);
+    $("qResult").innerHTML=res.map(x=>`<div>${x.id?"✓":"✗"} <span class="mono">${esc(x.url)}</span>${x.error?` <span style="color:var(--bad)">${esc(x.error)}</span>`:""}</div>`).join("");
+    const ok=res.filter(x=>x.id).length; toast(`${ok} of ${urls.length} started.`,ok===urls.length?"ok":"err");
+    if(ok===urls.length)$("qUrls").value=""; b.disabled=false; b.textContent="Start all"; draw();
+  };
+  draw();
+}
 async function viewHistory(){
   const f={q:"",verdict:"",status:"",label:"",repo:""}; let rows=[], total=0, repos=[], seq=0, deb=null;
   main().innerHTML=`
@@ -1120,11 +1169,19 @@ async function viewRepo(id, state){
     <div class="seg"><a href="${base}open" class="${state==="open"?"on":""}">Open</a><a href="${base}closed" class="${state==="closed"?"on":""}">Closed</a><a href="${base}all" class="${state==="all"?"on":""}">All</a></div>
     <div class="spacer"></div>
     <input class="input" id="pq" placeholder="Filter by title, author or #" style="width:220px;padding:7px 11px">
-    <select class="select" id="rBudget" title="Token budget for repository context" style="padding:7px 9px">${budgetOptions(defaultBudget())}</select></div>
+    <select class="select" id="rBudget" title="Token budget for repository context" style="padding:7px 9px">${budgetOptions(defaultBudget())}</select>
+    ${d.pulls.length?`<button class="btn btn-ghost btn-sm" id="verifyAll">Verify all shown</button>`:""}</div>
     ${d.pulls.length?`<div style="overflow-x:auto"><table class="t"><thead><tr><th>#</th><th>Pull request</th><th>State</th><th>Last verdict</th><th></th></tr></thead><tbody id="prBody">${rows}</tbody></table></div>`
       :emptyBox(IC.git,`No ${state==="all"?"":state+" "}pull requests`,`Try the ${state==="open"?'<a href="'+base+'closed">Closed</a>':'<a href="'+base+'all">All</a>'} tab.`)}
     <div class="note">The 30 most recently updated pull requests, read live from GitHub. Tip: merged PRs with 1–3 changed files and a test change make the clearest demos.</div></div>`;
   const pq=$("pq"); if(pq)pq.oninput=()=>{const q=pq.value.toLowerCase();document.querySelectorAll("#prBody tr").forEach(tr=>tr.classList.toggle("hidden",!!q&&!tr.dataset.t.includes(q)));};
+  const va=$("verifyAll"); if(va)va.onclick=async()=>{
+    const urls=[...document.querySelectorAll("#prBody tr:not(.hidden) [data-verify]")].map(b=>b.dataset.verify).slice(0,MAX_BATCH);
+    if(!urls.length)return;
+    if(!confirm(`Start ${urls.length} verification${urls.length===1?"":"s"}? They take turns with the model, about 1–2 minutes each.`))return;
+    va.disabled=true; va.innerHTML='<span class="spin"></span> Starting…';
+    const res=await startMany(urls,+$("rBudget").value); const ok=res.filter(x=>x.id).length;
+    toast(`${ok} of ${urls.length} started.`,ok===urls.length?"ok":"err"); go("#/queue");};
   $("disc").onclick=async()=>{if(!confirm("Disconnect "+r.full_name+"? Past runs stay in your history."))return;
     try{await api("/repos/"+encodeURIComponent(id),{method:"DELETE"});toast("Disconnected "+r.full_name);go("#/repos");}catch(e){toast(e.message,"err");}};
   document.querySelectorAll("[data-verify]").forEach(b=>b.onclick=async()=>{const label=b.textContent;b.disabled=true;b.innerHTML='<span class="spin"></span> Fetching…';
@@ -1478,7 +1535,8 @@ function viewSettings(){
         <div class="field" style="margin:18px 0 0"><label>When a run finishes</label><div class="radio-cards" style="grid-template-columns:repeat(2,1fr);max-width:300px">
           <input type="radio" name="ntf" id="nOn" value="on" ${notifyOn()?"checked":""}><label for="nOn">Notify me</label>
           <input type="radio" name="ntf" id="nOff" value="off" ${notifyOn()?"":"checked"}><label for="nOff">Don't</label></div>
-          <div class="faint" id="ntfState" style="font-size:12.5px;margin-top:8px">${notifyOn()?esc(notifyState()):"Off: you still see a message inside PINOCCHIO."}</div></div></div></div>
+          <div class="faint" id="ntfState" style="font-size:12.5px;margin-top:8px">${notifyOn()?esc(notifyState()):"Off: you still see a message inside PINOCCHIO."}</div>
+          <button type="button" class="btn btn-ghost btn-sm" id="ntfTest" style="margin-top:10px">Send a test notification</button></div></div></div>
       <div class="card set-sec" id="sSys"><div class="card-h"><h3>System</h3><div class="spacer"></div><button class="btn btn-quiet btn-sm" id="sRe">${IC.redo} Check again</button></div>
         <ul class="status-list" id="statusList" data-full="1">${lastSetup?setupItems(lastSetup,true):`<li><div class="skel" style="width:70%"></div></li>`}</ul>
         <div class="note">The model and GitHub token are set by whoever runs this server, in <span class="mono">PINOCCHIO/.env</span>. They are never shown in the browser.</div></div>
@@ -1498,6 +1556,17 @@ function viewSettings(){
   document.querySelectorAll('input[name="thm"]').forEach(r=>r.onchange=()=>setTheme(r.value));
   document.querySelectorAll('input[name="ntf"]').forEach(r=>r.onchange=()=>{setPref("notify",r.value); if(r.value==="on")askNotify();
     $("ntfState").textContent=r.value==="on"?notifyState():"Off: you still see a message inside PINOCCHIO.";});
+  $("ntfTest").onclick=async()=>{
+    const say=(t)=>{$("ntfState").textContent=t;};
+    if(!("Notification" in window)){say("This browser cannot show notifications.");return;}
+    let p=Notification.permission;
+    if(p==="default"){try{p=await Notification.requestPermission();}catch(e){}}
+    if(p==="denied"){say("Blocked by the browser for this site. Click the icon left of the address, set Notifications to Allow, then reload.");return;}
+    if(p!=="granted"){say("Permission was not given (the browser's question was closed). Click the button again and choose Allow.");return;}
+    try{new Notification("PINOCCHIO test notification",{body:"If you can read this, notifications work.",tag:"pinocchio-test"});
+      say("Sent. If no pop-up appeared, Windows is holding it back: check Windows Settings → System → Notifications (Google Chrome on, Do not disturb off). It may also be waiting in the notification centre (Windows key + N).");}
+    catch(e){say("The browser refused to show it: "+e.message);}
+  };
   $("sRe").onclick=async()=>{const btn=$("sRe");btn.disabled=true;loadHealth();await loadSetup();btn.disabled=false;toast("Checked again.");};
   loadHealth(); loadSetup();
 }

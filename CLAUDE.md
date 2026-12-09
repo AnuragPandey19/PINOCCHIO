@@ -35,7 +35,7 @@
 - `docs/MOVE_MAP.md` says where every v3 file went.
 
 ## Baselines (8 Dec 2026)
-- Tests after v4.1 link fix: 1070 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
+- Tests after v4.1 feature 16: 1076 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
   - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers".
     Tokens: v3 42,248 -> 1,469 (characters/4 estimate); since 2.4a 33,363 -> 1,490 (real cl100k count), 3 protected
@@ -108,3 +108,5 @@
 - Protected evidence can overlap: on commons-lang #1919 the test window 756-777 and the test function 767-785 share lines
   767-777, so ~11 lines are shown twice and counted twice in the budget (765 tokens for ~550 of distinct code). Fix in
   retrieve/evidence.py by merging or trimming overlapping protected pieces; changes token numbers, so re-check the baselines.
+- Runs interrupted by a server restart stay RUNNING forever (the model line is in memory). Fix: at startup mark
+  RUNNING/PENDING runs as FAILED 'interrupted by a server restart'.

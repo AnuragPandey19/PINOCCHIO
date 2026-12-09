@@ -7,6 +7,7 @@ evidence items, jury opinions, and token metrics to StorageEngine.
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 import asyncio
 import hashlib
 import json
@@ -18,6 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from pinocchio.core.model_gate import model_turn
 from pinocchio.jury.patch_check import check_claims
 from pinocchio.web.broker import global_event_broker
 from pinocchio.core.calibration_models import CalibratedPrediction, CalibrationMethod
@@ -530,14 +532,23 @@ class AssessmentExecutionService:
             # v3: real CI status (from the GitHub gateway) or UNKNOWN - never an assumed PASS.
             ci_status = str(assessment.get("ci_status") or "UNKNOWN")
 
-            # Deliberate across opinions using EvidenceJuryEngine.evaluate_patch
-            jury_report = jury_engine.evaluate_patch(
-                patch_diff=patch_diff,
-                context_bundle=None,
-                evidence_pool=evidence_pool,
-                ci_status=ci_status,
-                issue_text=assessment.get("issue_text", ""),
-            )
+            # v4.1: one model call at a time across all runs (core/model_gate.py). Rules-only
+            # runs make no model call and do not wait.
+            def _waiting(ahead: int) -> None:
+                log_event("EvidenceJury", f"Waiting for the model: {ahead} run(s) ahead")
+
+            waited_s = 0.0
+            with (model_turn(assessment_id, on_wait=_waiting) if jury_llm is not None else nullcontext(0.0)) as waited_s:
+                if waited_s:
+                    log_event("EvidenceJury", f"Model free after waiting {waited_s} s")
+                # Deliberate across opinions using EvidenceJuryEngine.evaluate_patch
+                jury_report = jury_engine.evaluate_patch(
+                    patch_diff=patch_diff,
+                    context_bundle=None,
+                    evidence_pool=evidence_pool,
+                    ci_status=ci_status,
+                    issue_text=assessment.get("issue_text", ""),
+                )
 
             stored_opinions = []
             for opinion in jury_report.opinions:
@@ -585,6 +596,7 @@ class AssessmentExecutionService:
                     "rule_based_opinions": sum(1 for o in jury_report.opinions if getattr(o, "is_fallback", False)),
                     "jury_context": jury_context,
                     "evidence_sent_to_jury": len(evidence_pool),
+                    "waited_for_model_s": waited_s,  # part of this stage's time, not the model's
                     # v4: with the patch alone the grounding audit has nothing to check against;
                     # this rule-based check (never counted in a verdict) is shown instead.
                     "patch_check": None if evidence_pool else check_claims(
