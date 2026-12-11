@@ -56,6 +56,8 @@ You need **Python 3.11 or 3.12**, **[LM Studio](https://lmstudio.ai/)** with a m
 
 After updating the code, close the "PINOCCHIO backend" window and start it again: a running server keeps the code it started with.
 
+**Your account.** Settings shows your **sign-in activity** (sign-ins, failed passwords, sign-outs, password changes, with address and browser; only you see it, kept 90 days) and lets you **delete your account**. Deleting removes your account, linked GitHub account, repositories, labels, projects you own alone and your runs outside projects; runs you started in other people's projects stay with the project, shown as a deleted user. If you own a project with other people in it, hand it over first (project page, People tab, Make owner). Downloaded code in the server's cache folders (`data\repos`, `data\gateway`) is not removed.
+
 **Run it in the background (tray icon).** Instead of the .bat file you can start `.venv\Scripts\pinocchio-tray.exe` (or `.venv\Scripts\pythonw.exe -m pinocchio.tray`). It starts the same server with no window and puts a purple **P** next to the clock. Its menu opens the site, shows whether the server and the model are answering, restarts the server, opens the server log (`data\logs\server.log`) and quits. Tick **Start with Windows** in the menu and it starts at every sign-in. LM Studio starts itself if you turn that on in LM Studio's own settings. After a code update, choose **Restart server** in the menu.
 
 On Linux or macOS: `./scripts/setup_unix.sh`, then `.venv/bin/python -m uvicorn pinocchio.web.app:app --port 8000`.

@@ -7,6 +7,7 @@
     DELETE /api/portal/projects/{id}                       owner: delete (runs stay with whoever started them)
     POST   /api/portal/projects/{id}/members               owner: add an existing account as member or viewer
     PATCH  /api/portal/projects/{id}/members/{username}    owner: change a role
+    POST   /api/portal/projects/{id}/owner                 owner: hand the project to another member (you become a member)
     DELETE /api/portal/projects/{id}/members/{username}    owner removes someone, or you leave
     POST   /api/portal/projects/{id}/repos                 owner or member: connect a repository
     DELETE /api/portal/projects/{id}/repos/{repo_id}       owner: disconnect it
@@ -183,6 +184,30 @@ def change_role(project_id: str, username: str, req: RoleRequest, user: dict[str
         conn.execute("UPDATE portal_project_members SET role = ? WHERE project_id = ? AND username = ?",
                      (req.role, project_id, username))
     return {"username": username, "role": req.role}
+
+
+class OwnerRequest(BaseModel):
+    username: str = Field(..., min_length=1, max_length=64)
+
+
+@router.post("/{project_id}/owner")
+def hand_over(project_id: str, req: OwnerRequest, user: dict[str, Any] = Depends(current_user),
+              storage: StorageEngine = Depends(get_storage)) -> dict[str, Any]:
+    """The owner makes another person in the project the owner and stays on as a member.
+    Needed before the owner can delete their account (v4.1 stage D)."""
+    new_owner = req.username.strip().lower()
+    with storage.connection() as conn:
+        access.require_role(conn, project_id, user["username"], ("owner",))
+        if new_owner == user["username"]:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, "You are already the owner.")
+        if access.project_role(conn, project_id, new_owner) is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, f"{new_owner} is not in this project.")
+        conn.execute("UPDATE portal_project_members SET role = 'member' WHERE project_id = ? AND username = ?",
+                     (project_id, user["username"]))
+        conn.execute("UPDATE portal_project_members SET role = 'owner' WHERE project_id = ? AND username = ?",
+                     (project_id, new_owner))
+        conn.execute("UPDATE portal_projects SET owner = ? WHERE id = ?", (new_owner, project_id))
+    return {"owner": new_owner}
 
 
 @router.delete("/{project_id}/members/{username}")

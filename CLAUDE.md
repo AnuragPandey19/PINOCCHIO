@@ -35,7 +35,7 @@
 - `docs/MOVE_MAP.md` says where every v3 file went.
 
 ## Baselines (8 Dec 2026)
-- Tests after v4.1 stranded-runs fix: 1134 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
+- Tests after v4.1 stage D #21: 1140 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
   - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers".
     Tokens: v3 42,248 -> 1,469 (characters/4 estimate); since 2.4a 33,363 -> 1,490 (real cl100k count), 3 protected
@@ -63,6 +63,9 @@
   data/logs/server.log, optional Start with Windows (HKCU Run). start_pinocchio.bat stays. Laptop hosting:
   pinocchio.surfvigil.com via Cloudflare Tunnel 'laptop' (Windows service) to http://127.0.0.1:8000;
   PINOCCHIO_PUBLIC_URL and PINOCCHIO_TRUST_PROXY=1 set in .env.
+- Delete account (12 Dec 2026): blocked while owning a project with other members (hand over via Make owner) or while
+  a run is going; deletes everything of the person except runs in other people's projects, which stay as '(deleted)'.
+  Sign-in activity: sign-ins/failures/sign-outs/password changes, own view only, 90 days.
 
 ## Status
 - Phase 0 (audit) is done. Phase 1 (restructure, zero behaviour change) is done and verified.
@@ -89,7 +92,7 @@
   Open question for Phase 3: retrieval 'full' costs ~24 s per run but now only ranks code for display; maybe default bm25.
 - v4.0.0 released 10 Dec 2026 (main = tag v4.0.0 = ca6865e). v4.1 work on branch v4.1, one feature at a time; plan stages
   A-G: A local (9 labels, 8 search, 19 group-by-file, 10 compare rules, 12 notify, 16 queue, 18 CLI) DONE, B projects
-  (3, 4) DONE, C GitHub sign-in (1, 22) DONE, D deploy: D1 security hardening DONE, then 15, 14, 21, 17, E inside GitHub (2, 5, 6, 7), F polish (11, 13, 20),
+  (3, 4) DONE, C GitHub sign-in (1, 22) DONE, D deploy: D1 security hardening DONE, 21 activity + delete account DONE, then 14, 17, 15 (Docker last: hosting is on the laptop), E inside GitHub (2, 5, 6, 7), F polish (11, 13, 20),
   G design pass (after all features): agree a design direction first, then restyle every page consistently (home,
   dashboard, verify, run, report, history, queue, projects, settings). No piecemeal restyling before then.
 - Data note: Multi_Benchmarks.zip has 1,238 duplicate patch texts (of 7,791) and unreliable bug numbers for overfitting
@@ -112,6 +115,8 @@
   test_product_rules_match_research.py) keeps product Rule A/B identical to the research rules behind the v3 numbers.
 - A protected chunk bigger than the budget still fails the run with no suggestion (now rarer; Phase 3 'suggested budget').
 - Every verify stores a new repository copy.
+- Account deletion does not remove downloaded code in data/repos and data/gateway (shared cache); needs a
+  cache-cleanup design.
 - ruff and mypy have never been run, so CI runs tests only.
 - Retrieval contacts Hugging Face on every run even when the models are cached (offline may be slow or fail).
 - Escalation (Tier 1->2->3): the product never claimed it (only v3 slides/paper); the code is research-only.

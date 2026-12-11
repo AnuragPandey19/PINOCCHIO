@@ -22,6 +22,7 @@ from pinocchio.web.routes import (
     queue,
     team,
     github_login,
+    account,
 )
 
 
@@ -103,6 +104,7 @@ def create_app(legacy_api: bool | None = None) -> FastAPI:
     app.include_router(queue.router, prefix="/api")
     app.include_router(team.router, prefix="/api")
     app.include_router(github_login.router, prefix="/api")
+    app.include_router(account.router, prefix="/api")
     app.include_router(portal.page_router)  # the website at / (static/site.html)
 
     return app

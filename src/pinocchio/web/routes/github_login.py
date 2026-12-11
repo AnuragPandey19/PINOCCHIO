@@ -31,7 +31,7 @@ from datetime import datetime, timedelta
 from typing import Any, Callable, Iterator
 from urllib.parse import urlencode
 
-from fastapi import APIRouter, Cookie, Depends, HTTPException, status
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
 
 from pinocchio.core.storage import StorageEngine
@@ -161,7 +161,7 @@ def _new_username(conn: Any, login: str) -> str:
 
 
 @router.get("/callback")
-def github_callback(code: str = "", state: str = "", error: str = "",
+def github_callback(request: Request, code: str = "", state: str = "", error: str = "",
                     pinocchio_oauth_state: str | None = Cookie(default=None),
                     storage: StorageEngine = Depends(get_storage)) -> RedirectResponse:
     if error:
@@ -203,7 +203,9 @@ def github_callback(code: str = "", state: str = "", error: str = "",
             username = _new_username(conn, gh["login"])
             conn.execute("INSERT INTO portal_users VALUES (?, ?, '', '', ?)",
                          (username, gh.get("name") or gh["login"], _now().isoformat()))
+            access.record(conn, username, "signed_up", request)
         _store_tokens(conn, username, gh, tok)
+        access.record(conn, username, "signed_in_github", request)
     resp = _done("signed-in")
     _start_session(storage, username, resp)
     return resp

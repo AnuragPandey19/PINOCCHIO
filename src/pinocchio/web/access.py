@@ -43,7 +43,30 @@ CREATE TABLE IF NOT EXISTS portal_oauth_states (
     state_hash TEXT PRIMARY KEY, mode TEXT NOT NULL, username TEXT, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS portal_throttle (key TEXT NOT NULL, at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS portal_throttle_key ON portal_throttle (key, at);
+CREATE TABLE IF NOT EXISTS portal_activity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, event TEXT NOT NULL,
+    address TEXT NOT NULL DEFAULT '', browser TEXT NOT NULL DEFAULT '', at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS portal_activity_user ON portal_activity (username, at);
 """
+
+
+# --------------------------------------------------------------------------- sign-in activity (v4.1 stage D)
+
+ACTIVITY_DAYS = 90
+ACTIVITY_EVENTS = ("signed_up", "signed_in", "signed_in_github", "sign_in_failed", "signed_out", "password_changed")
+
+
+def record(conn: Any, username: str, event: str, request: Request | None) -> None:
+    """One line in this person's sign-in activity (they see only their own). Older than 90 days is dropped."""
+    from datetime import UTC, datetime, timedelta
+
+    assert event in ACTIVITY_EVENTS, event
+    now = datetime.now(UTC)
+    address = client_ip(request) if request is not None else ""
+    browser = (request.headers.get("user-agent", "") if request is not None else "")[:200]
+    conn.execute("DELETE FROM portal_activity WHERE at < ?", ((now - timedelta(days=ACTIVITY_DAYS)).isoformat(),))
+    conn.execute("INSERT INTO portal_activity (username, event, address, browser, at) VALUES (?,?,?,?,?)",
+                 (username, event, address, browser, now.isoformat()))
 
 
 # --------------------------------------------------------------------------- server-wide settings (v4.1 stage D)

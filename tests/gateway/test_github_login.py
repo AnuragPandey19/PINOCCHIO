@@ -86,6 +86,8 @@ def test_first_sign_in_creates_an_account(env: dict) -> None:
     assert "ghu_" not in json.dumps(linked) and "ghr_" not in json.dumps(linked), "tokens never reach the browser"
     assert c.post("/api/portal/login", json={"username": "octocat", "password": "anything!"}).status_code == 401, \
         "a GitHub-only account has no password"
+    events = [e["event"] for e in c.get("/api/portal/activity").json()["events"]]
+    assert events == ["sign_in_failed", "signed_in_github", "signed_up"], "stage D #21: sign-ins are recorded"
 
 
 def test_second_sign_in_reuses_the_account_and_names_do_not_clash(env: dict) -> None:

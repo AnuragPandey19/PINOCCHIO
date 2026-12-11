@@ -188,6 +188,7 @@ def register(creds: Credentials, request: Request, response: Response,
             (username, creds.name.strip(), _hash_password(creds.password, salt), salt, _now().isoformat()),
         )
         _note(conn, address)
+        access.record(conn, username, "signed_up", request)
     _start_session(storage, username, response)
     return {"username": username, "name": creds.name.strip() or username, "is_admin": access.is_admin(username)}
 
@@ -212,9 +213,12 @@ def login(creds: Credentials, request: Request, response: Response,
         with storage.connection() as conn:
             _note(conn, name_key)
             _note(conn, address_key)
+            if row:  # the account's owner sees failed attempts on it; unknown names are not logged
+                access.record(conn, username, "sign_in_failed", request)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong username or password.")
     with storage.connection() as conn:
         conn.execute("DELETE FROM portal_throttle WHERE key = ?", (name_key,))
+        access.record(conn, username, "signed_in", request)
     _start_session(storage, username, response)
     return {"username": username, "name": row["name"] or username, "is_admin": access.is_admin(username)}
 
@@ -222,13 +226,18 @@ def login(creds: Credentials, request: Request, response: Response,
 @router.post("/logout")
 def logout(
     response: Response,
+    request: Request,
     pinocchio_session: str | None = Cookie(default=None),
     storage: StorageEngine = Depends(get_storage),
 ) -> dict[str, bool]:
     _ensure_tables(storage)
     if pinocchio_session:
         with storage.connection() as conn:
+            who = conn.execute("SELECT username FROM portal_sessions WHERE token_hash = ?",
+                               (_token_hash(pinocchio_session),)).fetchone()
             conn.execute("DELETE FROM portal_sessions WHERE token_hash = ?", (_token_hash(pinocchio_session),))
+            if who:
+                access.record(conn, who["username"], "signed_out", request)
     response.delete_cookie(COOKIE, path="/")
     return {"ok": True}
 
@@ -654,7 +663,8 @@ class PasswordRequest(BaseModel):
 
 
 @router.post("/password")
-def change_password(req: PasswordRequest, response: Response, user: dict[str, Any] = Depends(current_user),
+def change_password(req: PasswordRequest, request: Request, response: Response,
+                    user: dict[str, Any] = Depends(current_user),
                     storage: StorageEngine = Depends(get_storage)) -> dict[str, bool]:
     with storage.connection() as conn:
         row = conn.execute("SELECT * FROM portal_users WHERE username = ?", (user["username"],)).fetchone()
@@ -665,6 +675,7 @@ def change_password(req: PasswordRequest, response: Response, user: dict[str, An
                      (_hash_password(req.new, salt), salt, user["username"]))
         # Every older session ends; this browser gets a fresh one below.
         conn.execute("DELETE FROM portal_sessions WHERE username = ?", (user["username"],))
+        access.record(conn, user["username"], "password_changed", request)
     _start_session(storage, user["username"], response)
     return {"ok": True}
 

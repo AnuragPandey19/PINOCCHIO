@@ -1150,7 +1150,7 @@ async function viewHistory(){
 /* ============================================================ repositories */
 /* ============================================================ projects */
 const ROLE_PILL={owner:"p-run",member:"p-ok",viewer:"p-gray"};
-function who(u){return String(u||"").split("@")[0];}
+function who(u){if(u==="(deleted)")return "deleted user";return String(u||"").split("@")[0];}
 const TILE=["#6366f1","#0ea5e9","#10b981","#f59e0b","#ec4899","#8b5cf6","#14b8a6","#ef4444"];
 function tileColor(t){let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return TILE[h%TILE.length];}
 function rolePill(r){return `<span class="pill ${ROLE_PILL[r]||"p-gray"}" style="font-size:11px">${esc(r)}</span>`;}
@@ -1243,7 +1243,7 @@ async function viewProject(pid, tab){
   if(tab==="people"){
     pane.innerHTML=`<div class="people">${d.members.map(m=>`<div class="card pcard">
         <div class="who"><div class="ptile" style="background:${tileColor(m.username)}">${esc(initials(m.name))}</div><div style="min-width:0;flex:1"><b>${esc(m.name)}</b><span title="${esc(m.username)}">${esc(who(m.username))}${m.username===me.username?" · you":""}</span></div>${rolePill(m.role)}</div>
-        ${owner&&m.role!=="owner"?`<div class="ctl"><select class="select" data-role="${esc(m.username)}" style="padding:5px 8px;width:auto;font-size:13px"><option value="member" ${m.role==="member"?"selected":""}>Member</option><option value="viewer" ${m.role==="viewer"?"selected":""}>Viewer</option></select><div class="spacer"></div><button class="btn btn-quiet btn-sm" data-rm="${esc(m.username)}">Remove</button></div>`
+        ${owner&&m.role!=="owner"?`<div class="ctl"><select class="select" data-role="${esc(m.username)}" style="padding:5px 8px;width:auto;font-size:13px"><option value="member" ${m.role==="member"?"selected":""}>Member</option><option value="viewer" ${m.role==="viewer"?"selected":""}>Viewer</option></select><div class="spacer"></div><button class="btn btn-quiet btn-sm" data-own="${esc(m.username)}" title="Hand this project over; you stay as a member">Make owner</button><button class="btn btn-quiet btn-sm" data-rm="${esc(m.username)}">Remove</button></div>`
           :`<div class="faint" style="font-size:12.5px">${{owner:"Manages people and settings",member:"Verifies and labels",viewer:"Reads runs and labels"}[m.role]}</div>`}</div>`).join("")}
       ${owner?`<form class="card pcard add" id="pAdd"><b>Add a person</b><input class="input" id="pAddName" placeholder="their username on this server" required>
         <div style="display:flex;gap:8px"><select class="select" id="pAddRole" style="flex:1"><option value="member">Member: verifies and labels</option><option value="viewer">Viewer: reads only</option></select><button class="btn btn-primary btn-sm" type="submit">Add</button></div></form>`:""}</div>
@@ -1252,6 +1252,8 @@ async function viewProject(pid, tab){
       try{await api(P+"/members",{method:"POST",body:JSON.stringify({username:$("pAddName").value.trim(),role:$("pAddRole").value})});toast("Added.","ok");again();}catch(err){toast(err.message,"err");}};
     document.querySelectorAll("[data-role]").forEach(sel=>sel.onchange=async()=>{
       try{await api(P+"/members/"+encodeURIComponent(sel.dataset.role),{method:"PATCH",body:JSON.stringify({role:sel.value})});toast(who(sel.dataset.role)+" is now a "+sel.value+".","ok");}catch(e){toast(e.message,"err");again();}});
+    document.querySelectorAll("[data-own]").forEach(b=>b.onclick=async()=>{if(!confirm("Make "+who(b.dataset.own)+" the owner of "+d.name+"? You will become a member and can no longer manage people or settings."))return;
+      try{await api(P+"/owner",{method:"POST",body:JSON.stringify({username:b.dataset.own})});toast(who(b.dataset.own)+" is now the owner.","ok");again();}catch(e){toast(e.message,"err");}});
     document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove "+who(b.dataset.rm)+" from "+d.name+"?"))return;
       try{await api(P+"/members/"+encodeURIComponent(b.dataset.rm),{method:"DELETE"});toast("Removed.");again();}catch(e){toast(e.message,"err");}});
   }
@@ -1654,12 +1656,25 @@ function renderRun(d, refresh){
 }
 
 /* ============================================================ settings */
+const ACT={signed_up:["Account created","p-run"],signed_in:["Signed in with password","p-ok"],signed_in_github:["Signed in with GitHub","p-ok"],
+  sign_in_failed:["Wrong password tried","p-bad"],signed_out:["Signed out","p-gray"],password_changed:["Password changed","p-warn"]};
+function browserLabel(ua){ua=String(ua||"");if(!ua)return "—";
+  const b=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/Firefox\//.test(ua)?"Firefox":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"Browser";
+  const o=/Windows/.test(ua)?"Windows":/Android/.test(ua)?"Android":/iPhone|iPad/.test(ua)?"iOS":/Mac OS X/.test(ua)?"macOS":/CrOS/.test(ua)?"ChromeOS":/Linux/.test(ua)?"Linux":"";
+  return o?b+" on "+o:b;}
+async function loadActivity(){const box=$("actList");if(!box)return;
+  try{const a=await api("/activity");
+    box.innerHTML=!a.events.length?`<div class="muted" style="font-size:13.5px">No sign-in activity recorded yet.</div>`:
+      `<div style="overflow-x:auto"><table class="t"><thead><tr><th>When</th><th>What</th><th>Address</th><th>Browser</th></tr></thead><tbody>${a.events.slice(0,50).map(x=>{const k=ACT[x.event]||[x.event,"p-gray"];
+        return `<tr><td style="white-space:nowrap" title="${esc(x.at)}">${esc(ago(x.at))}</td><td><span class="pill ${k[1]}" style="font-size:11px">${esc(k[0])}</span></td><td class="mono" style="font-size:12.5px">${esc(x.address||"—")}</td><td title="${esc(x.browser)}">${esc(browserLabel(x.browser))}</td></tr>`;}).join("")}</tbody></table></div>
+      <div class="faint" style="font-size:12.5px;margin-top:10px">A sign-in you don't recognise? Change your password (or sign out of GitHub everywhere) and tell the server's owner.</div>`;}
+  catch(e){box.innerHTML=`<div class="muted" style="font-size:13.5px">${esc(e.message)}</div>`;}}
 function viewSettings(){
   const theme=document.documentElement.dataset.theme, b=defaultBudget();
   main().innerHTML=`
   <div class="page-title"><div><div class="eyebrow">Account</div><h1>Settings</h1><p>Your profile, password and defaults.</p></div></div>
   <div class="settings">
-    <nav class="set-nav"><a href="#/settings" data-sec="sProfile">Profile</a><a href="#/settings" data-sec="sPass">Password</a><a href="#/settings" data-sec="sGh">GitHub</a><a href="#/settings" data-sec="sPrefs">Preferences</a><a href="#/settings" data-sec="sSys">System</a></nav>
+    <nav class="set-nav"><a href="#/settings" data-sec="sProfile">Profile</a><a href="#/settings" data-sec="sPass">Password</a><a href="#/settings" data-sec="sGh">GitHub</a><a href="#/settings" data-sec="sAct">Activity</a><a href="#/settings" data-sec="sPrefs">Preferences</a><a href="#/settings" data-sec="sSys">System</a><a href="#/settings" data-sec="sDel">Delete account</a></nav>
     <div class="stack">
       <div class="card set-sec" id="sProfile"><div class="card-h"><h3>Profile</h3></div><div class="card-b">
         <form id="pf"><div class="field"><label>Username</label><input class="input mono" value="${esc(me.username)}" disabled><div class="hint">Usernames can't be changed.</div></div>
@@ -1671,6 +1686,7 @@ function viewSettings(){
         <div class="field"><label for="wNew2">Repeat new password</label><input class="input" id="wNew2" type="password" autocomplete="new-password" minlength="8" required></div>
         <div class="form-err" id="wErr"></div><button class="btn btn-primary" id="wBtn" type="submit">Change password</button></form></div></div>
       <div class="card set-sec" id="sGh"><div class="card-h"><h3>GitHub account</h3></div><div class="card-b" id="ghAcc"><div class="skel" style="width:50%"></div></div></div>
+      <div class="card set-sec" id="sAct"><div class="card-h"><h3>Sign-in activity</h3><span class="faint" style="font-size:12.5px">only you see this · kept 90 days</span></div><div class="card-b" id="actList"><div class="skel" style="width:60%"></div></div></div>
       <div class="card set-sec" id="sPrefs"><div class="card-h"><h3>Preferences</h3><span class="faint" style="font-size:12.5px">saved in this browser</span></div><div class="card-b">
         <div class="field"><label>Default token budget</label><div class="radio-cards">${BUDGETS.map(x=>`<input type="radio" name="bud" id="b${x}" value="${x}" ${x===b?"checked":""}><label for="b${x}">${x.toLocaleString("en-IN")}<span>${{500:"quick",1000:"light",1500:"default",2000:"thorough"}[x]}</span></label>`).join("")}</div></div>
         <div class="field" style="margin-bottom:0"><label>Theme</label><div class="radio-cards" style="grid-template-columns:repeat(2,1fr);max-width:300px">
@@ -1684,6 +1700,12 @@ function viewSettings(){
       <div class="card set-sec" id="sSys"><div class="card-h"><h3>System</h3><div class="spacer"></div><button class="btn btn-quiet btn-sm" id="sRe">${IC.redo} Check again</button></div>
         <ul class="status-list" id="statusList" data-full="1">${lastSetup?setupItems(lastSetup,true):`<li><div class="skel" style="width:70%"></div></li>`}</ul>
         <div class="note">The model and GitHub token are set by whoever runs this server, in <span class="mono">PINOCCHIO/.env</span>. They are never shown in the browser.</div></div>
+      <div class="card set-sec" id="sDel" style="border-color:var(--bad)"><div class="card-h"><h3>Delete account</h3></div><div class="card-b">
+        <p style="margin-top:0">This permanently deletes, from this server: your account and sign-ins, your linked GitHub account, your connected repositories, your labels, projects you own alone, and the runs you started outside projects. <b>It cannot be undone.</b></p>
+        <p class="muted" style="font-size:13.5px">Kept: runs you started inside a project other people are still in. The project keeps them, shown as started by a deleted user. If you own a project with other people in it, make one of them the owner first (project page, People tab). To also remove PINOCCHIO's access on GitHub's side: GitHub, Settings, Applications, Authorized GitHub Apps.</p>
+        <form id="df" style="max-width:420px"><div class="field"><label for="dUser">Type your username to confirm: <span class="mono">${esc(me.username)}</span></label><input class="input" id="dUser" autocomplete="off" required></div>
+        <div class="field hidden" id="dPassBox"><label for="dPass">Your password</label><input class="input" id="dPass" type="password" autocomplete="current-password"></div>
+        <div class="form-err" id="dErr"></div><button class="btn btn-danger" id="dBtn" type="submit">Delete my account</button></form></div></div>
     </div>
   </div>`;
   document.querySelectorAll("[data-sec]").forEach(a=>a.onclick=(e)=>{e.preventDefault();$(a.dataset.sec).scrollIntoView({behavior:"smooth"});});
@@ -1698,6 +1720,15 @@ function viewSettings(){
     catch(err){$("wErr").textContent=err.message;}finally{btn.disabled=false;}};
   document.querySelectorAll('input[name="bud"]').forEach(r=>r.onchange=()=>{setPref("budget",r.value);toast("Default budget: "+(+r.value).toLocaleString("en-IN")+" tokens","ok");});
   document.querySelectorAll('input[name="thm"]').forEach(r=>r.onchange=()=>setTheme(r.value));
+  loadActivity();
+  api("/auth/github/me").then(g=>{if(g&&g.has_password&&$("dPassBox"))$("dPassBox").classList.remove("hidden");}).catch(()=>{if($("dPassBox"))$("dPassBox").classList.remove("hidden");});
+  $("df").onsubmit=async(e)=>{e.preventDefault();$("dErr").textContent="";
+    if($("dUser").value.trim().toLowerCase()!==me.username){$("dErr").textContent="Type your username exactly.";return;}
+    if(!confirm("Delete your PINOCCHIO account and data now? This cannot be undone."))return;
+    const btn=$("dBtn");btn.disabled=true;
+    try{await api("/account",{method:"DELETE",body:JSON.stringify({confirm:$("dUser").value.trim(),password:$("dPass").value})});
+      me=null;toast("Your account and data were deleted.","ok");go("#/");}
+    catch(err){$("dErr").textContent=err.message;btn.disabled=false;}};
   document.querySelectorAll('input[name="ntf"]').forEach(r=>r.onchange=()=>{setPref("notify",r.value); if(r.value==="on")askNotify();
     $("ntfState").textContent=r.value==="on"?notifyState():"Off: you still see a message inside PINOCCHIO.";});
   $("ntfTest").onclick=async()=>{
