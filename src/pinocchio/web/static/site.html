@@ -1529,6 +1529,8 @@ function explainFailure(msg){
     const need=m?(+m[1]).toLocaleString("en-IN"):"more", bud=m?(+m[2]).toLocaleString("en-IN"):"the";
     return [{badge:"TOO BIG",title:"This pull request is too big for the token budget"},
       `The changed code alone is <b>${need} tokens</b>, but the budget is ${bud} tokens (the maximum is 2,000). PINOCCHIO always shows the jury every changed line, so instead of cutting the patch and judging only part of it, it stopped. Pick a smaller pull request: a few files and a few dozen changed lines.`];}
+  if(/server restarted/i.test(msg))
+    return [{badge:"STOPPED",title:"The server restarted during this run"},"Nothing is wrong with the pull request: PINOCCHIO was restarted before the run finished. Press <b>Verify again</b>."];
   if(/connect|refused|timed? ?out|model|LLM|502|503/i.test(msg))
     return [{badge:"FAILED",title:"The model server did not answer"},"Check that LM Studio (or your model server) is running and the model is loaded, then press <b>Verify again</b>."];
   if(/rate limit|403|429/i.test(msg))

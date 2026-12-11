@@ -12,6 +12,7 @@ Provides structured, thread-safe SQLite persistence for:
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -20,6 +21,26 @@ from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional
 
 from pinocchio.core.paths import data_dir
+
+RESTART_MESSAGE = ("Stopped: the PINOCCHIO server restarted while this run was in progress. "
+                   "Nothing is wrong with the pull request. Press Verify again.")
+
+
+def _this_process() -> tuple[int, float]:
+    """(pid, start time). The start time tells a live owner from a new process that got the same
+    pid after a reboot (Windows reuses pids)."""
+    import psutil
+
+    return os.getpid(), psutil.Process().create_time()
+
+
+def _alive(pid: int, started: float) -> bool:
+    try:
+        import psutil
+
+        return abs(psutil.Process(pid).create_time() - started) < 1.0
+    except Exception:  # noqa: BLE001 - gone, no access, or psutil missing: not a live owner
+        return False
 
 
 class StorageEngine:
@@ -166,6 +187,15 @@ class StorageEngine:
                     key TEXT PRIMARY KEY,
                     value TEXT NOT NULL,
                     updated_at TEXT NOT NULL
+                );
+
+                -- v4.1: which program is running each unfinished run, so a server that starts after
+                -- a crash or restart can tell its predecessor's stranded runs from live ones
+                -- (a `pinocchio verify` in a terminal uses the same database).
+                CREATE TABLE IF NOT EXISTS run_owners (
+                    assessment_id TEXT PRIMARY KEY,
+                    pid INTEGER NOT NULL,
+                    started REAL NOT NULL
                 );
                 """
             )
@@ -354,7 +384,33 @@ class StorageEngine:
                 """,
                 (assessment_id, now),
             )
+            self._claim(conn, assessment_id)
         return self.get_assessment(assessment_id)  # type: ignore
+
+    @staticmethod
+    def _claim(conn: sqlite3.Connection, assessment_id: str) -> None:
+        pid, started = _this_process()
+        conn.execute("INSERT OR REPLACE INTO run_owners VALUES (?, ?, ?)", (assessment_id, pid, started))
+
+    def fail_orphaned_runs(self) -> int:
+        """Marks FAILED every PENDING or RUNNING run whose program is gone. Returns how many.
+
+        Called when the server starts: a run left unfinished by a crash, a restart or a closed
+        window would otherwise show \"Running\" forever and count against its owner's run limit.
+        A run owned by a live program (another server, or `pinocchio verify` in a terminal) stays.
+        Runs saved before v4.1 have no owner recorded and are treated as stranded.
+        """
+        now = datetime.now(UTC).isoformat()
+        with self.connection() as conn:
+            rows = conn.execute(
+                "SELECT a.id, o.pid, o.started FROM assessments a LEFT JOIN run_owners o ON o.assessment_id = a.id "
+                "WHERE a.status IN ('PENDING', 'RUNNING')").fetchall()
+            stranded = [r["id"] for r in rows if r["pid"] is None or not _alive(r["pid"], r["started"])]
+            for run_id in stranded:
+                conn.execute("UPDATE assessments SET status = 'FAILED', completed_at = ?, error_message = ? WHERE id = ?",
+                             (now, RESTART_MESSAGE, run_id))
+                conn.execute("DELETE FROM run_owners WHERE assessment_id = ?", (run_id,))
+        return len(stranded)
 
     def update_assessment_status(
         self,
@@ -413,6 +469,10 @@ class StorageEngine:
             params.append(assessment_id)
             query = f"UPDATE assessments SET {', '.join(updates)} WHERE id = ?"
             conn.execute(query, params)
+            if status == "RUNNING":  # this program is the one running it now
+                self._claim(conn, assessment_id)
+            elif status in ("COMPLETED", "FAILED", "CANCELLED"):
+                conn.execute("DELETE FROM run_owners WHERE assessment_id = ?", (assessment_id,))
 
     def get_assessment(self, assessment_id: str) -> Optional[Dict[str, Any]]:
         with self.connection() as conn:

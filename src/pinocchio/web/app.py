@@ -30,6 +30,10 @@ async def lifespan(app: FastAPI):
     # Startup: ensure SQLite database and default settings are initialized
     storage = StorageEngine.get_instance()
     storage.initialize()
+    # v4.1: runs stranded by a crash, restart or closed window would show "Running" forever.
+    stranded = storage.fail_orphaned_runs()
+    if stranded:
+        print(f"PINOCCHIO: marked {stranded} unfinished run(s) from before this start as failed (server restarted).")
     yield
     # Shutdown logic if needed
     pass
