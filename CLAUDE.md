@@ -35,7 +35,7 @@
 - `docs/MOVE_MAP.md` says where every v3 file went.
 
 ## Baselines (8 Dec 2026)
-- Tests after v4.1 contact removal: 1124 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
+- Tests after v4.1 tray app: 1130 passed, 3 skipped, 1 deselected (one skip is the T8 key file, deliberately absent).
 - PR https://github.com/apache/commons-lang/pull/1919 at budget 1500:
   - rules-only: v3 gave ACCEPT 1.00; since 2.2 it is ABSTAIN 0.0 "model not used for 4 of 4 reviewers".
     Tokens: v3 42,248 -> 1,469 (characters/4 estimate); since 2.4a 33,363 -> 1,490 (real cl100k count), 3 protected
@@ -59,6 +59,10 @@
   Google sign-in dropped.
 - Contact form and Messages inbox removed (10 Dec 2026, owner's decision): Contact page links to e-mail and GitHub
   issues; old portal_messages rows are left in place.
+- Tray app (12 Dec 2026): pinocchio-tray runs the server hidden with the launcher's settings, logs to
+  data/logs/server.log, optional Start with Windows (HKCU Run). start_pinocchio.bat stays. Laptop hosting:
+  pinocchio.surfvigil.com via Cloudflare Tunnel 'laptop' (Windows service) to http://127.0.0.1:8000;
+  PINOCCHIO_PUBLIC_URL and PINOCCHIO_TRUST_PROXY=1 set in .env.
 
 ## Status
 - Phase 0 (audit) is done. Phase 1 (restructure, zero behaviour change) is done and verified.

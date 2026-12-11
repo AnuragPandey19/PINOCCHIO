@@ -56,6 +56,8 @@ You need **Python 3.11 or 3.12**, **[LM Studio](https://lmstudio.ai/)** with a m
 
 After updating the code, close the "PINOCCHIO backend" window and start it again: a running server keeps the code it started with.
 
+**Run it in the background (tray icon).** Instead of the .bat file you can start `.venv\Scripts\pinocchio-tray.exe` (or `.venv\Scripts\pythonw.exe -m pinocchio.tray`). It starts the same server with no window and puts a purple **P** next to the clock. Its menu opens the site, shows whether the server and the model are answering, restarts the server, opens the server log (`data\logs\server.log`) and quits. Tick **Start with Windows** in the menu and it starts at every sign-in. LM Studio starts itself if you turn that on in LM Studio's own settings. After a code update, choose **Restart server** in the menu.
+
 On Linux or macOS: `./scripts/setup_unix.sh`, then `.venv/bin/python -m uvicorn pinocchio.web.app:app --port 8000`.
 
 **Notifications:** PINOCCHIO can tell you when a run finishes while its tab is in the background. That needs three permissions: the site (the browser asks), the browser, and Windows (Settings → System → Notifications → your browser on, Do not disturb off). Settings → Preferences has a "Send a test notification" button that says which one is missing.

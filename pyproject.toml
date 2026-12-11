@@ -32,6 +32,9 @@ dependencies = [
     "requests==2.34.2",
     # encrypting people's GitHub tokens at rest (web/vault.py)
     "cryptography==51.0.1",
+    # the tray icon that runs the server in the background (pinocchio-tray, src/pinocchio/tray.py)
+    "pystray==0.19.5",
+    "pillow==13.0.0",
     # token counting and code parsing
     "tiktoken==0.14.0",
     "tree-sitter==0.27.0",
@@ -72,6 +75,10 @@ dev = [
 pinocchio = "pinocchio.cli:main"
 # v3's research command line (context preparation); needs the [research] extra.
 pinocchio-research = "pinocchio_research.cli.main:app"
+
+[project.gui-scripts]
+# The tray icon: starts the server hidden and shows its status next to the clock (no console window).
+pinocchio-tray = "pinocchio.tray:main"
 
 [tool.setuptools.packages.find]
 where = ["src", "research"]
